@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PerSphere · v4.5 | Mobile Performance · Perspective Comfort</title><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"><style>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PerSphere · v4.6 | Faceted Satellites · In-Place Facing</title><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"><style>
 @import "https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap";@import "https://fonts.googleapis.com/icon?family=Material+Icons";
 
 
@@ -2500,7 +2500,7 @@ body.oc-preview-mobile .oc-mobile-zoom-rail{
 @media(max-width:640px){.oc-mobile-perf-hud{top:calc(env(safe-area-inset-top,0px) + 104px)}}
 </style>
 
-</head><body><div class="dual-banner" style="font:12px/1.5 system-ui;position:fixed;z-index:50;left:16px;top:18px;background:#ffffffe8;border:1px solid #b5b2aa88;border-radius:14px;padding:10px 14px;pointer-events:none;color:#383c40;box-shadow:0 8px 22px #4442">OPEN CORE · v4.5 · MOBILE PERFORMANCE<br><b>遠觀 ⇄ 最內核</b>｜滾輪縮放 · 長按穿越 · 拖曳母體</div><div id="root"></div><script type="module">
+</head><body><div class="dual-banner" style="font:12px/1.5 system-ui;position:fixed;z-index:50;left:16px;top:18px;background:#ffffffe8;border:1px solid #b5b2aa88;border-radius:14px;padding:10px 14px;pointer-events:none;color:#383c40;box-shadow:0 8px 22px #4442">OPEN CORE · v4.6 · SPATIAL FACING<br><b>遠觀 ⇄ 最內核</b>｜滾輪縮放 · 長按穿越 · 拖曳母體</div><div id="root"></div><script type="module">
 import { jsx, jsxs } from 'https://widgetlibs.static.usercontent.goog/react/jsx-runtime-Dc9ViRTo.js';
 import * as React from 'https://widgetlibs.static.usercontent.goog/react-Dd1pKoqe.js';
 import React__default, { useRef, useState, useEffect } from 'https://widgetlibs.static.usercontent.goog/react-Dd1pKoqe.js';
@@ -4580,9 +4580,11 @@ function PerspectiveSphereWidget() {
   const [satelliteGlow, setSatelliteGlow] = useState(100);
   const [satelliteOpacity, setSatelliteOpacity] = useState(96);
   const [satelliteHue, setSatelliteHue] = useState(0);
-  const [satelliteStyle, setSatelliteStyle] = useState("sphere");
+  const [satelliteStyle, setSatelliteStyle] = useState("meteor");
+  const [innerSatelliteStyle, setInnerSatelliteStyle] = useState("matrix");
+  const [satelliteFacetDefinition, setSatelliteFacetDefinition] = useState(74);
   const [satelliteDisplayMode, setSatelliteDisplayMode] = useState("transfer");
-  const [satelliteSize, setSatelliteSize] = useState(125);
+  const [satelliteSize, setSatelliteSize] = useState(130);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const SECTION_KEYS = ["mobilePerformance","mobileLayout","mobileReading","camera","rotation","organic","morph","brightness","dynamics","selection","palettes","satellites","text","deepdive","environment","presets"];
   const [openSections, setOpenSections] = useState(["palettes"]);
@@ -4596,6 +4598,7 @@ function PerspectiveSphereWidget() {
   const [idleResponseSeconds, setIdleResponseSeconds] = useState(1.00);
   const [focusCenteringEase, setFocusCenteringEase] = useState(38);
   const [selectionCameraMode, setSelectionCameraMode] = useState("stay");
+  const [selectionFacingStrength, setSelectionFacingStrength] = useState(100);
   const [memoMarkerSize, setMemoMarkerSize] = useState(100);
   const [facetSelectionSpread, setFacetSelectionSpread] = useState(26);
   const [beaconMotion, setBeaconMotion] = useState("fade");
@@ -4737,10 +4740,11 @@ function PerspectiveSphereWidget() {
     farZoomRange: { min: 0, max: 24 },
     farZoom: 5.00, innerZoom: 1.20,
     inertiaSeconds: 1.8, networkGravity: 0.90, particleGravity: 0.20,
-    reverseCharge: 0.3, satelliteGlow: 1.00, satelliteOpacity: 0.96, satelliteHue: 0, satelliteStyle: "sphere",
-    satelliteDisplayMode: "transfer", satelliteSize: 1.25,
+    reverseCharge: 0.3, satelliteGlow: 1.00, satelliteOpacity: 0.96, satelliteHue: 0, satelliteStyle: "meteor",
+    innerSatelliteStyle: "matrix", satelliteFacetDefinition: 0.74,
+    satelliteDisplayMode: "transfer", satelliteSize: 1.30,
     chargeBrightness: 0.16, dragResponseSeconds: 0.35, idleResponseSeconds: 1.00,
-    focusCenteringEase: 0.38, selectionCameraMode: "stay", memoMarkerSize: 1.00,
+    focusCenteringEase: 0.38, selectionCameraMode: "stay", selectionFacingStrength: 1.00, memoMarkerSize: 1.00,
     facetSelectionSpread: 0.26,
     beaconMotion: "fade", beaconColor: "#55ddff",
     globalPalette: "classic29",
@@ -4798,6 +4802,8 @@ function PerspectiveSphereWidget() {
   useEffect(() => { paramsRef.current.satelliteOpacity = satelliteOpacity / 100; }, [satelliteOpacity]);
   useEffect(() => { paramsRef.current.satelliteHue = satelliteHue; }, [satelliteHue]);
   useEffect(() => { paramsRef.current.satelliteStyle = satelliteStyle; }, [satelliteStyle]);
+  useEffect(() => { paramsRef.current.innerSatelliteStyle = innerSatelliteStyle; }, [innerSatelliteStyle]);
+  useEffect(() => { paramsRef.current.satelliteFacetDefinition = satelliteFacetDefinition / 100; }, [satelliteFacetDefinition]);
   useEffect(() => { paramsRef.current.satelliteDisplayMode = satelliteDisplayMode; }, [satelliteDisplayMode]);
   useEffect(() => { paramsRef.current.satelliteSize = satelliteSize / 100; }, [satelliteSize]);
   useEffect(() => { paramsRef.current.chargeBrightness = chargeBrightness / 100; }, [chargeBrightness]);
@@ -4805,6 +4811,7 @@ function PerspectiveSphereWidget() {
   useEffect(() => { paramsRef.current.idleResponseSeconds = idleResponseSeconds; }, [idleResponseSeconds]);
   useEffect(() => { paramsRef.current.focusCenteringEase = focusCenteringEase / 100; }, [focusCenteringEase]);
   useEffect(() => { paramsRef.current.selectionCameraMode = selectionCameraMode; }, [selectionCameraMode]);
+  useEffect(() => { paramsRef.current.selectionFacingStrength = selectionFacingStrength / 100; }, [selectionFacingStrength]);
   useEffect(() => { paramsRef.current.memoMarkerSize = memoMarkerSize / 100; }, [memoMarkerSize]);
   useEffect(() => { paramsRef.current.facetSelectionSpread = facetSelectionSpread / 100; }, [facetSelectionSpread]);
   useEffect(() => { paramsRef.current.beaconMotion = beaconMotion; }, [beaconMotion]);
@@ -4909,12 +4916,12 @@ function PerspectiveSphereWidget() {
     }
   }, [activeCard]);
   const collectSettings = () => ({
-    version: "oc45",
+    version: "oc46",
     rotTarget, componentDirs, componentSpeeds, coreBrightness, networkBrightness, triangleBrightness,
     morphAmplitude, farZoomRange, farZoom, innerZoom, inertiaSeconds, networkGravity, particleGravity,
-    reverseCharge, satelliteGlow, satelliteOpacity, satelliteHue, satelliteStyle, satelliteDisplayMode, satelliteSize,
+    reverseCharge, satelliteGlow, satelliteOpacity, satelliteHue, satelliteStyle, innerSatelliteStyle, satelliteFacetDefinition, satelliteDisplayMode, satelliteSize,
     chargeDurations, chargeBrightness, dragResponseSeconds, idleResponseSeconds,
-    focusCenteringEase, selectionCameraMode, memoMarkerSize, facetSelectionSpread,
+    focusCenteringEase, selectionCameraMode, selectionFacingStrength, memoMarkerSize, facetSelectionSpread,
     beaconMotion, beaconColor, globalPalette, coreTheme, triangleTheme, networkTheme, particleTheme,
     coreHue, triangleHue, networkHue, particleHue, floorRingOpacity,
     morphSpeedEmpty, morphSpeedOneToThree, morphSpeedDecay, morphSpeedFloor,
@@ -4950,7 +4957,9 @@ function PerspectiveSphereWidget() {
     if (cfg.satelliteGlow != null) setSatelliteGlow(Number(cfg.satelliteGlow));
     if (cfg.satelliteOpacity != null) setSatelliteOpacity(Number(cfg.satelliteOpacity));
     if (cfg.satelliteHue != null) setSatelliteHue(Number(cfg.satelliteHue));
-    if (cfg.satelliteStyle) setSatelliteStyle(cfg.satelliteStyle);
+    if (["sphere","crystal","meteor","matrix"].includes(cfg.satelliteStyle)) setSatelliteStyle(cfg.satelliteStyle);
+    if (["sphere","crystal","meteor","matrix"].includes(cfg.innerSatelliteStyle)) setInnerSatelliteStyle(cfg.innerSatelliteStyle);
+    if (cfg.satelliteFacetDefinition != null) setSatelliteFacetDefinition(THREE.MathUtils.clamp(Number(cfg.satelliteFacetDefinition),0,100));
     if (["all", "transfer", "dim"].includes(cfg.satelliteDisplayMode)) setSatelliteDisplayMode(cfg.satelliteDisplayMode);
     if (cfg.satelliteSize != null) setSatelliteSize(THREE.MathUtils.clamp(Number(cfg.satelliteSize),60,250));
     if (cfg.chargeDurations) setChargeDurations(prev => ({...prev, ...cfg.chargeDurations}));
@@ -4959,6 +4968,7 @@ function PerspectiveSphereWidget() {
     if (cfg.idleResponseSeconds != null) setIdleResponseSeconds(Number(cfg.idleResponseSeconds));
     if (cfg.focusCenteringEase != null) setFocusCenteringEase(Number(cfg.focusCenteringEase));
     if (["stay","soft","center"].includes(cfg.selectionCameraMode)) setSelectionCameraMode(cfg.selectionCameraMode);
+    if (cfg.selectionFacingStrength != null) setSelectionFacingStrength(THREE.MathUtils.clamp(Number(cfg.selectionFacingStrength),0,100));
     if (cfg.memoMarkerSize != null) setMemoMarkerSize(THREE.MathUtils.clamp(Number(cfg.memoMarkerSize), 50, 160));
     if (cfg.facetSelectionSpread != null) setFacetSelectionSpread(THREE.MathUtils.clamp(Number(cfg.facetSelectionSpread), 0, 100));
     if (cfg.beaconMotion) setBeaconMotion(cfg.beaconMotion);
@@ -5604,7 +5614,30 @@ function PerspectiveSphereWidget() {
       macroParticleMat
     );
     farParticleFrame.add(macroParticlePoints);
-    // Prototype thought satellites: now configurable in silhouette, theme, opacity and collection behaviour.
+    // PerSphere v4.6: each faceted asteroid is genuine non-uniform 3D geometry.
+    // Shared corner vertices receive identical displacement, so adjacent faces remain watertight.
+    const createFacetedMeteorGeometry = (seed) => {
+      const geometry = new THREE.IcosahedronGeometry(0.104, 0);
+      const pos = geometry.getAttribute("position");
+      const offsets = new Map();
+      for (let i=0;i<pos.count;i++) {
+        const x=pos.getX(i), y=pos.getY(i), z=pos.getZ(i);
+        const key=[x,y,z].map(v=>Math.round(v*100000)).join(":");
+        if (!offsets.has(key)) {
+          const phase = seed*1.67 + x*42.19 + y*77.35 + z*119.93;
+          const bump = 0.84 + 0.30 * (0.5+0.5*Math.sin(phase*7.4+Math.cos(phase*2.9)*2.7));
+          offsets.set(key, bump);
+        }
+        const scale=offsets.get(key);
+        pos.setXYZ(i,x*scale,y*scale,z*scale);
+      }
+      pos.needsUpdate = true;
+      geometry.computeVertexNormals();
+      geometry.computeBoundingSphere();
+      return geometry;
+    };
+    // Prototype thought satellites: outer faceted asteroids and inner matrix-star bodies
+    // have independent styles/materials; collection never mutates the outer material.
     const thoughtSatellites = [];
     const innerCollectedSatelliteGroup = new THREE.Group();
     motherFrame.add(innerCollectedSatelliteGroup);
@@ -5621,15 +5654,30 @@ function PerspectiveSphereWidget() {
       const baseColor = satellitePalette[idx];
       const sphereMat = new THREE.MeshBasicMaterial({color:baseColor,transparent:true,opacity:0.96,depthWrite:false});
       const crystalMat = new THREE.MeshBasicMaterial({color:baseColor,transparent:true,opacity:0.96,depthWrite:false,wireframe:false});
-      const meteorMat = new THREE.MeshBasicMaterial({color:baseColor,transparent:true,opacity:0.96,depthWrite:false});
+      const meteorMat = new THREE.MeshStandardMaterial({
+        color:baseColor,emissive:baseColor,emissiveIntensity:0.08,
+        roughness:0.68,metalness:0.06,flatShading:true,side:THREE.DoubleSide,
+        transparent:true,opacity:0.96,depthWrite:false
+      });
       const sphereMesh = new THREE.Mesh(new THREE.SphereGeometry(0.102,16,14), sphereMat);
       const crystalMesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.095,0), crystalMat);
-      const meteorMesh = new THREE.Mesh(new THREE.DodecahedronGeometry(0.088,0), meteorMat);
+      const meteorGeometry = createFacetedMeteorGeometry(idx+1);
+      const meteorMesh = new THREE.Mesh(meteorGeometry, meteorMat);
+      const meteorEdges = new THREE.LineSegments(new THREE.EdgesGeometry(meteorGeometry, 16),
+        new THREE.LineBasicMaterial({color:baseColor,transparent:true,opacity:0.26,depthWrite:false}));
+      meteorEdges.scale.setScalar(1.012);
+      meteorMesh.add(meteorEdges);
       const matrixGroup = new THREE.Group();
       const matrixCore = new THREE.Mesh(new THREE.IcosahedronGeometry(0.05,0), new THREE.MeshBasicMaterial({color:baseColor,transparent:true,opacity:0.95,depthWrite:false}));
       const matrixRing = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(0.12,0)), new THREE.LineBasicMaterial({color:baseColor,transparent:true,opacity:0.7}));
       matrixGroup.add(matrixCore);
       matrixGroup.add(matrixRing);
+      const matrixOuterRing = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.OctahedronGeometry(0.145,0)),
+        new THREE.LineBasicMaterial({color:baseColor,transparent:true,opacity:0.36,depthWrite:false})
+      );
+      matrixOuterRing.rotation.set(0.38,0.55,-0.18);
+      matrixGroup.add(matrixOuterRing);
       orb.add(sphereMesh, crystalMesh, meteorMesh, matrixGroup);
       crystalMesh.visible = false; meteorMesh.visible = false; matrixGroup.visible = false;
       const hitDisc=new THREE.Mesh(new THREE.SphereGeometry(0.31,12,10),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
@@ -5655,7 +5703,7 @@ function PerspectiveSphereWidget() {
       innerOrb.position.set(Math.cos(angle) * 0.48, Math.sin(angle * 1.6) * 0.14, Math.sin(angle) * 0.48);
       innerOrb.scale.setScalar(0.001);
       innerCollectedSatelliteGroup.add(innerOrb);
-      thoughtSatellites.push({mesh:orb, hitDisc, material:sphereMat, haloMaterial, idx, sphereMesh, crystalMesh, meteorMesh, matrixGroup, matrixCore, matrixRing, innerMesh:innerOrb, baseColor, card});
+      thoughtSatellites.push({mesh:orb, hitDisc, material:sphereMat, haloMaterial, idx, sphereMesh, crystalMesh, meteorMesh, meteorEdges, matrixGroup, matrixCore, matrixRing, matrixOuterRing, innerMesh:innerOrb, baseColor, card});
     });
     const interactiveTargets = [coreMesh, coreWire];
     thoughtShells.forEach((sh2) => {
@@ -6168,10 +6216,30 @@ function PerspectiveSphereWidget() {
         worldPos: worldCenter,
         blastAmount: focusTargetRef.current.blastAmount
       };
-      // Selection must NOT change the mother quaternion or panning state.
-      // That old rotation competed with camera lookAt and made the view jump.
-      // Keep the user's physical orientation intact; optional camera aiming
-      // happens in one continuous interpolation at the end of each render frame.
+      // Local-facing selection, v4.6. Rotate the globe around its existing
+      // origin; NEVER translate the globe, reset zoom, pan, or camera framing.
+      // Source frames intentionally trail the mother quaternion, so compute the
+      // selected object's direction in its OWN frame, then ask the mother frame
+      // to rotate that direction onto the camera-facing hemisphere.
+      const kind = ud.interactKind;
+      const sourceFrame = kind === "satellite"
+        ? (ud.innerSatellite ? motherFrame : farParticleFrame)
+        : kind === "node" ? networkFrame
+        : kind === "particle" ? particleFrame : motherFrame;
+      if (kind !== "core" && (paramsRef.current.selectionFacingStrength || 0) > 0) {
+        modelGroup.updateMatrixWorld(true);
+        // worldCenter is the true picked position (facet centroid if needed).
+        const localDirection = sourceFrame.worldToLocal(worldCenter.clone()).normalize();
+        const currentDirection = localDirection.applyQuaternion(motherFrame.quaternion).normalize();
+        const globeOrigin = modelGroup.getWorldPosition(new THREE.Vector3());
+        const faceToViewer = camera.position.clone().sub(globeOrigin).normalize();
+        if (currentDirection.lengthSq() > 0.01 && faceToViewer.lengthSq() > 0.01) {
+          const rotateToFace = new THREE.Quaternion().setFromUnitVectors(currentDirection, faceToViewer);
+          const strength = THREE.MathUtils.clamp(paramsRef.current.selectionFacingStrength,0,1);
+          rotateToFace.slerp(new THREE.Quaternion(), 1-strength);
+          dragDesiredQuat.copy(motherFrame.quaternion).premultiply(rotateToFace).normalize();
+        }
+      }
       angularVelocity.x = 0;
       angularVelocity.y = 0;
       const memoKey = ud.interactKind === "facet" ? ud.memoKey : null;
@@ -6503,10 +6571,13 @@ function PerspectiveSphereWidget() {
       // Touch response is separate from the existing drag resistance setting.
       const responseMultiplier = paramsRef.current.mobileCameraActive ? paramsRef.current.mobileTouchResponse : 1;
       motherFrame.quaternion.slerp(dragDesiredQuat,dampAlpha(27 * responseMultiplier / (1 + 2.5 * paramsRef.current.dragWeight),dt));
-      networkFrame.quaternion.slerp(motherFrame.quaternion,dampAlpha(2.5*paramsRef.current.networkGravity,dt));
-      particleFrame.quaternion.slerp(motherFrame.quaternion,dampAlpha(1.35*paramsRef.current.particleGravity,dt));
+      networkFrame.quaternion.slerp(motherFrame.quaternion,dampAlpha(
+        Math.max(2.5*paramsRef.current.networkGravity, focusTargetRef.current.active && focusTargetRef.current.kind==="node" ? 8.5:0),dt));
+      particleFrame.quaternion.slerp(motherFrame.quaternion,dampAlpha(
+        Math.max(1.35*paramsRef.current.particleGravity, focusTargetRef.current.active && focusTargetRef.current.kind==="particle" ? 8.5:0),dt));
       farNetworkFrame.quaternion.slerp(motherFrame.quaternion,dampAlpha(1.6*paramsRef.current.networkGravity,dt));
-      farParticleFrame.quaternion.slerp(motherFrame.quaternion,dampAlpha(0.9*paramsRef.current.particleGravity,dt));
+      farParticleFrame.quaternion.slerp(motherFrame.quaternion,dampAlpha(
+        Math.max(0.9*paramsRef.current.particleGravity, focusTargetRef.current.active && focusTargetRef.current.kind==="satellite" && focusTargetRef.current.satelliteSpace==="outer" ? 8.5:0),dt));
       panCurrent.lerp(panTarget,dampAlpha(11,dt));
       const focusState = focusTargetRef.current;
       const targetTimeScale = focusState.active ? 0.04 : 1;
@@ -7113,7 +7184,7 @@ function PerspectiveSphereWidget() {
         macroParticleMat.size = 0.036 + netBri * 0.016;
       }
       thoughtSatellites.forEach((sat)=>{
-        const {mesh,material,haloMaterial,idx,sphereMesh,crystalMesh,meteorMesh,matrixGroup,matrixCore,matrixRing,innerMesh,baseColor,card} = sat;
+        const {mesh,material,haloMaterial,idx,sphereMesh,crystalMesh,meteorMesh,meteorEdges,matrixGroup,matrixCore,matrixRing,matrixOuterRing,innerMesh,baseColor,card} = sat;
         const collected = (paramsRef.current.collectedIds || []).includes(card.uid);
         const displayMode=paramsRef.current.satelliteDisplayMode;
         const outerGoal=displayMode==='all' ? 1 : displayMode==='dim' ? (collected ? 0.46 : 1) : (collected ? 0 : 1);
@@ -7127,36 +7198,65 @@ function PerspectiveSphereWidget() {
           : paletteTone(particlePaletteKey, "satellite", idx, paramsRef.current.particleHue + paramsRef.current.satelliteHue);
         material.color.copy(baseTheme);
         crystalMesh.material.color.copy(baseTheme);
-        meteorMesh.material.color.copy(baseTheme).offsetHSL(0, 0, -0.05);
+        meteorMesh.material.color.copy(baseTheme).offsetHSL(0, 0, -0.055);
+        meteorMesh.material.emissive.copy(baseTheme);
+        meteorEdges.material.color.copy(baseTheme).offsetHSL(0, -0.08, -0.22);
         matrixCore.material.color.copy(baseTheme);
         matrixRing.material.color.copy(baseTheme).offsetHSL(0.06, 0, 0.1);
+        matrixOuterRing.material.color.copy(baseTheme).offsetHSL(-0.04,0,0.14);
         const glow=paramsRef.current.satelliteGlow;
         const opacity=paramsRef.current.satelliteOpacity;
         const breath=0.85+Math.sin(elapsedSim*1.5+idx*1.9)*0.15;
         const showStyle = paramsRef.current.satelliteStyle;
+        const innerStyle = paramsRef.current.innerSatelliteStyle || "matrix";
+        const facetDefinition = THREE.MathUtils.clamp(paramsRef.current.satelliteFacetDefinition ?? 0.74,0,1);
         sphereMesh.visible = showStyle === "sphere";
         crystalMesh.visible = showStyle === "crystal";
         meteorMesh.visible = showStyle === "meteor";
         matrixGroup.visible = showStyle === "matrix";
         [material, crystalMesh.material, meteorMesh.material, matrixCore.material].forEach((m)=>{ m.opacity=(0.44+glow*0.56)*breath*opacity; });
         matrixRing.material.opacity=(0.4+glow*0.3)*opacity;
+        matrixOuterRing.material.opacity=(0.24+glow*0.32)*opacity;
+        meteorMesh.material.emissiveIntensity=THREE.MathUtils.lerp(0.31,0.045,facetDefinition);
+        meteorMesh.material.roughness=THREE.MathUtils.lerp(0.95,0.64,facetDefinition);
+        meteorEdges.material.opacity=THREE.MathUtils.lerp(0.04,0.56,facetDefinition)*opacity*sat.outerBlend;
         haloMaterial.color.copy(baseTheme);
-        haloMaterial.opacity=(showStyle === "matrix" ? 0.03 : glow*(0.45+breath*0.30))*opacity;
-        // The cloned inner satellite must use the SAME shape selection as its outer copy.
+        // Keep satellite aura, but the sharp silhouette must remain visible.
+        haloMaterial.opacity=(showStyle === "matrix" ? 0.035 : showStyle === "meteor" ? glow*0.22*opacity : glow*(0.45+breath*0.30)*opacity);
+        // Separate shape presets: uncollected outer != collected inner.
         const innerParts = innerMesh.children;
         if(innerParts.length >= 4){
-          innerParts[0].visible = showStyle === "sphere";
-          innerParts[1].visible = showStyle === "crystal";
-          innerParts[2].visible = showStyle === "meteor";
-          innerParts[3].visible = showStyle === "matrix";
+          innerParts[0].visible = innerStyle === "sphere";
+          innerParts[1].visible = innerStyle === "crystal";
+          innerParts[2].visible = innerStyle === "meteor";
+          innerParts[3].visible = innerStyle === "matrix";
+          // Inner geometry uses cloned materials: no shared mutable side effects.
+          innerParts[0].material.color.copy(baseTheme);
+          innerParts[1].material.color.copy(baseTheme);
+          innerParts[2].material.color.copy(meteorMesh.material.color);
+          innerParts[2].material.emissive.copy(baseTheme);
+          innerParts[2].material.emissiveIntensity=meteorMesh.material.emissiveIntensity;
+          innerParts[2].material.roughness=meteorMesh.material.roughness;
+          if(innerParts[2].children[0]){
+            innerParts[2].children[0].material.color.copy(meteorEdges.material.color);
+            innerParts[2].children[0].material.opacity=meteorEdges.material.opacity;
+          }
+          innerParts[3].children.forEach((child,k)=>{
+            if(child.material && child.material.color){
+              child.material.color.copy(k===0 ? baseTheme :
+                (k===1 ? matrixRing.material.color : matrixOuterRing.material.color));
+            }
+          });
+          innerParts[3].rotation.y += dt*0.42;
+          if (innerParts[3].children[2]) innerParts[3].children[2].rotation.y -= dt*0.82;
         }
-        innerParts.forEach(child=>{ if(child.isSprite) child.visible = showStyle !== "matrix"; });
+        innerParts.forEach(child=>{ if(child.isSprite) child.visible = innerStyle !== "matrix"; });
         mesh.scale.setScalar((0.95+glow*0.30+Math.sin(elapsedSim*1.9+idx)*0.09) * sat.outerBlend * paramsRef.current.satelliteSize);
         innerMesh.scale.setScalar(THREE.MathUtils.lerp(0.001, 0.72 * paramsRef.current.satelliteSize, sat.innerBlend));
         // No large white bloom in the core: match materials, but keep the halo hidden on matrix satellites.
         innerMesh.traverse((child)=>{ if (child.material && child.material.opacity != null) {
-          child.material.opacity = child.isSprite ? (showStyle === "matrix" ? 0 : 0.14 * sat.innerBlend * opacity)
-            : (child === innerParts[4] ? 0 : sat.innerBlend * opacity);
+          child.material.opacity = child.isSprite ? (innerStyle === "matrix" ? 0 : 0.14 * sat.innerBlend * opacity)
+            : (child === innerParts[4] ? 0 : (child.isLineSegments ? (0.34+facetDefinition*0.30) : 1) * sat.innerBlend * opacity);
         }});
         innerMesh.rotation.y += dt * 0.8;
         if (focusState.active && focusState.kind==="satellite" && focusState.satelliteIdx===idx) {
@@ -7391,9 +7491,9 @@ function PerspectiveSphereWidget() {
     setFarZoomRange({min:0,max:24});
     setFarZoom(5.00);setInnerZoom(1.20);setInertiaSeconds(1.8);
     setNetworkGravity(0.90);setParticleGravity(0.20);
-    setReverseCharge(0.3);setSatelliteGlow(100);setSatelliteOpacity(96);setSatelliteHue(0);setSatelliteStyle("sphere");setSatelliteDisplayMode("transfer");setSatelliteSize(125);
+    setReverseCharge(0.3);setSatelliteGlow(100);setSatelliteOpacity(96);setSatelliteHue(0);setSatelliteStyle("meteor");setInnerSatelliteStyle("matrix");setSatelliteFacetDefinition(74);setSatelliteDisplayMode("transfer");setSatelliteSize(130);
     setChargeBrightness(16);setDragResponseSeconds(0.35);setIdleResponseSeconds(1.0);setFocusCenteringEase(38);
-    setSelectionCameraMode("stay");setMemoMarkerSize(100);setFacetSelectionSpread(26);setBeaconMotion("fade");setBeaconColor("#55ddff");
+    setSelectionCameraMode("stay");setSelectionFacingStrength(100);setMemoMarkerSize(100);setFacetSelectionSpread(26);setBeaconMotion("fade");setBeaconColor("#55ddff");
     setGlobalPalette("classic29");setCoreTheme("inherit");setTriangleTheme("inherit");setNetworkTheme("inherit");setParticleTheme("inherit");
     setCoreHue(0);setTriangleHue(0);setNetworkHue(0);setParticleHue(0);setFloorRingOpacity(0);
     setMorphSpeedEmpty(100);setMorphSpeedOneToThree(50);setMorphSpeedDecay(5);setMorphSpeedFloor(10);
@@ -7906,12 +8006,13 @@ jsxs("details",{key:"selection",className:"oc-category",open:openSections.includ
     jsxs("summary",{className:"oc-category-heading",children:[jsx("span",{className:"oc-category-icon",children:"▸"}),jsxs("span",{className:"oc-category-label",children:[jsx("strong",{children:"元件選取與指示環"}),jsx("small",{children:"不跳視角、三角 Memo 印記、選取環"})]})]}),
     jsxs("div",{className:"oc-category-content",children:[
 jsxs("label",{className:"text-xs text-foreground font-medium flex flex-col gap-1",children:["點選元件後的視角動作",jsx("select",{value:selectionCameraMode,onChange:e=>setSelectionCameraMode(e.target.value),className:"h-9 rounded-lg border border-border bg-muted px-2",children:[
-jsx("option",{value:"stay",children:"固定原視角（預設）"}),
+jsx("option",{value:"stay",children:"鏡頭保持原構圖（預設）"}),
 jsx("option",{value:"soft",children:"柔和注視 · 輕微偏轉"}),
 jsx("option",{value:"center",children:"完整置中 · 連續動畫"})
 ]})]}),
-jsx("p",{className:"oc-tuning-note",children:"選取不再強迫球體轉向。固定原視角可避免失去方位；需要時再選柔和注視或完整置中。"}),
-jsx(Slider,{label:"元件轉至正前方 · 柔和度",value:[focusCenteringEase],onValueChange:([v])=>setFocusCenteringEase(v),min:0,max:100,step:1,formatValue:v=>fmtPct(v/100)}),
+jsx("p",{className:"oc-tuning-note",children:"預設：點選後讓元件沿當下球面旋至鏡頭正前方；不移動整球中心、不改變拖曳後的取景。若選『柔和注視／完整置中』才會額外改變鏡頭角度。"}),
+jsx(Slider,{label:"點選元件 · 就地轉正程度",value:[selectionFacingStrength],onValueChange:([v])=>setSelectionFacingStrength(v),min:0,max:100,step:5,formatValue:v=>fmtPct(v/100)}),
+jsx(Slider,{label:"鏡頭額外注視 · 柔和度",value:[focusCenteringEase],onValueChange:([v])=>setFocusCenteringEase(v),min:0,max:100,step:1,formatValue:v=>fmtPct(v/100)}),
 jsx(Slider,{label:"三角 Memo 印記 · 大小",value:[memoMarkerSize],onValueChange:([v])=>setMemoMarkerSize(v),min:50,max:160,step:5,formatValue:v=>fmtPct(v/100)}),
 jsx(Slider,{label:"選取三角面 · 周圍展開幅度",value:[facetSelectionSpread],onValueChange:([v])=>setFacetSelectionSpread(v),min:0,max:100,step:1,formatValue:v=>fmtPct(v/100)}),
 jsxs("div",{className:"grid grid-cols-2 gap-2.5",children:[
@@ -7944,7 +8045,14 @@ jsxs("details",{key:"palettes",className:"oc-category",open:openSections.include
 jsxs("details",{key:"satellites",className:"oc-category",open:openSections.includes("satellites"),onToggle:(e)=>handleSectionToggle("satellites",e.currentTarget.open),children:[
     jsxs("summary",{className:"oc-category-heading",children:[jsx("span",{className:"oc-category-icon",children:"▸"}),jsxs("span",{className:"oc-category-label",children:[jsx("strong",{children:"思維衛星"}),jsx("small",{children:"衛星造型、亮度、透明度與色調"})]})]}),
     jsxs("div",{className:"oc-category-content",children:[jsxs("div",{className:"grid grid-cols-2 gap-2.5",children:[
-            /* @__PURE__ */ jsxs("label",{className:"text-xs text-foreground font-medium flex flex-col gap-1",children:["思維衛星型態",/* @__PURE__ */ jsx("select",{value:satelliteStyle,onChange:(e)=>setSatelliteStyle(e.target.value),className:"h-9 rounded-lg border border-border bg-muted px-2",children:[/* @__PURE__ */ jsx("option",{value:"sphere",children:"球體群"}),/* @__PURE__ */ jsx("option",{value:"crystal",children:"不規則水晶體群"}),/* @__PURE__ */ jsx("option",{value:"meteor",children:"不規則隕石群"}),/* @__PURE__ */ jsx("option",{value:"matrix",children:"小型動態矩陣星網體"})]})]}),
+            /* @__PURE__ */ jsxs("label",{className:"text-xs text-foreground font-medium flex flex-col gap-1",children:["外部思維衛星 · 未收藏造型",/* @__PURE__ */ jsx("select",{value:satelliteStyle,onChange:(e)=>setSatelliteStyle(e.target.value),className:"h-9 rounded-lg border border-border bg-muted px-2",children:[/* @__PURE__ */ jsx("option",{value:"sphere",children:"球體群"}),/* @__PURE__ */ jsx("option",{value:"crystal",children:"不規則水晶體群"}),/* @__PURE__ */ jsx("option",{value:"meteor",children:"不規則隕石群"}),/* @__PURE__ */ jsx("option",{value:"matrix",children:"小型動態矩陣星網體"})]})]}),
+            /* @__PURE__ */ jsxs("label",{className:"text-xs text-foreground font-medium flex flex-col gap-1",children:["內核思維衛星 · 收藏後造型",jsx("select",{value:innerSatelliteStyle,onChange:e=>setInnerSatelliteStyle(e.target.value),className:"h-9 rounded-lg border border-border bg-muted px-2",children:[
+              jsx("option",{value:"matrix",children:"小型動態矩陣星網體"}),
+              jsx("option",{value:"meteor",children:"不規則隕石群"}),
+              jsx("option",{value:"crystal",children:"不規則水晶體群"}),
+              jsx("option",{value:"sphere",children:"球體群"})
+            ]})]}),
+            /* @__PURE__ */ jsx(Slider,{label:"3D 稜面清晰度",value:[satelliteFacetDefinition],onValueChange:([v])=>setSatelliteFacetDefinition(v),min:0,max:100,step:1,formatValue:v=>fmtPct(v/100)}),
             /* @__PURE__ */ jsx(Slider,{label:"思維衛星透明度",value:[satelliteOpacity],onValueChange:([v])=>setSatelliteOpacity(v),min:10,max:100,step:1,formatValue:v=>fmtPct(v/100)}),
             /* @__PURE__ */ jsx(Slider,{label:"思維衛星彩光強度",value:[satelliteGlow],onValueChange:([v])=>setSatelliteGlow(v),min:0,max:100,step:1,formatValue:v=>fmtPct(v/100)}),
             /* @__PURE__ */ jsx(Slider,{label:"思維衛星彩調環",value:[satelliteHue],onValueChange:([v])=>setSatelliteHue(v),min:-180,max:180,step:1,formatValue:v=>fmt(v,0,"°")}),
@@ -7954,7 +8062,7 @@ jsxs("details",{key:"satellites",className:"oc-category",open:openSections.inclu
               jsx("option",{value:"transfer",children:"收藏後縮入內核"}),
               jsx("option",{value:"dim",children:"已收藏保持半透明"})
             ]})]})
-          ]}), jsx("p",{className:"oc-tuning-note",children:"預設顯示所有衛星；收藏移入內核是選用的視覺模式。內外衛星材質獨立，調亮不會互相覆蓋。"})]})
+          ]}), jsx("p",{className:"oc-tuning-note",children:"預設：外部不規則立體稜面隕石，收藏後縮進內核並轉換成動態星網體。兩者造型獨立，可隨時切換。"})]})
  ]}),
 jsxs("details",{key:"text",className:"oc-category",open:openSections.includes("text"),onToggle:(e)=>handleSectionToggle("text",e.currentTarget.open),children:[
     jsxs("summary",{className:"oc-category-heading",children:[jsx("span",{className:"oc-category-icon",children:"▸"}),jsxs("span",{className:"oc-category-label",children:[jsx("strong",{children:"環繞與漂浮文字"}),jsx("small",{children:"文字排列、動態與消失參數"})]})]}),
