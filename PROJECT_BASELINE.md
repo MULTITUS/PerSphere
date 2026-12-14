@@ -41,6 +41,27 @@ PerSphere is a spatial studio for exploring multiple perspectives, thoughts and 
 
 Do not describe code-only changes as tested or accepted.
 
+## Hands-off publishing experience / 使用者確認的免手動工作流程（2026-12-15）
+
+The user should never be asked to manually download and re-upload new app files merely to try an update. The established experience is:
+
+1. The user requests a change or shares feedback in chat.
+2. The assistant modifies PerSphere code through GitHub, checks syntax/static regressions, and commits changes with descriptive messages; never claim Safari/WebGL behavior was tested without proof.
+3. On publication, the assistant delivers **the same permanent live URL**: https://multitus.github.io/PerSphere/ . Safari/Chrome can refresh to load the published version, although GitHub Pages deployment and browser cache can cause a delay. Verify the live deploy when possible.
+4. The exact source of every code update is automatically retained by **Git commits**. The assistant additionally preserves meaningful UI release snapshots in `versions/vX.Y/index.html` with isolated storage identifiers and updates the browsable `versions/index.html`. Create clear milestone branches/tags at important accepted stages.
+5. The assistant supplies both a **latest-version link** and a **version-history link** in release replies, together with changes, verification status and any known issue.
+6. The user can revisit an older visual build without disturbing the current website, or request restoration of a prior code commit. Avoid force-push, deleting history, or overwriting milestone refs.
+7. Important changes to product design language are recorded in this baseline; do not silently replace an accepted aesthetic. Treat v4.4 as first iPhone Safari observed working, but v4.5/v4.6 are not automatically accepted as device-tested.
+
+**Important limits:** GitHub does not create or deploy code changes from chat on its own: the assistant must execute the change when asked and tools/permissions are available. A Git commit saves code, but browser-local favourites, Memo and settings need independent JSON export/backups. Historical preview pages have isolated storage keys, not synchronised personal data. GitHub Pages is public.
+
+### Browse & compare versions
+
+- Versions homepage: https://multitus.github.io/PerSphere/versions/
+- v4.4 (previously observed working on iPhone Safari via Tiiny): https://multitus.github.io/PerSphere/versions/v4.4/
+- v4.5 (static-check candidate): https://multitus.github.io/PerSphere/versions/v4.5/
+- v4.6 (static-check candidate): https://multitus.github.io/PerSphere/versions/v4.6/
+
 ## Update and release policy
 
 - Keep `main` as the public Pages branch. Current v4.6 presence on main predates the more cautious release policy.
