@@ -1,0 +1,120 @@
+<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>PerspectiveSphere · Orbit 01</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f9f6ee;color:#24201c;font:16px/1.7 system-ui;--gold:#8a531a}header,footer,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{justify-content:space-between;padding:16px 5vw}header{border-bottom:1px solid #24170022}header b{font:21px Georgia;letter-spacing:-.5px}header b:before{content:'◉ ';color:#b96b12}button,label{cursor:pointer;font:inherit;font-size:14px;color:inherit;background:transparent;padding:10px 15px;border:1px solid #33211036;border-radius:40px;min-height:44px}button:hover,label:hover{background:#edd8af}.solid,.solid:hover{background:#24201c;color:white}.link{border:none;padding:7px}.tag,small{font:12px/1.6 system-ui;color:var(--gold);letter-spacing:1px}.tag{letter-spacing:2px;font-weight:600}main{display:grid;grid-template-columns:1fr 1.12fr;align-items:center;min-height:76vh;padding:0 5vw}section{grid-area:1/1;min-width:0;max-width:580px;padding:24px 0}aside{grid-area:1/2;position:relative;text-align:center}canvas{display:block;width:100%;height:min(66vh,57vw);touch-action:none;cursor:grab}h1,h2{font-family:Georgia,"Noto Serif TC","Songti TC",serif;line-height:1.32;letter-spacing:-.03em;white-space:pre-line;margin:18px 0;font-size:clamp(34px,3.65vw,62px)}h2{font-size:25px}textarea{display:block;padding:12px 0;width:100%;background:transparent;color:inherit;border:0;border-bottom:1px solid #ac9162;font:inherit;resize:vertical;margin-bottom:18px}p{white-space:pre-wrap;overflow-wrap:anywhere}#thought{font-size:18px;min-height:65px}#topic{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:block;border:0;border-radius:0;padding:0;color:#645640}#samples{margin:18px 0}footer{font-size:12px;color:#765e47}dialog{width:min(510px,94vw);background:#fffcf4;border:0;border-radius:18px;padding:24px;max-height:86dvh}dialog::backdrop{background:#241b1355;backdrop-filter:blur(5px)}hr{border:0;border-top:1px solid #36281028;margin:20px 0}article{border-top:1px solid #30201030;padding:16px 0}article button{max-width:100%;overflow-wrap:anywhere;text-align:left}body.plain aside,[hidden]{display:none!important}body.plain main{display:block;max-width:820px;margin:auto}body.plain section{max-width:none}#msg{color:#924611}#swipe{touch-action:pan-y}
+@media(max-width:760px){header{padding:8px 4vw;gap:2px}header b{font-size:18px}header button{padding:6px 10px;font-size:13px}main{display:flex;flex-direction:column;min-height:auto}section,aside{width:100%}canvas{height:clamp(176px,31svh,320px)}section{padding:12px 0}h1{font-size:clamp(28px,7.5vw,40px);margin:10px 0}#thought{font-size:16px;margin:10px 0;min-height:56px}.row{gap:6px}button,label{padding:8px 11px}footer{padding:8px 5vw}#topic{min-height:32px}#samples{margin:10px 0}}
+</style>
+<header><b>PerspectiveSphere</b><div><button id=mode class=link>純文字</button> <button id=shelf>我的軌道</button></div></header>
+<main><aside><canvas aria-label="拖曳旋轉，點衛星閱讀，也可用左右鍵"></canvas><small id=hint>拖曳旋轉 · 點一顆衛星試讀</small> <button class=link id=pause>暫停</button></aside>
+<section><div id=home><div class=tag>01　/　OPEN ORBIT</div><h1>今天，有什麼<br>留在你心裡？</h1>
+<textarea rows=2 id=input maxlength=3000 placeholder="一句話就好，也可以先試試下方的故事。"></textarea>
+<div class=row><button id=go class=solid>探索　↗</button><button id=keep>讓它公轉</button></div>
+<div id=samples class=row><small>試讀</small><button id=work>效率的代價</button><button id=family>螢光棒</button></div>
+<small>離線試玩 · 依關鍵字選用預寫觀點，不傳送原文。<br>「讓它公轉」只保存原文，不分析。</small></div>
+<div id=read hidden><button id=topic></button><div id=swipe><div class=tag id=num></div><h1 id=headline></h1><p id=thought></p></div>
+<div class=row><button id=prev aria-label=上一個觀點>←</button><button id=next class=solid>下一個觀點 →</button><button id=note>留一句話</button><button id=star aria-label=收藏>☆</button></div>
+<div class=row><button class=link id=back>↖ 回首頁</button><small id=source></small></div></div>
+<p id=msg role=status></p></section></main>
+<footer><span>PERSPHERE　 /　 ORBIT PREVIEW　01</span><span id=storage>只存此瀏覽器，重要內容請匯出備份。</span></footer>
+<dialog><div class=row><button id=close>關閉 ×</button><small id=title></small></div><div id=body></div></dialog>
+<script>
+const $=id=>document.getElementById(id), D=document.querySelector('dialog'), B=$('body')
+const sets=[
+['新的視角',
+'鏡頭|如果沒有旁白，\n畫面裡發生了什麼？|試著只留下看得見的動作和聽得到的原話。你剛才刪掉了哪一句猜測？',
+'時間|哪一秒開始，\n事情變了味？|把畫面倒帶十秒。那時候，你原本以為接下來會發生什麼？',
+'反方|如果你猜錯了呢？|想一個也說得通、卻跟第一個直覺相反的解釋。什麼線索能分辨兩者？',
+'代價|什麼都不做，\n也有個價碼。|如果維持原樣一個月，你會省下什麼，又會付出什麼？',
+'換位|另一個人會怎麼\n給這件事下標題？|不用同意他的版本。你會想問他哪個細節？',
+'實驗|先試一件\n可以反悔的小事。|哪個十分鐘內能做的小動作，會讓你明天少猜一點？'],
+['工作與價值',
+'辦公室生存法則|效率的獎勵，\n有時候是更多工作。|工具省下兩小時，主管的行事曆上可能只多了兩小時空檔。誰決定這段時間拿來做什麼？',
+'生意人的眼光|你創造了價值。\n誰取得了價值？|沿著省下來的工時往下追，最後誰省了錢、誰少了加班、誰多接了一個案子？',
+'另一種人生|靠消除工作，\n能不能賺錢？|如果隔壁公司也每天做同一件苦差事，他們願意花多少錢讓它消失？',
+'老闆的腦袋|他看見了快，\n看見了原因嗎？|他可能以為今天的案子特別簡單。舊流程和新流程放在一起，他會看到什麼？',
+'不太好聽的可能|你們談過交換條件嗎？|假如你最想換到的是早一小時下班，你有讓對方知道嗎？',
+'家裡的視角|省下來的力氣，\n能帶回家嗎？|如果今天回到家還有精神陪孩子玩，這份改善對你值多少？',
+'反方|工具休假一天，\n誰會先發現？|想像你不在場。同事能自己用嗎？如果每次都得找你，維護成本也要算進去。'],
+['彼此的世界',
+'共同點|原來，我們都想\n買到那支螢光棒。|一個人期待拿到它，另一個人可能期待看見那張笑臉。那一晚，各自落空的是什麼？',
+'交換故事|你也有過嗎？|有沒有一次，你連東西到手後的畫面都想好了，最後卻沒買到？',
+'時間差|大人已經想到以後，\n孩子還在昨天。|一個人在想未來怎麼教孩子用錢，另一個人可能還在想櫃檯上空掉的那一格。',
+'反過來想|如果還有最後一支呢？|要是買到了，關於錢的那場對話還會發生嗎？',
+'一句話|把計畫講的道理，\n先縮成一句。|如果只剩回座位前的十秒，你最希望對方知道什麼？',
+'十年以後|你想留住哪一幕？|是那支螢光棒的樣子，還是後來有人問你「你也有過嗎？」']]
+let db=[],cur=null,idx=0,plain=false
+const key='persphere.orbit.01'
+function valid(r){return r&&typeof r.id==='string'&&typeof r.text==='string'&&Array.isArray(r.cards)&&r.cards.length<=12&&r.cards.every(c=>Array.isArray(c)&&c.length===3&&c.every(s=>typeof s==='string'))&&Array.isArray(r.notes)&&r.notes.every(n=>typeof n==='string')&&Array.isArray(r.stars)}
+let locked=false
+try{db=JSON.parse(localStorage.getItem(key)||'[]');if(!db.every(valid))throw Error()}catch{db=[];locked=true;$('storage').textContent='無法讀取本機資料，請匯出本次內容。'}
+function save(){try{if(locked)throw Error();localStorage.setItem(key,JSON.stringify(db))}catch{$('storage').textContent='僅此頁暫存，關閉前請匯出！'}}
+function add(tag,t,fn){let e=document.createElement(tag);e.textContent=t;if(fn)e.onclick=fn;B.append(e);return e}
+function modal(t){$('title').textContent=t;B.replaceChildren();if(!D.open)D.showModal()}
+$('close').onclick=()=>D.close()
+function start(text,k,custom){
+ if(!text.trim()){$('msg').textContent='先寫一句，或點下方故事試讀。';return}
+ let cards=custom||(k<0?[]:sets[k].slice(1).map(s=>s.split('|')))
+ let r={text,id:new Date().toISOString(),cards,notes:[],stars:[],pos:0,label:custom?'AI 觀點':k<0?'私人原文':sets[k][0]+' · 預寫'}
+ db.unshift(r);save();$('input').value='';$('msg').textContent='';if(k<0&&!custom){$('msg').textContent='已放入我的軌道。';return}openR(r)
+}
+function pick(t){return /螢光棒|荧光棒/.test(t)?2:/自動化|效率|工具|省.*時間|自动化/.test(t)?1:0}
+$('go').onclick=()=>start($('input').value,pick($('input').value));$('keep').onclick=()=>start($('input').value,-1)
+$('work').onclick=()=>start('我做了工具省下好多時間，老闆卻給我更多工作。',1)
+$('family').onclick=()=>start('那天，我們沒買到想要的螢光棒。',2)
+function openR(r){D.close();cur=r;$('read').hidden=false;$('home').hidden=true;show(Number.isInteger(r.pos)?r.pos:0)}
+function show(i){let n=cur.cards.length;idx=((i%n)+n)%n;cur.pos=idx;save();let [a,b,c]=cur.cards[idx]
+$('topic').textContent='↗ '+cur.text;$('num').textContent='0'+(idx+1)+' / 0'+n+'　 ·　 '+a;$('headline').textContent=b;$('thought').textContent=c;$('source').textContent=cur.label;$('star').textContent=cur.stars.includes(idx)?'★':'☆';$('hint').textContent='點衛星 · 左右滑動文字';$('msg').textContent=''}
+$('back').onclick=()=>{cur=null;$('read').hidden=true;$('home').hidden=false;$('hint').textContent='拖曳旋轉 · 點一顆衛星試讀'}
+$('star').onclick=()=>{cur.stars=cur.stars.includes(idx)?cur.stars.filter(i=>i!==idx):cur.stars.concat(idx);show(idx)}
+$('prev').onclick=()=>show(idx-1);$('next').onclick=()=>show(idx+1)
+$('mode').onclick=()=>{plain=!plain;document.body.classList.toggle('plain',plain);$('mode').textContent=plain?'顯示球體':'純文字'}
+$('note').onclick=()=>{modal('留給自己');add('h2',cur.cards[idx][1]);let a=add('textarea','');a.rows=4;a.maxLength=3000;a.placeholder='這讓你想到了什麼？';add('button','保存想法',()=>{if(a.value.trim()){cur.notes.push(cur.cards[idx][0]+' · '+a.value);save();D.close();$('msg').textContent='已留下想法，點上方原文可回看。'}});a.focus()}
+function detail(r){modal(r.label);add('p',r.text);r.notes.forEach(n=>add('p',n));r.cards.forEach((c,i)=>{if(r.stars.includes(i))add('button','★ '+c[1],()=>{r.pos=i;openR(r)})});add('hr','');if(r.cards.length)add('button','繼續探索',()=>openR(r));else add('button','保留原文並另開探索',()=>{start(r.text,pick(r.text))})
+add('button','刪除此筆',()=>{if(confirm('確定刪除此筆與筆記？')){db=db.filter(x=>x!==r);save();if(cur===r)$('back').click();shelf()}})}
+$('topic').onclick=()=>detail(cur)
+function shelf(){modal('我的軌道 · '+db.length);add('p','資料僅存於此瀏覽器。清除資料或結束無痕模式可能遺失，請另存未加密的備份。')
+add('button','匯出 JSON',()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='Orbit-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)})
+let f=add('input','');f.type='file';f.hidden=true;f.onchange=async()=>{try{let list=JSON.parse(await f.files[0].text());if(!Array.isArray(list)||!list.every(valid))throw Error();for(let r of list)if(!db.some(x=>x.id===r.id))db.push(r);save();shelf()}catch{add('p','無法讀取備份。')}};add('button','匯入缺少的紀錄',()=>f.click())
+for(let r of db){add('hr','');add('small',r.id.slice(0,10)+' · '+r.label+' · '+r.notes.length+' 則想法');add('p',r.text.slice(0,100));add('button','查看',()=>detail(r));if(r.cards.length)add('button','繼續探索',()=>openR(r))}}
+$('shelf').onclick=shelf
+let sx,sy;$('swipe').onpointerdown=e=>{sx=e.clientX;sy=e.clientY};$('swipe').onpointerup=e=>{let dx=e.clientX-sx;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(e.clientY-sy))show(idx-Math.sign(dx))}
+document.onkeydown=e=>{if(cur&&!D.open&&['ArrowLeft','ArrowRight'].includes(e.key))show(idx+(e.key==='ArrowLeft'?-1:1))}
+const cv=document.querySelector('canvas'),g=cv.getContext('2d'),tau=2*Math.PI
+let angle=.17,tilt=-.25,drag=null,points=[],stop=matchMedia('(prefers-reduced-motion: reduce)').matches,last=0
+function pauseLabel(){$('pause').textContent=stop?'繼續轉動':'暫停'}
+pauseLabel();$('pause').onclick=()=>{stop=!stop;pauseLabel()}
+const verts=[[0,1,0],[0,-1,0]],faces=[]
+for(let i=0;i<10;i++){let a=i*tau/10;verts.push([Math.cos(a)*.8944,i%2?-.4472:.4472,Math.sin(a)*.8944]);faces.push([i%2,i+2,2+(i+2)%10],[i+2,2+(i+1)%10,2+(i+2)%10])}
+let edges={}
+function mid(a,b){let k=[a,b].sort().join();if(edges[k])return edges[k];let v=verts[a].map((x,j)=>x+verts[b][j]),l=Math.hypot(...v);verts.push(v.map(x=>x/l));return edges[k]=verts.length-1}
+for(let t=0;t<2;t++){for(let [a,b,c] of faces.splice(0)){let d=mid(a,b),e=mid(b,c),f=mid(a,c);faces.push([a,d,f],[b,e,d],[c,f,e],[d,e,f])}}
+function draw(ts){requestAnimationFrame(draw);if(plain||ts-last<32)return;last=ts;if(!stop&&!drag&&!D.open)angle+=.0026
+let w=cv.clientWidth,h=cv.clientHeight,q=Math.min(devicePixelRatio,2),R=Math.min(w*.345,h*.39)
+if(cv.width!==Math.round(w*q)||cv.height!==Math.round(h*q)){cv.width=Math.round(w*q);cv.height=Math.round(h*q)}
+g.setTransform(q,0,0,q,0,0);g.clearRect(0,0,w,h);g.translate(w/2,h/2)
+function dot(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,tau);g.fill()}
+function glow(x,y,r,c){let grad=g.createRadialGradient(x,y,0,x,y,r);grad.addColorStop(0,c);grad.addColorStop(1,'#ffc54200');dot(x,y,r,grad)}
+glow(0,0,R*1.34,'#ffb41adb');let ca=Math.cos(angle),sa=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt)
+let V=verts.map(([x,y,z])=>{let d=z*ca-x*sa;return [(x*ca+z*sa)*R,(y*ct-d*st)*R,d*ct+y*st]})
+g.lineWidth=.55
+for(let [i,j,k] of faces){let a=V[i],b=V[j],c=V[k];g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineTo(c[0],c[1]);g.closePath();g.strokeStyle=a[2]>0?'#84522069':'#ac76142b';g.stroke();g.fillStyle=i%4===0?'#eca62230':'#fffbec30';g.fill()}
+for(let [x,y,z] of V)dot(x,y,z>0?1.45:.7,z>0?'#fff':'#cc893e')
+glow(0,0,R*.4,'#fff');dot(0,0,R*.075,'#fffce5')
+for(let t of [-.28,.56]){g.strokeStyle='#ac6a1b99';g.beginPath();g.ellipse(0,0,R*1.34,R*.69,t,0,tau);g.stroke()}
+points=[];let n=cur?cur.cards.length:7
+for(let i=0;i<n;i++){let a=i*tau/n+angle,x=R*1.15*Math.cos(a),y=R*1.12*Math.sin(a),on=cur&&idx===i;points.push([x,y]);glow(x,y,on?28:17,'#ffad00');dot(x,y,on?11:7,'#fff9eb');dot(x,y,on?8:5,on?'#332619':'#cc7a08');dot(x-1,y-1,1.6,'white')}}
+requestAnimationFrame(draw)
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,angle,tilt]}
+cv.onpointermove=e=>{if(drag){angle=drag[2]+(e.clientX-drag[0])*.009;tilt=drag[3]+(e.clientY-drag[1])*.009}}
+cv.onpointercancel=()=>drag=null
+cv.onpointerup=e=>{if(!drag)return;let moved=Math.hypot(e.clientX-drag[0],e.clientY-drag[1]);drag=null;if(moved>9)return;let r=cv.getBoundingClientRect(),ds=points.map(([x,y])=>Math.hypot(e.clientX-r.x-r.width/2-x,e.clientY-r.y-r.height/2-y)),m=Math.min(...ds);if(m<27){if(!cur){if($('input').value.trim())$('go').click();else $('work').click()}show(ds.indexOf(m))}}
+if(document.documentElement.dataset.local==='yes'){
+ $('samples').nextElementSibling.textContent='探索使用預寫內容，僅「本機 AI」傳送原文至本機模型。';const ai=document.createElement('button');ai.textContent='本機 AI';$('go').after(ai)
+ ai.onclick=async()=>{
+ let text=$('input').value.trim();if(!text)return $('msg').textContent='先寫一句。'
+ ai.disabled=true;$('msg').textContent='本機模型生成中…'
+ try{let res=await fetch('/ideas',{method:'POST',body:JSON.stringify({text})});if(!res.ok)throw Error()
+ let cards=await res.json();if(!cur&&$('input').value.trim()===text)start(text,0,cards)}
+ catch{$('msg').textContent='模型未回應或格式不完整。原文已保留，可選離線探索。'}finally{ai.disabled=false}
+ }
+}
+</script></html>
