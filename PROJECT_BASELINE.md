@@ -11,8 +11,9 @@ PerSphere is a spatial studio for exploring multiple perspectives, thoughts and 
 - Live site: https://multitus.github.io/PerSphere/
 - Repository: https://github.com/MULTITUS/PerSphere
 - GitHub Pages source: `main`, `/(root)`
-- `main` currently contains **v4.6 candidate**. This is **not yet confirmed working on iPhone Safari**.
+- `main` currently contains **v4.7 candidate**. The JavaScript syntax check passed; real Safari/WebGL smoothness and inner facets remain unverified.
 - Main code file: `index.html`
+- In-app release timeline: **◷ 版本** next to the adjustment button; metadata in `versions/manifest.json`, with release-specific Memo and acceptance status. Each playable version is archived under `versions/vX.Y/index.html`.
 - CHANGELOG: `CHANGELOG.md`
 
 ### Recovery checkpoints
@@ -21,6 +22,8 @@ PerSphere is a spatial studio for exploring multiple perspectives, thoughts and 
 | --- | --- | --- | --- |
 | v4.5 mobile-performance baseline | `milestone/v4.5-mobile-baseline` | `45e7eee45494d23a79937c21942d941d78e0e742` | Static validation passed; separate v4.4 tested running in iPhone Safari. v4.5 itself not yet confirmed on iPhone. |
 | v4.6 faceted & selection candidate | `milestone/v4.6-faceted-selection-candidate` | `f6f89a4451777e8d89abb1d12b1bae3e3a65ebb6` | Static checks passed; device/WebGL visual and interactive acceptance pending. |
+
+| v4.7 timeline & stable-focus candidate | `milestone/v4.7-timeline-focus-candidate` | See branch head / CHANGELOG | Static checks passed; new iPhone/WebGL rendering and satellite focus ease pending real-device acceptance. |
 
 **Do not edit milestone branches.** Preserve their original commit refs. For recovery, restore the relevant `index.html` from the checkpoint to `main` through an explicit reviewed change. A commit SHA is the definitive version reference.
 
