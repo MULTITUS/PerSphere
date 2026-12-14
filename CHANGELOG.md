@@ -1,5 +1,24 @@
 # PerSphere — Change Log
 
+## v4.7 — Version Timeline & Stable Satellite Focus (2026-12-15)
+
+**Status:** JavaScript syntax/static checks passed. Real-device/WebGL smoothness and new inner-core geometry remain to be accepted by the user.
+
+- Added an in-app **◷ 版本** shortcut alongside the parameter panel, and a collapsible version timeline with release Memo, validation labels, and open-version links.
+- The version timeline reads `versions/manifest.json` on refresh; future releases can be appended without rewriting the panel. Git commits preserve all code changes; each public release receives a separately playable archived page.
+- Removed the bright cyan focus beacon **only for selected triangle facets**. Satellites keep their selection marker.
+- Inner matrix-star satellites now use a true shaded low-poly 3D core with visible polygon edges and stronger nested star-frame lines. This is separate from the outer uncollected meteor.
+- Satellite selection no longer triggers the entire globe's surrounding-shell blast. In-place facing now uses a controlled ~1.08-second ease curve and can be interrupted by manual dragging.
+- Preserved current globe camera/framing, the palette editor, memo features, settings and JSON import/export.
+- Latest: https://multitus.github.io/PerSphere/
+- Archive: https://multitus.github.io/PerSphere/versions/v4.7/
+- Browse release history: https://multitus.github.io/PerSphere/versions/
+
+**Potential tradeoffs / QA notes:**
+- Reduced satellite-selection explosion may feel less dramatic than v4.6; compare both.
+- The easing curve may need adjustment after real-device testing; no claim of zero jitter until Safari/Chrome validation.
+- Archived version pages isolate their storage keys from the live app. Browser-local Memo/collections/settings remain outside GitHub version control.
+
 ## v4.6 — Faceted Satellites & Spatial Facing
 
 Git commit: `f6f89a4451777e8d89abb1d12b1bae3e3a65ebb6`
