@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PerSphere · v4.6 | Faceted Satellites · In-Place Facing</title><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"><style>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PerSphere · v4.7 | Version Timeline · Stable Satellite Focus</title><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"><style>
 @import "https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap";@import "https://fonts.googleapis.com/icon?family=Material+Icons";
 
 
@@ -2225,6 +2225,17 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 .oc-tuning-heading{font-size:12px;font-weight:700;color:#264c83;margin-top:6px;padding:9px 11px;border-top:1px solid #d6e3f1;border-bottom:1px solid #e1eaf4;background:#f2f7ff;border-radius:9px}
 .oc-tuning-note{font:11px/1.5 system-ui;color:#64748b;margin-top:-4px}
 @media(max-width:640px){.oc-save-thought{padding:3px 6px!important}.oc-panel .oc-tuning-note{font-size:10px}}
+</style><style id="persphere-v47-timeline-style">
+.oc-release-timeline{display:grid;gap:10px;padding:12px!important}
+.oc-release-card{border:1px solid #e0e6ea;border-radius:10px;padding:12px 12px 10px;background:#fcfcfa;color:#344658}
+.oc-release-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-family:Georgia,serif;color:#b28d56}
+.oc-release-title strong{font-size:21px;font-weight:500}.oc-release-title span{font:10px system-ui;color:#73808b}
+.oc-release-card h4{font:600 13px/1.5 system-ui;color:#2b414f;margin:2px 0 3px}
+.oc-release-status{font:10px/1.5 system-ui;color:#7b8493;margin:0 0 6px}
+.oc-release-card ul{font:11px/1.65 system-ui;color:#506271;margin:6px 0 10px;padding-left:17px}
+.oc-release-card li{margin:0 0 4px}.oc-release-links{display:flex;gap:10px;flex-wrap:wrap}
+.oc-release-links a{font:600 11px system-ui;color:#40729b;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:640px){.oc-float-toolbar .oc-stage-btn{font-size:10px;padding:7px 8px}.oc-release-card{padding:10px}}
 </style><style id="oc38-archive-memo">
 .oc-library-toggle{position:absolute;top:62px;left:50%;transform:translateX(-50%);z-index:12;pointer-events:auto}
 .oc-library-panel{position:absolute;top:108px;left:50%;transform:translateX(-50%);z-index:14;width:min(370px,calc(100vw - 32px));max-height:min(55vh,480px);overflow:auto;border:1px solid #d8e3ed;border-radius:15px;background:#fffffff5;box-shadow:0 12px 45px #29476436;padding:12px;color:#334155}
@@ -2500,7 +2511,7 @@ body.oc-preview-mobile .oc-mobile-zoom-rail{
 @media(max-width:640px){.oc-mobile-perf-hud{top:calc(env(safe-area-inset-top,0px) + 104px)}}
 </style>
 
-</head><body><div class="dual-banner" style="font:12px/1.5 system-ui;position:fixed;z-index:50;left:16px;top:18px;background:#ffffffe8;border:1px solid #b5b2aa88;border-radius:14px;padding:10px 14px;pointer-events:none;color:#383c40;box-shadow:0 8px 22px #4442">OPEN CORE · v4.6 · SPATIAL FACING<br><b>遠觀 ⇄ 最內核</b>｜滾輪縮放 · 長按穿越 · 拖曳母體</div><div id="root"></div><script type="module">
+</head><body><div class="dual-banner" style="font:12px/1.5 system-ui;position:fixed;z-index:50;left:16px;top:18px;background:#ffffffe8;border:1px solid #b5b2aa88;border-radius:14px;padding:10px 14px;pointer-events:none;color:#383c40;box-shadow:0 8px 22px #4442">OPEN CORE · v4.7 · TIMELINE + STABLE FOCUS<br><b>遠觀 ⇄ 最內核</b>｜滾輪縮放 · 長按穿越 · 拖曳母體</div><div id="root"></div><script type="module">
 import { jsx, jsxs } from 'https://widgetlibs.static.usercontent.goog/react/jsx-runtime-Dc9ViRTo.js';
 import * as React from 'https://widgetlibs.static.usercontent.goog/react-Dd1pKoqe.js';
 import React__default, { useRef, useState, useEffect } from 'https://widgetlibs.static.usercontent.goog/react-Dd1pKoqe.js';
@@ -4347,6 +4358,7 @@ function createCycloramaTexture() {
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
+const OC_VERSION_FALLBACK = [{"version":"v4.7","date":"2026-12-15","title":"版本時光軸與動態穩定","status":"待實際驗收","memo":["調節面板內新增可累積的版本時光軸與更新 Memo。","三角面選取不再出現藍色選取光環。","內核矩陣星網的 3D 稜面、實體明暗與結構線加強。","衛星選取取消周邊球面爆開效果；轉正改為連續時間曲線，避免視覺跳動。"],"href":"versions/v4.7/"},{"version":"v4.6","date":"2026-12-15","title":"稜面思維衛星與就地轉正","status":"程式通過靜態檢查，已收到使用回饋","memo":["外部衛星改為不規則立體稜面造型。","收藏衛星轉入內核，以獨立矩陣星網呈現。","加入就地轉正控制；待改善內核稜線與跳動。"],"href":"versions/v4.6/"},{"version":"v4.5","date":"2026-12-14","title":"Mobile Performance","status":"程式基準，手機驗收未完成","memo":["行動裝置畫質、FPS 及拖曳反應調節。","改善核心鏡頭 FOV 與球形透視。"],"href":"versions/v4.5/"},{"version":"v4.4","date":"2026-12-12","title":"Fluid Zoom · Mobile","status":"已在 iPhone Safari 實測基本互動","memo":["首次確認 iPhone Safari 可載入 3D 球體。","衛星可點選、雜誌式文字可顯示。","手機視距控制改善；流暢度仍有待優化。"],"href":"versions/v4.4/"}];
 function App() {
   return /* @__PURE__ */ jsx(ErrorBoundary, { FallbackComponent, children: /* @__PURE__ */ jsx(PerspectiveSphereWidget, {}) });
 }
@@ -4586,8 +4598,22 @@ function PerspectiveSphereWidget() {
   const [satelliteDisplayMode, setSatelliteDisplayMode] = useState("transfer");
   const [satelliteSize, setSatelliteSize] = useState(130);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const SECTION_KEYS = ["mobilePerformance","mobileLayout","mobileReading","camera","rotation","organic","morph","brightness","dynamics","selection","palettes","satellites","text","deepdive","environment","presets"];
+  const SECTION_KEYS = ["versionHistory","mobilePerformance","mobileLayout","mobileReading","camera","rotation","organic","morph","brightness","dynamics","selection","palettes","satellites","text","deepdive","environment","presets"];
   const [openSections, setOpenSections] = useState(["palettes"]);
+  const [releaseMemoEntries, setReleaseMemoEntries] = useState(OC_VERSION_FALLBACK);
+  useEffect(() => {
+    let cancelled = false;
+    const prefix = window.location.pathname.includes('/versions/') ? '../../' : './';
+    fetch(prefix + 'versions/manifest.json', {cache:'no-store'})
+      .then(response => response.ok ? response.json() : null)
+      .then(data => {
+        if(cancelled || !data || !Array.isArray(data.releases)) return;
+        const valid = data.releases.filter(entry => /^v\d+\.\d+$/.test(entry?.version || '') && Array.isArray(entry.memo))
+          .map(entry => ({...entry, memo: entry.memo.slice(0,8)}));
+        if(valid.length) setReleaseMemoEntries(valid);
+      }).catch(() => {/* Offline preview uses bundled timeline. */});
+    return () => { cancelled = true; };
+  }, []);
   const handleSectionToggle = (id, open) => setOpenSections(prev => open ? (prev.includes(id) ? prev : [...prev,id]) : prev.filter(k => k !== id));
 
   const [audioEnabled, setAudioEnabled] = useState(true);
@@ -4916,7 +4942,7 @@ function PerspectiveSphereWidget() {
     }
   }, [activeCard]);
   const collectSettings = () => ({
-    version: "oc46",
+    version: "oc47",
     rotTarget, componentDirs, componentSpeeds, coreBrightness, networkBrightness, triangleBrightness,
     morphAmplitude, farZoomRange, farZoom, innerZoom, inertiaSeconds, networkGravity, particleGravity,
     reverseCharge, satelliteGlow, satelliteOpacity, satelliteHue, satelliteStyle, innerSatelliteStyle, satelliteFacetDefinition, satelliteDisplayMode, satelliteSize,
@@ -5668,12 +5694,21 @@ function PerspectiveSphereWidget() {
       meteorEdges.scale.setScalar(1.012);
       meteorMesh.add(meteorEdges);
       const matrixGroup = new THREE.Group();
-      const matrixCore = new THREE.Mesh(new THREE.IcosahedronGeometry(0.05,0), new THREE.MeshBasicMaterial({color:baseColor,transparent:true,opacity:0.95,depthWrite:false}));
-      const matrixRing = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(0.12,0)), new THREE.LineBasicMaterial({color:baseColor,transparent:true,opacity:0.7}));
+      const matrixFacetGeometry = createFacetedMeteorGeometry(idx + 101);
+      // The inner matrix star needs its own light-reactive faceted CORE, not a luminous flat blob.
+      const matrixCore = new THREE.Mesh(matrixFacetGeometry,
+        new THREE.MeshStandardMaterial({color:baseColor,emissive:baseColor,emissiveIntensity:0.065,
+          roughness:0.77,metalness:0.06,flatShading:true,side:THREE.DoubleSide,transparent:true,opacity:0.96,depthWrite:false}));
+      matrixCore.scale.setScalar(0.78);
+      const matrixCoreEdges = new THREE.LineSegments(new THREE.EdgesGeometry(matrixFacetGeometry, 12),
+        new THREE.LineBasicMaterial({color:baseColor,transparent:true,opacity:0.82,depthWrite:false,depthTest:true}));
+      matrixCoreEdges.scale.setScalar(1.035);
+      matrixCore.add(matrixCoreEdges);
+      const matrixRing = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(0.13,0)), new THREE.LineBasicMaterial({color:baseColor,transparent:true,opacity:0.7}));
       matrixGroup.add(matrixCore);
       matrixGroup.add(matrixRing);
       const matrixOuterRing = new THREE.LineSegments(
-        new THREE.EdgesGeometry(new THREE.OctahedronGeometry(0.145,0)),
+        new THREE.EdgesGeometry(new THREE.OctahedronGeometry(0.153,0)),
         new THREE.LineBasicMaterial({color:baseColor,transparent:true,opacity:0.36,depthWrite:false})
       );
       matrixOuterRing.rotation.set(0.38,0.55,-0.18);
@@ -5993,6 +6028,11 @@ function PerspectiveSphereWidget() {
     const panTarget = new THREE.Vector3();
     const panCurrent = new THREE.Vector3();
     const dragDesiredQuat = new THREE.Quaternion();
+    let selectionFacingTransit = false;
+    const selectionFacingStartQuat = new THREE.Quaternion();
+    const selectionFacingGoalQuat = new THREE.Quaternion();
+    let selectionFacingElapsed = 0;
+    const selectionFacingDuration = 1.08;
     const yawQuat = new THREE.Quaternion();
     const pitchQuat = new THREE.Quaternion();
     const axisUp = new THREE.Vector3(0,1,0);
@@ -6006,6 +6046,11 @@ function PerspectiveSphereWidget() {
       const sensitivity = 0.0065 * touchBoost / (1 + weight * 3.5);
       yawQuat.setFromAxisAngle(axisUp, dx * sensitivity);
       pitchQuat.setFromAxisAngle(axisRight, dy * sensitivity);
+      // Manual exploration immediately wins over a pending auto-facing animation.
+      if (selectionFacingTransit) {
+        selectionFacingTransit = false;
+        dragDesiredQuat.copy(motherFrame.quaternion);
+      }
       dragDesiredQuat.premultiply(yawQuat).premultiply(pitchQuat).normalize();
     };
     const panViewport = (dx,dy) => {
@@ -6155,6 +6200,7 @@ function PerspectiveSphereWidget() {
       return false;
     };
     const dismissElementFocus = () => {
+      selectionFacingTransit = false;
       focusTargetRef.current.active = false;
       focusTargetRef.current.kind = null;
       focusTargetRef.current.shellIdx = -1;
@@ -6168,6 +6214,7 @@ function PerspectiveSphereWidget() {
       sound.playCrystalSnap(false, lastTierIndex);
     };
     const triggerElementThought = (obj) => {
+      selectionFacingTransit = false;
       if (isSameSelectedElement(obj)) {
         dismissElementFocus();
         return;
@@ -6237,7 +6284,11 @@ function PerspectiveSphereWidget() {
           const rotateToFace = new THREE.Quaternion().setFromUnitVectors(currentDirection, faceToViewer);
           const strength = THREE.MathUtils.clamp(paramsRef.current.selectionFacingStrength,0,1);
           rotateToFace.slerp(new THREE.Quaternion(), 1-strength);
+          selectionFacingStartQuat.copy(motherFrame.quaternion);
           dragDesiredQuat.copy(motherFrame.quaternion).premultiply(rotateToFace).normalize();
+          selectionFacingGoalQuat.copy(dragDesiredQuat);
+          selectionFacingElapsed = 0;
+          selectionFacingTransit = true;
         }
       }
       angularVelocity.x = 0;
@@ -6570,7 +6621,17 @@ function PerspectiveSphereWidget() {
       }
       // Touch response is separate from the existing drag resistance setting.
       const responseMultiplier = paramsRef.current.mobileCameraActive ? paramsRef.current.mobileTouchResponse : 1;
-      motherFrame.quaternion.slerp(dragDesiredQuat,dampAlpha(27 * responseMultiplier / (1 + 2.5 * paramsRef.current.dragWeight),dt));
+      if (selectionFacingTransit && !rotatingByPointer) {
+        // Time-based cubic smoothstep: an even 3D turn rather than a fast slerp
+        // followed by independently catching-up satellite layers.
+        selectionFacingElapsed = Math.min(selectionFacingDuration, selectionFacingElapsed + dt);
+        const u = THREE.MathUtils.clamp(selectionFacingElapsed / selectionFacingDuration, 0, 1);
+        const smoothU = u*u*(3-2*u);
+        motherFrame.quaternion.slerpQuaternions(selectionFacingStartQuat, selectionFacingGoalQuat, smoothU);
+        if (u >= 1) selectionFacingTransit = false;
+      } else {
+        motherFrame.quaternion.slerp(dragDesiredQuat,dampAlpha(27 * responseMultiplier / (1 + 2.5 * paramsRef.current.dragWeight),dt));
+      }
       networkFrame.quaternion.slerp(motherFrame.quaternion,dampAlpha(
         Math.max(2.5*paramsRef.current.networkGravity, focusTargetRef.current.active && focusTargetRef.current.kind==="node" ? 8.5:0),dt));
       particleFrame.quaternion.slerp(motherFrame.quaternion,dampAlpha(
@@ -6609,8 +6670,10 @@ function PerspectiveSphereWidget() {
       }
       const transitionSeconds = motherMoving ? Math.max(0.05, paramsRef.current.dragResponseSeconds) : Math.max(0.05, paramsRef.current.idleResponseSeconds);
       triangleVisualBrightness += (targetTriLevel - triangleVisualBrightness) * dampAlpha(2.2 / transitionSeconds,dt);
+      // Satellite selection should rotate the globe, not repeatedly displace every
+      // triangular vertex around a moving satellite target; that produced visible stutters.
       const targetBlast = focusState.active
-        ? (focusState.kind === "facet" ? paramsRef.current.facetSelectionSpread : 1)
+        ? (focusState.kind === "satellite" ? 0 : focusState.kind === "facet" ? paramsRef.current.facetSelectionSpread : 1)
         : 0;
       focusState.blastAmount += (targetBlast - focusState.blastAmount) * Math.min(1, dt * (focusState.active ? 2.4 : 2.1));
       let activeChargeRatio = 0;
@@ -7093,9 +7156,11 @@ function PerspectiveSphereWidget() {
       });
       const hoverObj = hoveredObjectRef.current;
       const hoverActive = !focusState.active && !!hoverObj;
+      // Triangle selection has its own surface highlight and Memo badge: no cyan beacon ring.
+      const suppressFacetBeacon = focusState.active && focusState.kind === "facet";
       const beaconTargetObj = focusState.active ? null : hoverObj;
-      let beaconStrength = focusState.active ? focusState.blastAmount : hoverActive ? 0.36 : 0;
-      if (focusState.active || hoverActive) {
+      let beaconStrength = focusState.active ? (focusState.kind === "satellite" ? 0.76 : focusState.blastAmount) : hoverActive ? 0.36 : 0;
+      if ((focusState.active || hoverActive) && !suppressFacetBeacon) {
         selectionBeaconGroup.visible = true;
         const beaconTarget = focusState.active ? focusState.worldPos : beaconTargetObj ? beaconTargetObj.getWorldPosition(new THREE.Vector3()) : beaconVisualPos;
         if (!beaconHasAnchor) { beaconVisualPos.copy(beaconTarget); beaconHasAnchor = true; }
@@ -7201,7 +7266,9 @@ function PerspectiveSphereWidget() {
         meteorMesh.material.color.copy(baseTheme).offsetHSL(0, 0, -0.055);
         meteorMesh.material.emissive.copy(baseTheme);
         meteorEdges.material.color.copy(baseTheme).offsetHSL(0, -0.08, -0.22);
-        matrixCore.material.color.copy(baseTheme);
+        matrixCore.material.color.copy(baseTheme).offsetHSL(0,0,-0.09);
+        matrixCore.material.emissive.copy(baseTheme);
+        matrixCoreEdges.material.color.copy(baseTheme).offsetHSL(0,-0.20,-0.30);
         matrixRing.material.color.copy(baseTheme).offsetHSL(0.06, 0, 0.1);
         matrixOuterRing.material.color.copy(baseTheme).offsetHSL(-0.04,0,0.14);
         const glow=paramsRef.current.satelliteGlow;
@@ -7241,6 +7308,8 @@ function PerspectiveSphereWidget() {
             innerParts[2].children[0].material.color.copy(meteorEdges.material.color);
             innerParts[2].children[0].material.opacity=meteorEdges.material.opacity;
           }
+          innerParts[3].children[0]?.children[0]?.material?.color?.copy(baseTheme).offsetHSL(0,-0.20,-0.30);
+          innerParts[3].children[0]?.material?.emissive?.copy(baseTheme);
           innerParts[3].children.forEach((child,k)=>{
             if(child.material && child.material.color){
               child.material.color.copy(k===0 ? baseTheme :
@@ -7256,7 +7325,7 @@ function PerspectiveSphereWidget() {
         // No large white bloom in the core: match materials, but keep the halo hidden on matrix satellites.
         innerMesh.traverse((child)=>{ if (child.material && child.material.opacity != null) {
           child.material.opacity = child.isSprite ? (innerStyle === "matrix" ? 0 : 0.14 * sat.innerBlend * opacity)
-            : (child === innerParts[4] ? 0 : (child.isLineSegments ? (0.34+facetDefinition*0.30) : 1) * sat.innerBlend * opacity);
+            : (child === innerParts[4] ? 0 : (child.isLineSegments ? (0.62+facetDefinition*0.32) : 1) * sat.innerBlend * opacity);
         }});
         innerMesh.rotation.y += dt * 0.8;
         if (focusState.active && focusState.kind==="satellite" && focusState.satelliteIdx===idx) {
@@ -7652,6 +7721,7 @@ function PerspectiveSphereWidget() {
           /* @__PURE__ */ jsxs("div",{className:"oc-float-toolbar",children:[
             !showEditorial ? /* @__PURE__ */ jsx("button",{className:"oc-stage-btn",title:"縮小視角",onClick:()=>{const v=viewTierTarget===3?Math.min(1.20,innerZoom+0.06):Math.min(24,farZoom+1.2);viewTierTarget===3?setInnerZoom(v):setFarZoom(v);},children:"−"}) : null,
             !showEditorial ? /* @__PURE__ */ jsx("button",{className:"oc-stage-btn",title:"放大視角",onClick:()=>{const v=viewTierTarget===3?Math.max(0.49,innerZoom-0.06):Math.max(0,farZoom-1.2);viewTierTarget===3?setInnerZoom(v):setFarZoom(v);},children:"+"}) : null,
+            /* @__PURE__ */ jsx("button",{className:"oc-stage-btn",title:"瀏覽版本與更新紀錄",onClick:()=>{setSettingsOpen(true);setOpenSections(prev=>prev.includes("versionHistory")?prev:["versionHistory",...prev]);},children:"◷ 版本"}),
             /* @__PURE__ */ jsx("button",{className: settingsOpen?"oc-stage-btn primary":"oc-stage-btn",onClick:()=>setSettingsOpen(p=>!p),children:settingsOpen ? (showEditorial && mobileNavStyle === "editorial" ? "收合 ×" : "✕ 收合調節") : (showEditorial && mobileNavStyle === "editorial" ? "排版 / 調節" : "⚙ 參數調節")})
           ]}),
           showEditorial ? /* @__PURE__ */ jsxs("div",{className:"oc-mobile-zoom-rail",role:"group","aria-label":"手機視距控制",children:[
@@ -7785,10 +7855,27 @@ function PerspectiveSphereWidget() {
             /* @__PURE__ */ jsx("button",{className:"oc-stage-btn",onClick:()=>setSettingsOpen(false),children:"完成 ×"})
           ]}),
 jsxs("div", {className:"oc-category-toolbar",children:[
-          jsx("span",{className:"oc-toolbar-note",children:"16 個分類 · 自由展開／收合"}),
+          jsx("span",{className:"oc-toolbar-note",children:"17 個分類 · 自由展開／收合"}),
           jsx("button",{className:"oc-category-action",onClick:()=>setOpenSections(SECTION_KEYS),children:"全部展開"}),
           jsx("button",{className:"oc-category-action",onClick:()=>setOpenSections([]),children:"全部收合"})
         ]}),
+jsxs("details",{key:"versionHistory",className:"oc-category",open:openSections.includes("versionHistory"),onToggle:(e)=>handleSectionToggle("versionHistory",e.currentTarget.open),children:[
+  jsxs("summary",{className:"oc-category-heading",children:[jsx("span",{className:"oc-category-icon",children:"▸"}),jsxs("span",{className:"oc-category-label",children:[jsx("strong",{children:"版本時光軸 · 每次更新都留痕"}),jsx("small",{children:"舊版體驗、版本 Memo、驗收狀態與回復紀錄"})]})]}),
+  jsxs("div",{className:"oc-category-content oc-release-timeline",children:[
+    jsx("p",{className:"oc-tuning-note",children:"各正式版本持續累積，不只保留最近幾個。每個歷史版本可以獨立開啟，不會覆蓋正在使用的 PerSphere。"}),
+    ...releaseMemoEntries.map(entry => jsxs("article",{className:"oc-release-card",children:[
+      jsxs("div",{className:"oc-release-title",children:[jsx("strong",{children:entry.version}),jsx("span",{children:entry.date || ""})]}),
+      jsx("h4",{children:entry.title || "版本更新"}),
+      jsx("p",{className:"oc-release-status",children:entry.status || "待驗收"}),
+      jsx("ul",{children:(entry.memo || []).map((memo,i)=>jsx("li",{children:memo},i))}),
+      jsxs("div",{className:"oc-release-links",children:[
+        jsx("a",{href:(window.location.pathname.includes('/versions/')?'../../':'./')+'versions/'+encodeURIComponent(entry.version)+'/',target:"_blank",rel:"noopener noreferrer",children:"↗ 開啟此版本"}),
+        jsx("a",{href:'https://github.com/MULTITUS/PerSphere/commits/main/',target:"_blank",rel:"noopener noreferrer",children:"程式紀錄"})
+      ]})
+    ]},entry.version)),
+    jsx("p",{className:"oc-tuning-note",children:"程式版本由 GitHub 保存；收藏、Memo、個人設定仍應另外匯出 JSON。"})
+  ]})
+]}),
 jsxs("details",{key:"mobilePerformance",className:"oc-category",open:openSections.includes("mobilePerformance"),onToggle:(e)=>handleSectionToggle("mobilePerformance",e.currentTarget.open),children:[
   jsxs("summary",{className:"oc-category-heading",children:[jsx("span",{className:"oc-category-icon",children:"▸"}),jsxs("span",{className:"oc-category-label",children:[jsx("strong",{children:"手機效能與手感｜實機調校"}),jsx("small",{children:"FPS、GPU 畫質、拖曳反應與內核圓潤度"})]})]}),
   jsxs("div",{className:"oc-category-content",children:[
