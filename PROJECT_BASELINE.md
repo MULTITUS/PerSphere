@@ -11,7 +11,7 @@ PerSphere is a spatial studio for exploring multiple perspectives, thoughts and 
 - Live site: https://multitus.github.io/PerSphere/
 - Repository: https://github.com/MULTITUS/PerSphere
 - GitHub Pages source: `main`, `/(root)`
-- `main` currently contains **v4.11 Interactive Depth candidate**. Static/JavaScript checks passed; desktop Chrome and iPhone Safari hover/hold behavior still require acceptance.
+- `main` currently contains **v4.12 Thought Dive candidate**. JavaScript syntax/source assertions passed; actual mouse hover, touch holding, 3D rendering and interior readability are pending user acceptance.
 - Main code file: `index.html`
 - In-app release timeline: **◷ 版本** now opens its own independent version drawer, separate from the parameter-tuning panel; metadata is in `versions/manifest.json`, with release-specific Memo, known-failure flags and acceptance status. Each playable version is archived under `versions/vX.Y/index.html`.
 - CHANGELOG: `CHANGELOG.md`
@@ -26,6 +26,8 @@ PerSphere is a spatial studio for exploring multiple perspectives, thoughts and 
 | v4.7 timeline & stable-focus candidate | `milestone/v4.7-timeline-focus-candidate` | See branch head / CHANGELOG | Static checks passed; new iPhone/WebGL rendering and satellite focus ease pending real-device acceptance. |
 
 | v4.8 render recovery, standalone history & editorial Memo candidate | `milestone/v4.8-renderer-recovery-candidate` | See branch head / CHANGELOG | Proven `matrixCoreEdges` crash fixed statically. Safari/WebGL, native device, jitter and controls still pending live validation. |\n\n| v4.9 Gold Ink / quiet triangular focus candidate | `milestone/v4.9-gold-ink-candidate` | See branch head / CHANGELOG | Syntax and targeted static checks passed; saved-Memo look and real GPU/WebGL rendering still require acceptance. |\n\n| v4.10 satellite-safe zoom / facet picking candidate | `milestone/v4.10-satellite-safe-zoom-candidate` | See branch head / CHANGELOG | 14 source checks and syntax check passed; browser/WebGL verification pending. |\n\n| v4.11 responsive hover + continuous hold portal | `milestone/v4.11-interactive-depth-candidate` | See branch head / CHANGELOG | Source/JS checks passed; hover/touch and deep-dive real-device behavior pending. |
+
+| v4.12 golden-facet hover / satellite Thought Dive prototype | `milestone/v4.12-thought-dive-candidate` | See branch head / CHANGELOG | Static checks passed; actual WebGL, hover and mobile touch acceptance pending. |
 
 **Do not edit milestone branches.** Preserve their original commit refs. For recovery, restore the relevant `index.html` from the checkpoint to `main` through an explicit reviewed change. A commit SHA is the definitive version reference.
 
@@ -78,6 +80,16 @@ The user should never be asked to manually download and re-upload new app files 
 - Within the core, press-and-hold triggers reverse. Entry and return charge effects are independently configurable to **expand** or **contract**; default entry expand, return contract. Persist them in JSON.
 - v4.11 replaces the legacy wait/charge logic. The live scene and Safari responsiveness are **not yet tested** by an interactive browser; accept only after user confirms.
 
+### v4.12 interaction language and content boundary (confirmed 2026-12-15)
+
+- **Facet hover:** Triangles must provide visible, restrained interaction feedback. v4.12 uses a thin antique-gold line tracing an actual deformed facet plus slight brightening / expansion; not an opaque mint surface or luminous blue halo.
+- **No cursor percentage circle:** Remove on-cursor charge dial. The globe's own scaling/brightness should communicate sustained holding.
+- **Mother globe only:** Hold a real mother-globe facet/node/core or its spatial surface to dive to the mother core, and hold within the core to return. Never initiate mother-core depth travel when the held target is a thought satellite; do not count unrelated free particles as mother-globe surface.
+- **Thought satellite interior:** Hold an outer or inner thought satellite to explore **that satellite's perspective**, not to enter the mother core. The first prototype uses 8 authored sets of three brief questions, layered/left-aligned editorial typography, soft spatial floating, and an explicit Back return control. Future content generation is a separate feature; do not imply the current prototype infers real people's hidden motives or logic.
+- **Gesture safety:** Hold progress starts with physical contact and cancels on drag, pinch or early release. Desktop hover and mobile touch both get feedback.
+- Keep v4.11/v4.10 recovery branches and version timeline intact; preserve local Memo/collection keys.
+- v4.12 browser-level interactive QA **not yet validated**.
+
 ### Browse & compare versions
 
 - Versions homepage: https://multitus.github.io/PerSphere/versions/
@@ -85,6 +97,7 @@ The user should never be asked to manually download and re-upload new app files 
 - v4.5 (static-check candidate): https://multitus.github.io/PerSphere/versions/v4.5/
 - v4.6 (static-check candidate): https://multitus.github.io/PerSphere/versions/v4.6/\n- v4.7 (known broken, preserved): https://multitus.github.io/PerSphere/versions/v4.7/\n- v4.8 (recovery candidate): https://multitus.github.io/PerSphere/versions/v4.8/\n- v4.9 (Gold Ink / visual candidate): https://multitus.github.io/PerSphere/versions/v4.9/\n- v4.10 (satellite-safe zoom / facet-picking candidate): https://multitus.github.io/PerSphere/versions/v4.10/
 - v4.11 (responsive hover + continuous portals candidate): https://multitus.github.io/PerSphere/versions/v4.11/
+- v4.12 (gold facet hover + Thought Dive candidate): https://multitus.github.io/PerSphere/versions/v4.12/
 
 ## Update and release policy
 
