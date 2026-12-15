@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PerSphere · v4.9 | Gold Ink · Quiet Facet Focus</title><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"><style>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PerSphere · v4.10 | Satellite-Safe Zoom · Facet Picking</title><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"><style>
 @import "https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap";@import "https://fonts.googleapis.com/icon?family=Material+Icons";
 
 
@@ -2511,7 +2511,7 @@ body.oc-preview-mobile .oc-mobile-zoom-rail{
 @media(max-width:640px){.oc-mobile-perf-hud{top:calc(env(safe-area-inset-top,0px) + 104px)}}
 </style>
 
-</head><body><div class="dual-banner" style="font:12px/1.5 system-ui;position:fixed;z-index:50;left:16px;top:18px;background:#ffffffe8;border:1px solid #b5b2aa88;border-radius:14px;padding:10px 14px;pointer-events:none;color:#383c40;box-shadow:0 8px 22px #4442">OPEN CORE · v4.9 · GOLD INK + QUIET FACET FOCUS<br><b>遠觀 ⇄ 最內核</b>｜滾輪縮放 · 長按穿越 · 拖曳母體</div><div id="root"></div><style id="persphere-v49-editorial-overrides">
+</head><body><div class="dual-banner" style="font:12px/1.5 system-ui;position:fixed;z-index:50;left:16px;top:18px;background:#ffffffe8;border:1px solid #b5b2aa88;border-radius:14px;padding:10px 14px;pointer-events:none;color:#383c40;box-shadow:0 8px 22px #4442">OPEN CORE · v4.10 · SATELLITE-SAFE ZOOM + FACET PICKING<br><b>遠觀 ⇄ 最內核</b>｜滾輪縮放 · 長按穿越 · 拖曳母體</div><div id="root"></div><style id="persphere-v49-editorial-overrides">
 /* Independent version archive: not part of the parameter-tuning panel. */
 .oc-version-drawer{position:absolute;z-index:81;right:16px;bottom:66px;width:min(406px,calc(100vw - 32px));max-height:min(76dvh,690px);display:flex;flex-direction:column;border:1px solid #d2d7d1;border-radius:15px;background:#faf9f5f5;box-shadow:0 17px 55px #34413d22;backdrop-filter:blur(20px);color:#293f43}
 .oc-version-drawer-head{padding:24px 23px 16px;display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #deded4}
@@ -4400,7 +4400,7 @@ function createCycloramaTexture() {
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
-const OC_VERSION_FALLBACK = [{"version":"v4.9","date":"2026-12-15","title":"金色筆墨・安靜的三角面","status":"程式已檢查，實際 WebGL 效果待驗收","memo":["取消已選取三角面的藍綠色實心發光，改為保留原本透明金色表面。","已寫 Memo 的三角面不再被強制變成 82% 不透明的青綠色。","將黑綠色鉛筆標記改為細緻的暖金色星印，縮小標記。","思維札記的按鈕與色彩同步轉為暖紙色及深褐墨色。"],"href":"versions/v4.9/"},{"version":"v4.8","date":"2026-12-15","title":"渲染修復、札記與獨立時光軸","status":"程式檢查通過，實際畫面待驗收","memo":["修正 v4.7 因 matrixCoreEdges 未宣告造成的 3D 白畫面。","版本時光軸改為獨立入口；不與調節面板共用內容。","三角面 Memo 改為安靜的編輯式札記，沿用既有 JSON 儲存。","限制長幀動畫跳幅，新增桌面與手機 FPS、慢幀診斷。"],"href":"versions/v4.8/"},{"version":"v4.7","date":"2026-12-15","title":"版本時光軸與動態穩定","status":"已知故障：渲染迴圈錯誤","memo":["調節面板內新增可累積的版本時光軸與更新 Memo。","三角面選取不再出現藍色選取光環。","內核矩陣星網的 3D 稜面、實體明暗與結構線加強。","衛星選取取消周邊球面爆開效果；轉正改為連續時間曲線，避免視覺跳動。"],"href":"versions/v4.7/"},{"version":"v4.6","date":"2026-12-15","title":"稜面思維衛星與就地轉正","status":"程式通過靜態檢查，已收到使用回饋","memo":["外部衛星改為不規則立體稜面造型。","收藏衛星轉入內核，以獨立矩陣星網呈現。","加入就地轉正控制；待改善內核稜線與跳動。"],"href":"versions/v4.6/"},{"version":"v4.5","date":"2026-12-14","title":"Mobile Performance","status":"程式基準，手機驗收未完成","memo":["行動裝置畫質、FPS 及拖曳反應調節。","改善核心鏡頭 FOV 與球形透視。"],"href":"versions/v4.5/"},{"version":"v4.4","date":"2026-12-12","title":"Fluid Zoom · Mobile","status":"已在 iPhone Safari 實測基本互動","memo":["首次確認 iPhone Safari 可載入 3D 球體。","衛星可點選、雜誌式文字可顯示。","手機視距控制改善；流暢度仍有待優化。"],"href":"versions/v4.4/"}];
+const OC_VERSION_FALLBACK = [{"version":"v4.10","date":"2026-12-15","title":"衛星安全縮放與三角面點按修復","status":"程式靜態測試通過；實際 Chrome/Safari 互動待驗收","memo":["未選取思維衛星時遠景最近停止於 2.75R，不會靠滾輪直接穿越內核。","選取衛星後，縮放依該衛星的實際 3D 半徑加緩衝距離停止，不會穿過所選衛星。","遠景所有可見透明三角面均可點選，移除曾誤擋有效點按的法線判定。","三角面動態更新其 Raycaster 包圍球，延長點按／深潛判定避免誤入最內核。","保留選取時球體就地轉正與既有 Memo、衛星造型、版本時間軸。"],"href":"versions/v4.10/"},{"version":"v4.9","date":"2026-12-15","title":"金色筆墨・安靜的三角面","status":"程式已檢查，實際 WebGL 效果待驗收","memo":["取消已選取三角面的藍綠色實心發光，改為保留原本透明金色表面。","已寫 Memo 的三角面不再被強制變成 82% 不透明的青綠色。","將黑綠色鉛筆標記改為細緻的暖金色星印，縮小標記。","思維札記的按鈕與色彩同步轉為暖紙色及深褐墨色。"],"href":"versions/v4.9/"},{"version":"v4.8","date":"2026-12-15","title":"渲染修復、札記與獨立時光軸","status":"程式檢查通過，實際畫面待驗收","memo":["修正 v4.7 因 matrixCoreEdges 未宣告造成的 3D 白畫面。","版本時光軸改為獨立入口；不與調節面板共用內容。","三角面 Memo 改為安靜的編輯式札記，沿用既有 JSON 儲存。","限制長幀動畫跳幅，新增桌面與手機 FPS、慢幀診斷。"],"href":"versions/v4.8/"},{"version":"v4.7","date":"2026-12-15","title":"版本時光軸與動態穩定","status":"已知故障：渲染迴圈錯誤","memo":["調節面板內新增可累積的版本時光軸與更新 Memo。","三角面選取不再出現藍色選取光環。","內核矩陣星網的 3D 稜面、實體明暗與結構線加強。","衛星選取取消周邊球面爆開效果；轉正改為連續時間曲線，避免視覺跳動。"],"href":"versions/v4.7/"},{"version":"v4.6","date":"2026-12-15","title":"稜面思維衛星與就地轉正","status":"程式通過靜態檢查，已收到使用回饋","memo":["外部衛星改為不規則立體稜面造型。","收藏衛星轉入內核，以獨立矩陣星網呈現。","加入就地轉正控制；待改善內核稜線與跳動。"],"href":"versions/v4.6/"},{"version":"v4.5","date":"2026-12-14","title":"Mobile Performance","status":"程式基準，手機驗收未完成","memo":["行動裝置畫質、FPS 及拖曳反應調節。","改善核心鏡頭 FOV 與球形透視。"],"href":"versions/v4.5/"},{"version":"v4.4","date":"2026-12-12","title":"Fluid Zoom · Mobile","status":"已在 iPhone Safari 實測基本互動","memo":["首次確認 iPhone Safari 可載入 3D 球體。","衛星可點選、雜誌式文字可顯示。","手機視距控制改善；流暢度仍有待優化。"],"href":"versions/v4.4/"}];
 function App() {
   return /* @__PURE__ */ jsx(ErrorBoundary, { FallbackComponent, children: /* @__PURE__ */ jsx(PerspectiveSphereWidget, {}) });
 }
@@ -4624,7 +4624,7 @@ function PerspectiveSphereWidget() {
   const [networkBrightness, setNetworkBrightness] = useState(34);
   const [triangleBrightness, setTriangleBrightness] = useState(12);
   const [morphAmplitude, setMorphAmplitude] = useState(70);
-  const [farZoomRange, setFarZoomRange] = useState({ min: 0, max: 24 });
+  const [farZoomRange, setFarZoomRange] = useState({ min: 2.75, max: 24 });
   const [farZoom, setFarZoom] = useState(5.00);
   const [innerZoom, setInnerZoom] = useState(1.20);
   const [inertiaSeconds, setInertiaSeconds] = useState(1.8);
@@ -4797,7 +4797,8 @@ function PerspectiveSphereWidget() {
     chargeRatio: 0,
     chargeRemainingSec: 0,
     bulletTime: false,
-    cameraRadius: 5.00
+    cameraRadius: 5.00,
+    satelliteZoomFloor: 2.75
   });
   const paramsRef = useRef({
     componentDirs: { core: -1, network: -1, particle: -1 },
@@ -4806,8 +4807,9 @@ function PerspectiveSphereWidget() {
     networkBrightness: 0.24,
     triangleBrightness: 0.12,
     morphAmplitude: 0.70,
-    farZoomRange: { min: 0, max: 24 },
+    farZoomRange: { min: 2.75, max: 24 },
     farZoom: 5.00, innerZoom: 1.20,
+    satelliteZoomFloor: 2.75,
     inertiaSeconds: 1.8, networkGravity: 0.90, particleGravity: 0.20,
     reverseCharge: 0.3, satelliteGlow: 1.00, satelliteOpacity: 0.96, satelliteHue: 0, satelliteStyle: "meteor",
     innerSatelliteStyle: "matrix", satelliteFacetDefinition: 0.74,
@@ -4985,7 +4987,7 @@ function PerspectiveSphereWidget() {
     }
   }, [activeCard]);
   const collectSettings = () => ({
-    version: "oc47",
+    version: "oc410",
     rotTarget, componentDirs, componentSpeeds, coreBrightness, networkBrightness, triangleBrightness,
     morphAmplitude, farZoomRange, farZoom, innerZoom, inertiaSeconds, networkGravity, particleGravity,
     reverseCharge, satelliteGlow, satelliteOpacity, satelliteHue, satelliteStyle, innerSatelliteStyle, satelliteFacetDefinition, satelliteDisplayMode, satelliteSize,
@@ -5016,8 +5018,8 @@ function PerspectiveSphereWidget() {
     if (cfg.networkBrightness != null) setNetworkBrightness(cfg.networkBrightness);
     if (cfg.triangleBrightness != null) setTriangleBrightness(cfg.triangleBrightness);
     if (cfg.morphAmplitude != null) setMorphAmplitude(cfg.morphAmplitude);
-    if (cfg.farZoomRange) setFarZoomRange({min:Number(cfg.farZoomRange.min ?? 0), max:Number(cfg.farZoomRange.max ?? 24)});
-    if (cfg.farZoom != null) setFarZoom(Number(cfg.farZoom));
+    if (cfg.farZoomRange) setFarZoomRange({min:Math.max(2.75,Number(cfg.farZoomRange.min ?? 2.75)), max:Math.max(3.0,Number(cfg.farZoomRange.max ?? 24))});
+    if (cfg.farZoom != null) setFarZoom(Math.max(2.75,Number(cfg.farZoom)));
     if (cfg.innerZoom != null) setInnerZoom(Number(cfg.innerZoom));
     if (cfg.inertiaSeconds != null) setInertiaSeconds(Number(cfg.inertiaSeconds));
     if (cfg.networkGravity != null) setNetworkGravity(Number(cfg.networkGravity));
@@ -5096,8 +5098,8 @@ function PerspectiveSphereWidget() {
     if (["auto",...OC_EDITORIAL_MODES].includes(cfg.editorialStylePreference)) setEditorialStylePreference(cfg.editorialStylePreference);
     if (cfg.mobileGlobeZoom != null) setMobileGlobeZoom(THREE.MathUtils.clamp(Number(cfg.mobileGlobeZoom),55,180));
     if (cfg.mobileFarLimit != null) setMobileFarLimit(THREE.MathUtils.clamp(Number(cfg.mobileFarLimit),7,12));
-    if (cfg.mobileMidPreset != null) setMobileMidPreset(THREE.MathUtils.clamp(Number(cfg.mobileMidPreset),4.2,7));
-    if (cfg.mobileOuterR != null) setMobileOuterR(THREE.MathUtils.clamp(Number(cfg.mobileOuterR),4.2,12));
+    if (cfg.mobileMidPreset != null) setMobileMidPreset(THREE.MathUtils.clamp(Number(cfg.mobileMidPreset),2.75,7));
+    if (cfg.mobileOuterR != null) setMobileOuterR(THREE.MathUtils.clamp(Number(cfg.mobileOuterR),2.75,12));
     if (cfg.mobileInnerR != null) setMobileInnerR(THREE.MathUtils.clamp(Number(cfg.mobileInnerR),1.55,2.80));
     if (cfg.mobileCoreFov != null) setMobileCoreFov(THREE.MathUtils.clamp(Number(cfg.mobileCoreFov),54,88));
     if (cfg.mobileCoreShapeStability != null) setMobileCoreShapeStability(THREE.MathUtils.clamp(Number(cfg.mobileCoreShapeStability),0,100));
@@ -5191,18 +5193,28 @@ function PerspectiveSphereWidget() {
   const jumpToDepthTier = (tier) => {
     const clamped = tier >= 1.5 ? 3 : 0;
     // Always write the camera target, not just a visual tab. Stay in the selected tier.
-    // Preserve desktop 0R manual exploration, but keep the Far preset safe.
-    if (clamped === 0 && farZoom < 3.6) {setFarZoom(5.00);paramsRef.current.farZoom=5.00;}
+    // The normal far-view zoom is permitted down to 2.75R; depth traversal is explicit.
+    if (clamped === 0 && farZoom < 2.75) {setFarZoom(2.75);paramsRef.current.farZoom=2.75;}
+    // Entering the core explicitly retires an outer satellite focus so the
+    // satellite-safe far-view guard never fights a deliberate scene switch.
+    if (clamped === 3 && focusTargetRef.current.kind === "satellite" && focusTargetRef.current.satelliteSpace === "outer") {
+      focusTargetRef.current.active = false;
+      focusTargetRef.current.kind = null;
+      paramsRef.current.satelliteZoomFloor = 2.75;
+      setActiveCard(null); setActiveMemoKey(null);
+    }
     depthTargetRef.current = clamped;
     setViewTierTarget(clamped);
     soundRef.current?.unlock();
     soundRef.current?.playLayerCrossing(clamped, clamped > hudState.layerIdx);
   };
   const writeMobileZoom = (requested, core = depthTargetRef.current >= 1.5) => {
-    const ceiling = Math.max(4.2, Number(paramsRef.current.mobileFarLimit) || 9.90);
+    const ceiling = Math.max(2.75, Number(paramsRef.current.mobileFarLimit) || 9.90);
+    const satSafeFloor = focusTargetRef.current.active && focusTargetRef.current.kind === "satellite" && focusTargetRef.current.satelliteSpace === "outer"
+      ? Math.max(2.75,paramsRef.current.satelliteZoomFloor || 2.75) : 2.75;
     const value = core
       ? THREE.MathUtils.clamp(Number(requested),1.55,2.80)
-      : THREE.MathUtils.clamp(Number(requested),4.2,ceiling);
+      : THREE.MathUtils.clamp(Number(requested),Math.min(satSafeFloor,ceiling),ceiling);
     if (core) { paramsRef.current.mobileInnerR = value; setMobileInnerR(value); }
     else { paramsRef.current.mobileOuterR = value; setMobileOuterR(value); }
     return value;
@@ -6053,10 +6065,14 @@ function PerspectiveSphereWidget() {
       const expoT = easeInOutExpo(t);
       const silkyT = THREE.MathUtils.lerp(cubicT, expoT, 0.55);
       const phone = paramsRef.current.mobileCameraActive;
-      // Mobile far view is safety-clamped; desktop 0R manual exploration stays available.
+      // The user-requested 2.75R far-view stop also applies to desktop,
+      // mobile, imported settings, keyboard / button zoom and pinch gestures.
+      // A selected thought satellite imposes a farther, object-based stop.
+      const satelliteSafeFloor = focusTargetRef.current.active && focusTargetRef.current.kind === "satellite" && focusTargetRef.current.satelliteSpace === "outer"
+        ? Math.max(2.75,paramsRef.current.satelliteZoomFloor || 2.75) : 2.75;
       const safeFar = phone
-        ? THREE.MathUtils.clamp(Number(paramsRef.current.mobileOuterR) || 9.90, 4.2, paramsRef.current.mobileFarLimit || 9.90)
-        : THREE.MathUtils.clamp(Number.isFinite(Number(paramsRef.current.farZoom)) ? Number(paramsRef.current.farZoom) : 5, 0.025, 24);
+        ? THREE.MathUtils.clamp(Number(paramsRef.current.mobileOuterR) || 9.90, satelliteSafeFloor, Math.max(satelliteSafeFloor,paramsRef.current.mobileFarLimit || 9.90))
+        : THREE.MathUtils.clamp(Number.isFinite(Number(paramsRef.current.farZoom)) ? Number(paramsRef.current.farZoom) : 5, Math.max(satelliteSafeFloor,paramsRef.current.farZoomRange.min||2.75), 24);
       const safeInner = phone
         ? THREE.MathUtils.clamp(Number(paramsRef.current.mobileInnerR) || 2.10, 1.55, 2.80)
         : THREE.MathUtils.clamp(Number(paramsRef.current.innerZoom) || 1.20,0.49,1.20);
@@ -6110,19 +6126,22 @@ function PerspectiveSphereWidget() {
     const nudgeZoom = (change) => {
       const inCore = depthTargetRef.current >= 1.5;
       const phone = paramsRef.current.mobileCameraActive;
+      const pickedSatellite = focusTargetRef.current.active && focusTargetRef.current.kind === "satellite";
+      const safeFloor = pickedSatellite && (!inCore || focusTargetRef.current.satelliteSpace === "inner")
+        ? Math.max(inCore ? 0.49 : 2.75,paramsRef.current.satelliteZoomFloor || 2.75) : (inCore ? 0.49 : 2.75);
       if(phone) {
         if(inCore){
-          const v = THREE.MathUtils.clamp(paramsRef.current.mobileInnerR + change*0.002,1.55,2.80);
+          const v = THREE.MathUtils.clamp(paramsRef.current.mobileInnerR + change*0.0011,Math.min(2.8,Math.max(1.55,safeFloor)),2.80);
           paramsRef.current.mobileInnerR = v; setMobileInnerR(v);
         } else {
-          const v = THREE.MathUtils.clamp(paramsRef.current.mobileOuterR + change*0.02,4.2,Math.max(4.2,paramsRef.current.mobileFarLimit));
+          const v = THREE.MathUtils.clamp(paramsRef.current.mobileOuterR + change*0.008,Math.min(safeFloor,Math.max(2.75,paramsRef.current.mobileFarLimit)),Math.max(2.75,paramsRef.current.mobileFarLimit));
           paramsRef.current.mobileOuterR = v; setMobileOuterR(v);
         }
       } else if (inCore) {
-        const v = THREE.MathUtils.clamp(paramsRef.current.innerZoom + change*0.0033,0.49,1.20);
+        const v = THREE.MathUtils.clamp(paramsRef.current.innerZoom + change*0.0020,Math.min(1.20,safeFloor),1.20);
         paramsRef.current.innerZoom=v; setInnerZoom(v);
       } else {
-        const v = THREE.MathUtils.clamp(paramsRef.current.farZoom + change*0.025,paramsRef.current.farZoomRange.min,paramsRef.current.farZoomRange.max);
+        const v = THREE.MathUtils.clamp(paramsRef.current.farZoom + change*0.009,Math.min(paramsRef.current.farZoomRange.max,Math.max(paramsRef.current.farZoomRange.min,safeFloor)),paramsRef.current.farZoomRange.max);
         paramsRef.current.farZoom=v; setFarZoom(v);
       }
     };
@@ -6151,10 +6170,9 @@ function PerspectiveSphereWidget() {
     };
     const getAllowedShellsForDepth = (depth) => {
       const tier = Math.round(THREE.MathUtils.clamp(depth, 0, 3));
-      if (tier === 0) return /* @__PURE__ */ new Set([2]);
-      if (tier === 1) return /* @__PURE__ */ new Set([1, 2]);
-      if (tier === 2) return /* @__PURE__ */ new Set([0, 1]);
-      return /* @__PURE__ */ new Set([0]);
+      // Every rendered semi-transparent face can be picked; blocking inner
+      // visible faces made clicks appear broken at the far-view preset.
+      return /* @__PURE__ */ new Set([0,1,2]);
     };
     const isFrontFacingInCurrentView = (hit, activeTier, allowedShells) => {
       const obj = hit.object;
@@ -6190,17 +6208,16 @@ function PerspectiveSphereWidget() {
       }
       if (kind !== "core") {
         const hemiDot = tmpElemWorld.dot(tmpCamToOrigin.clone().negate());
-        const minFrontThreshold = kind === "satellite" ? -tmpElemWorld.length() * camDistToOrigin * 0.18 : tmpElemWorld.length() * camDistToOrigin * 0.08;
+        const minFrontThreshold = kind === "satellite" ? -tmpElemWorld.length() * camDistToOrigin * 0.18
+          : kind === "facet" ? -tmpElemWorld.length() * camDistToOrigin * 0.10
+          : tmpElemWorld.length() * camDistToOrigin * 0.08;
         if (hemiDot <= minFrontThreshold) return false;
       }
-      if (kind === "facet" && hit.face) {
-        tmpNormalMat3.getNormalMatrix(obj.matrixWorld);
-        tmpElemNormalWorld.copy(hit.face.normal).applyMatrix3(tmpNormalMat3).normalize();
-        tmpCamToElem.subVectors(camera.position, hit.point).normalize();
-        const outwardSign = tmpElemNormalWorld.dot(tmpElemWorld) >= 0 ? 1 : -1;
-        if (tmpElemNormalWorld.dot(tmpCamToElem) * outwardSign <= 0.12) {
-          return false;
-        }
+      if (kind === "facet") {
+        // These membranes are DoubleSide and are dynamically folded; the prior
+        // winding/normal threshold rejected valid visible triangles. The ray
+        // intersection plus depth sorting already tells us what was clicked.
+        if (!obj.visible || (obj.material?.opacity ?? 1) < 0.025) return false;
       }
       // Selected objects separate their neighbours; keep those neighbours pickable.
       const extraPickReach = kind === "satellite" ? 2.25 : 0.6;
@@ -6401,7 +6418,7 @@ function PerspectiveSphereWidget() {
         movedDist = 0;
         pressedObject = middlePanning ? null : pickInteractiveObject(e.clientX, e.clientY);
         clearLongPressTimer();
-        if (!middlePanning) longPressTimer = window.setTimeout(() => {
+        if (!middlePanning && !pressedObject) longPressTimer = window.setTimeout(() => {
           if (movedDist < 10 && pointers.size === 1) {
             isLongPressDeepDive = true;
             diveStageTimer = 0;
@@ -6413,7 +6430,7 @@ function PerspectiveSphereWidget() {
               diveDirection === "retreat"
             );
           }
-        }, 240);
+        }, 800);
       } else if (pointers.size === 2) {
         clearLongPressTimer();
         const [a, b] = Array.from(pointers.values());
@@ -6471,7 +6488,7 @@ function PerspectiveSphereWidget() {
     };
     const onPointerUp = (e) => {
       const elapsed = performance.now() - downTime;
-      const wasQuickClick = pointers.size === 1 && movedDist < 10 && elapsed < 260 && !isLongPressDeepDive && !middlePanning && performance.now()>ignoreClickUntil;
+      const wasQuickClick = pointers.size === 1 && movedDist < 10 && elapsed < 700 && !isLongPressDeepDive && !middlePanning && performance.now()>ignoreClickUntil;
       pointers.delete(e.pointerId);
       prevPinchDist = 0;
       prevPinchCentre=null;
@@ -7072,6 +7089,7 @@ function PerspectiveSphereWidget() {
           fArr[8] = cz + (p2.z - cz) * inset;
           fAttr.needsUpdate = true;
           facet.geo.computeVertexNormals();
+          facet.geo.computeBoundingSphere(); // dynamic geometry must be raycastable each frame
           facet.pulseHighlight = Math.max(0, facet.pulseHighlight - dt * 1.8);
           const depthTintMix = THREE.MathUtils.clamp(
             depthProgress / 3 * 0.65,
@@ -7391,9 +7409,29 @@ function PerspectiveSphereWidget() {
           (focusState.satelliteSpace === "inner" ? innerMesh : mesh).getWorldPosition(focusState.worldPos);
         }
       });
+      // Do not zoom through a selected satellite. The minimum is based on its
+      // real 3D distance from the globe origin, NOT a fixed tier number and
+      // NOT its fluctuating camera projection during the facing animation.
+      const selectedSatelliteActive = focusState.active && focusState.kind === "satellite";
+      const innerSelected = selectedSatelliteActive && focusState.satelliteSpace === "inner";
+      const farSelected = selectedSatelliteActive && focusState.satelliteSpace === "outer";
+      const selectedSatelliteRadius = selectedSatelliteActive
+        ? focusState.worldPos.length() : 0;
+      const satelliteSafeRadius = selectedSatelliteActive
+        ? selectedSatelliteRadius + (innerSelected ? 0.43 : 0.68) : 2.75;
+      // Feed the same floor to wheel/pinch, buttons, sliders and the mobile rail.
+      paramsRef.current.satelliteZoomFloor = selectedSatelliteActive
+        ? Math.max(innerSelected ? 0.49 : 2.75,satelliteSafeRadius) : 2.75;
       const targetR = sampleTierRadius(depthProgress);
       scene.fog.density = THREE.MathUtils.lerp(0.018,0.045,THREE.MathUtils.smoothstep(depthProgress,0.1,2.8));
       cameraRadius += (targetR - cameraRadius) * dampAlpha(6.2,dt);
+      // Camera cannot cross a selected satellite even if the user had already
+      // moved inside its orbit before clicking it.
+      if ((farSelected && depthTargetRef.current < 1.5) || (innerSelected && depthTargetRef.current >= 1.5)) {
+        cameraRadius = Math.max(cameraRadius,paramsRef.current.satelliteZoomFloor);
+      } else if (depthTargetRef.current < 1.5) {
+        cameraRadius = Math.max(cameraRadius,2.75);
+      }
       const mobileFov = paramsRef.current.mobileCameraActive;
       const targetFov = 42 + vortexImmersion * (mobileFov ? (paramsRef.current.mobileCoreFov - 42) : 14);
       if (Math.abs(targetFov - dynamicFov) > 0.05) {
@@ -7516,9 +7554,10 @@ function PerspectiveSphereWidget() {
         setHudState((prev) => {
           const nextDepth = Number(depthProgress.toFixed(2));
           const nextRadius = Number(cameraRadius.toFixed(2));
+          const nextSatelliteFloor = Number(paramsRef.current.satelliteZoomFloor.toFixed(2));
           const nextCharge = Number(activeChargeRatio.toFixed(2));
           const nextRem = Number(activeChargeRemaining.toFixed(1));
-          if (prev.depthProgress === nextDepth && prev.layerIdx === activeLayer && prev.deepDive === isLongPressDeepDive && prev.diveDirection === diveDirection && prev.chargeRatio === nextCharge && prev.chargeRemainingSec === nextRem && prev.bulletTime === focusState.active && prev.cameraRadius === nextRadius) {
+          if (prev.depthProgress === nextDepth && prev.layerIdx === activeLayer && prev.deepDive === isLongPressDeepDive && prev.diveDirection === diveDirection && prev.chargeRatio === nextCharge && prev.chargeRemainingSec === nextRem && prev.bulletTime === focusState.active && prev.cameraRadius === nextRadius && prev.satelliteZoomFloor === nextSatelliteFloor) {
             return prev;
           }
           return {
@@ -7529,7 +7568,8 @@ function PerspectiveSphereWidget() {
             chargeRatio: nextCharge,
             chargeRemainingSec: nextRem,
             bulletTime: focusState.active,
-            cameraRadius: nextRadius
+            cameraRadius: nextRadius,
+            satelliteZoomFloor: nextSatelliteFloor
           };
         });
       }
@@ -7615,7 +7655,7 @@ function PerspectiveSphereWidget() {
     setNetworkBrightness(34);
     setTriangleBrightness(12);
     setMorphAmplitude(70);
-    setFarZoomRange({min:0,max:24});
+    setFarZoomRange({min:2.75,max:24});
     setFarZoom(5.00);setInnerZoom(1.20);setInertiaSeconds(1.8);
     setNetworkGravity(0.90);setParticleGravity(0.20);
     setReverseCharge(0.3);setSatelliteGlow(100);setSatelliteOpacity(96);setSatelliteHue(0);setSatelliteStyle("meteor");setInnerSatelliteStyle("matrix");setSatelliteFacetDefinition(74);setSatelliteDisplayMode("transfer");setSatelliteSize(130);
@@ -7647,7 +7687,11 @@ function PerspectiveSphereWidget() {
   const showEditorialCopy = !!activeCard || mobileIdleTextEnabled;
   const isMobileCore = viewTierTarget >= 2;
   const activeMobileZoom = isMobileCore ? mobileInnerR : mobileOuterR;
-  const mobileMinZoom = isMobileCore ? 1.55 : 4.2;
+  const selectedOuterSatellite = focusTargetRef.current.active && focusTargetRef.current.kind === "satellite" && focusTargetRef.current.satelliteSpace === "outer";
+  const selectedInnerSatellite = focusTargetRef.current.active && focusTargetRef.current.kind === "satellite" && focusTargetRef.current.satelliteSpace === "inner";
+  const liveSatelliteFloor = paramsRef.current.satelliteZoomFloor || 2.75;
+  const farViewFloor = selectedOuterSatellite ? Math.max(2.75,liveSatelliteFloor) : 2.75;
+  const mobileMinZoom = isMobileCore ? (selectedInnerSatellite ? Math.max(1.55,Math.min(2.80,liveSatelliteFloor)) : 1.55) : Math.min(mobileFarLimit,farViewFloor);
   const mobileMaxZoom = isMobileCore ? 2.80 : mobileFarLimit;
   const updateMobileZoom = (next) => {
     // Important: do not rely on an asynchronous React effect to update Three.js.
@@ -7655,6 +7699,7 @@ function PerspectiveSphereWidget() {
   };
   const resetMobileView = () => {
     setActiveCard(null);setActiveMemoKey(null);
+    focusTargetRef.current.active=false;focusTargetRef.current.kind=null;paramsRef.current.satelliteZoomFloor=2.75;
     writeMobileZoom(mobileFarLimit,false);jumpToDepthTier(0);
     resetTriggerRef.current += 1;
   };
@@ -7777,8 +7822,8 @@ function PerspectiveSphereWidget() {
             contentImportNotice ? jsx("p",{className:"oc-library-legacy",children:contentImportNotice}) : null
           ]}) : null,
           /* @__PURE__ */ jsxs("div",{className:"oc-float-toolbar",children:[
-            !showEditorial ? /* @__PURE__ */ jsx("button",{className:"oc-stage-btn",title:"縮小視角",onClick:()=>{const v=viewTierTarget===3?Math.min(1.20,innerZoom+0.06):Math.min(24,farZoom+1.2);viewTierTarget===3?setInnerZoom(v):setFarZoom(v);},children:"−"}) : null,
-            !showEditorial ? /* @__PURE__ */ jsx("button",{className:"oc-stage-btn",title:"放大視角",onClick:()=>{const v=viewTierTarget===3?Math.max(0.49,innerZoom-0.06):Math.max(0,farZoom-1.2);viewTierTarget===3?setInnerZoom(v):setFarZoom(v);},children:"+"}) : null,
+            !showEditorial ? /* @__PURE__ */ jsx("button",{className:"oc-stage-btn",title:"縮小視角",onClick:()=>{const v=viewTierTarget===3?Math.min(1.20,innerZoom+0.06):Math.min(24,farZoom+0.5);viewTierTarget===3?setInnerZoom(v):setFarZoom(v);},children:"−"}) : null,
+            !showEditorial ? /* @__PURE__ */ jsx("button",{className:"oc-stage-btn",title:"放大視角",onClick:()=>{const v=viewTierTarget===3?Math.max(selectedInnerSatellite?Math.min(1.20,liveSatelliteFloor):0.49,innerZoom-0.06):Math.max(Math.max(farZoomRange.min,farViewFloor),farZoom-0.5);viewTierTarget===3?setInnerZoom(v):setFarZoom(v);},children:"+"}) : null,
             /* @__PURE__ */ jsx("button",{className:"oc-stage-btn",title:"瀏覽版本與更新紀錄",onClick:()=>{setVersionPanelOpen(p=>!p);setSettingsOpen(false);},children:versionPanelOpen?"× 版本":"◷ 版本"}),
             /* @__PURE__ */ jsx("button",{className: settingsOpen?"oc-stage-btn primary":"oc-stage-btn",onClick:()=>{setSettingsOpen(p=>!p);setVersionPanelOpen(false);},children:settingsOpen ? (showEditorial && mobileNavStyle === "editorial" ? "收合 ×" : "✕ 收合調節") : (showEditorial && mobileNavStyle === "editorial" ? "排版 / 調節" : "⚙ 參數調節")})
           ]}),
@@ -7921,7 +7966,7 @@ null
             jsx("button",{className:"oc-version-close",title:"關閉版本時光軸",onClick:()=>setVersionPanelOpen(false),children:"×"})
           ]}),
           jsx("div",{className:"oc-version-drawer-body",children:[
-            jsx("div",{className:"oc-version-current",children:[jsx("span",{children:"目前展示"}),jsx("strong",{children:"v4.9 · Gold Ink"})]}),
+            jsx("div",{className:"oc-version-current",children:[jsx("span",{children:"目前展示"}),jsx("strong",{children:"v4.10 · 衛星安全視距"})]}),
             ...releaseMemoEntries.map((entry)=>jsxs("article",{className:"oc-version-entry",children:[
               jsxs("div",{className:"oc-version-entry-meta",children:[jsx("strong",{children:entry.version}),jsx("span",{children:entry.date||""})]}),
               jsx("h3",{children:entry.title||"版本紀錄"}),
@@ -7961,7 +8006,7 @@ jsxs("details",{key:"mobileLayout",className:"oc-category",open:openSections.inc
     jsx(Slider,{label:"球體 · 預設畫面倍率",value:[mobileGlobeZoom],onValueChange:([v])=>setMobileGlobeZoom(v),min:55,max:180,step:1,formatValue:v=>fmtPct(v/100)}),
     jsx(Slider,{label:"手機遠觀 · 最遠安全距離",value:[mobileFarLimit],onValueChange:([v])=>{setMobileFarLimit(v);setMobileOuterR(prev=>Math.min(prev,v));},min:7,max:12,step:0.1,formatValue:v=>fmt(v,2," R")}),
     jsx(Slider,{label:"手機中景 · 快速預設距離",value:[mobileMidPreset],onValueChange:([v])=>setMobileMidPreset(v),min:4.2,max:7,step:0.1,formatValue:v=>fmt(v,2," R")}),
-    jsx(Slider,{label:"手機外景 · 當前距離",value:[mobileOuterR],onValueChange:([v])=>setMobileOuterR(v),min:4.2,max:mobileFarLimit,step:0.1,formatValue:v=>fmt(v,2," R")}),
+    jsx(Slider,{label:`手機外景 · 當前距離（安全界線 ${fmt(mobileMinZoom,2,"R")}）`,value:[Math.max(mobileOuterR,mobileMinZoom)],onValueChange:([v])=>writeMobileZoom(v,false),min:Math.min(mobileFarLimit,farViewFloor),max:mobileFarLimit,step:0.1,formatValue:v=>fmt(v,2," R")}),
     jsx(Slider,{label:"手機內核 · 舒適視距",value:[mobileInnerR],onValueChange:([v])=>setMobileInnerR(v),min:1.55,max:2.80,step:0.02,formatValue:v=>fmt(v,2," R")}),
     jsx(Slider,{label:"手機內核 · 透視角（越小越不易變形）",value:[mobileCoreFov],onValueChange:([v])=>setMobileCoreFov(v),min:54,max:88,step:1,formatValue:v=>fmt(v,0,"°")}),
     jsx(Slider,{label:"球體 · 水平觀察方向微調",value:[mobileGlobeYaw],onValueChange:([v])=>setMobileGlobeYaw(v),min:-180,max:180,step:1,formatValue:v=>fmt(v,0,"°")}),
@@ -8010,10 +8055,10 @@ jsxs("details",{key:"camera",className:"oc-category",open:openSections.includes(
               ]
             }
           ),
-jsx(Slider,{label:"遠景縮放範圍 · 最近距離",value:[farZoomRange.min],onValueChange:([v])=>setFarZoomRange(prev=>({min:Math.min(v, prev.max-0.25), max:prev.max})),min:0,max:24,step:0.25,formatValue:v=>fmt(v,2," R")}),
+jsx(Slider,{label:"遠景縮放範圍 · 最近距離（無衛星選取預設 2.75R）",value:[farZoomRange.min],onValueChange:([v])=>setFarZoomRange(prev=>({min:Math.max(2.75,Math.min(v, prev.max-0.25)), max:prev.max})),min:2.75,max:24,step:0.25,formatValue:v=>fmt(v,2," R")}),
 jsx(Slider,{label:"遠景縮放範圍 · 最遠距離",value:[farZoomRange.max],onValueChange:([v])=>setFarZoomRange(prev=>({min:prev.min, max:Math.max(v, prev.min+0.25)})),min:0.25,max:24,step:0.25,formatValue:v=>fmt(v,2," R")}),
-jsx(Slider,{label:`遠景鏡頭距離 · ${fmt(farZoomRange.min,2,"R")} - ${fmt(farZoomRange.max,2,"R")}`,value:[farZoom],onValueChange:([v])=>setFarZoom(v),min:farZoomRange.min,max:farZoomRange.max,step:0.25,formatValue:v=>fmt(v,2," R")}),
-jsx(Slider,{label:"最內核鏡頭距離",value:[innerZoom],onValueChange:([v])=>setInnerZoom(v),min:0.49,max:1.20,step:0.01,formatValue:v=>fmt(v,2," R")})]})
+jsx(Slider,{label:`遠景鏡頭距離 · 安全界線 ${fmt(Math.max(farZoomRange.min,farViewFloor),2,"R")}`,value:[Math.max(farZoom,Math.max(farZoomRange.min,farViewFloor))],onValueChange:([v])=>{const next=Math.max(v,farViewFloor);paramsRef.current.farZoom=next;setFarZoom(next);},min:Math.max(farZoomRange.min,Math.min(farZoomRange.max,farViewFloor)),max:farZoomRange.max,step:0.25,formatValue:v=>fmt(v,2," R")}),
+jsx(Slider,{label:`最內核鏡頭距離${selectedInnerSatellite?" · 衛星安全界線": ""}`,value:[Math.max(innerZoom,selectedInnerSatellite?Math.min(1.20,liveSatelliteFloor):0.49)],onValueChange:([v])=>{const next=Math.max(v,selectedInnerSatellite?Math.min(1.20,liveSatelliteFloor):0.49);paramsRef.current.innerZoom=next;setInnerZoom(next);},min:selectedInnerSatellite?Math.min(1.20,Math.max(0.49,liveSatelliteFloor)):0.49,max:1.20,step:0.01,formatValue:v=>fmt(v,2," R")})]})
  ]}),
 jsxs("details",{key:"rotation",className:"oc-category",open:openSections.includes("rotation"),onToggle:(e)=>handleSectionToggle("rotation",e.currentTarget.open),children:[
     jsxs("summary",{className:"oc-category-heading",children:[jsx("span",{className:"oc-category-icon",children:"▸"}),jsxs("span",{className:"oc-category-label",children:[jsx("strong",{children:"自轉速度與方向"}),jsx("small",{children:"核心、星網、粒子各自調整"})]})]}),
