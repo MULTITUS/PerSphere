@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PerSphere · v4.13 | Orbital Reading Chamber · Intentional Facet Exploration</title><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"><style>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PerSphere · v4.14 | Inside the Satellite</title><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"><style>
 @import "https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap";@import "https://fonts.googleapis.com/icon?family=Material+Icons";
 
 
@@ -2226,7 +2226,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 @media(max-width:640px){.oc-thought-space-ui{padding:calc(env(safe-area-inset-top,0px) + 11px) 18px}.oc-thought-space-meta{max-width:57%}.oc-thought-space-meta strong{font-size:18px}.oc-thought-space-meta small{font-size:9px}.oc-thought-space-back{font-size:11px}}
 
 .oc-thinking-inside .oc-mode-hud,.oc-thinking-inside .oc-float-nav,.oc-thinking-inside .oc-library-toggle,.oc-thinking-inside .oc-float-toolbar,.oc-thinking-inside .oc-mobile-zoom-rail,.oc-thinking-inside .oc-preview-switch,.oc-thinking-inside .oc-editorial-stage,.oc-thinking-inside .oc-desktop-reading,.oc-thinking-inside .oc-panel,.oc-thinking-inside .oc-version-drawer{display:none!important}
-.oc-thinking-inside .oc-status{opacity:.48;pointer-events:none}
+.oc-thinking-inside .oc-status{visibility:hidden;pointer-events:none}
 </style><style id="persphere-v411-interaction">
 .oc-charge-feedback{position:absolute;z-index:9;pointer-events:none;display:none;left:0;top:0;width:94px;height:94px;margin:-47px 0 0 -47px;place-items:center;transform-origin:center;transition:opacity 140ms ease;filter:drop-shadow(0 2px 10px rgba(143,117,66,.15));}
 .oc-charge-feedback.is-active{display:grid;opacity:1}
@@ -4496,7 +4496,7 @@ function createCycloramaTexture() {
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
-const OC_VERSION_FALLBACK = [{"version":"v4.13","date":"2026-12-15","title":"Orbital Reading Chamber｜真實 3D 思維內艙","status":"程式靜態檢查通過，實際 WebGL／Safari 手感待驗收","memo":["平時三角面停止 hover 閃動；先點選母球，或啟用「三角探索」後，細金線與提亮才會生效。","長按衛星後，相機以連續路徑朝被按住的 3D 衛星位置飛行並穿入，不再顯示替換整個畫面的文字頁。","衛星內部是同一個 Three.js 場景：薄金色球殼、空間網線、三層真正有深度的 CanvasTexture 懸浮文字與小幅視差。","內部文字採靠左雜誌排版，每層短句分行，保留可返回球體的操作；桌機和手機都能輕拖環視。","保留 2.75R 安全縮放、母球深潛、衛星收藏、Memo 和版本歷史；仍須真實設備驗證。"],"href":"versions/v4.13/"},{"version":"v4.12","date":"2026-12-15","title":"Thought Dive｜思維內部與金線微光","status":"程式語法檢查通過，實際 WebGL／手機互動待驗收","memo":["可見三角面的 hover 會出現沿著動態形變移動的細金線，表面略微提亮與膨脹。","移除懸浮蓄力百分比圓圈，保留球體本身的微幅膨脹或收縮進度。","僅按住母球啟動母球深潛；按住思維衛星獨立進入該顆思維內部，不會穿越母球。","為八顆示範衛星提供三個短句探索層次，以非結論式的左對齊雜誌排版、空間漂浮與一鍵返回呈現。","手機觸摸保持即時回饋，拖曳和雙指仍取消長按。"],"href":"versions/v4.12/"},{"version":"v4.11","date":"2026-12-15","title":"觸碰微光與無等待深潛","status":"程式語法／靜態測試通過，Safari／Chrome 實機待驗收","memo":["滑鼠經過可選元件，直接在 3D 稜面、節點、衛星或核心上出現細緻微光與極輕微放大，不新增青藍色標記。","手機觸碰即時顯示相同反應；短點選取，按住球體進入蓄力。","移除 800 毫秒的長按等待；按下就開始漸進膨脹／收縮，到 100% 同幀啟動快速鏡頭穿越。","內核空間長按返回；進入和返回可以各自選擇膨脹或收縮，並儲存為 JSON 設定。","移動拖曳、雙指縮放或中途放開都會取消蓄力，不因短點誤觸轉場。","程式無法在此環境實際運行 WebGL，手機操作仍需實測。"],"href":"versions/v4.11/"},{"version":"v4.10","date":"2026-12-15","title":"衛星安全縮放與三角面點按修復","status":"程式靜態測試通過；實際 Chrome/Safari 互動待驗收","memo":["未選取思維衛星時遠景最近停止於 2.75R，不會靠滾輪直接穿越內核。","選取衛星後，縮放依該衛星的實際 3D 半徑加緩衝距離停止，不會穿過所選衛星。","遠景所有可見透明三角面均可點選，移除曾誤擋有效點按的法線判定。","三角面動態更新其 Raycaster 包圍球，延長點按／深潛判定避免誤入最內核。","保留選取時球體就地轉正與既有 Memo、衛星造型、版本時間軸。"],"href":"versions/v4.10/"},{"version":"v4.9","date":"2026-12-15","title":"金色筆墨・安靜的三角面","status":"程式已檢查，實際 WebGL 效果待驗收","memo":["取消已選取三角面的藍綠色實心發光，改為保留原本透明金色表面。","已寫 Memo 的三角面不再被強制變成 82% 不透明的青綠色。","將黑綠色鉛筆標記改為細緻的暖金色星印，縮小標記。","思維札記的按鈕與色彩同步轉為暖紙色及深褐墨色。"],"href":"versions/v4.9/"},{"version":"v4.8","date":"2026-12-15","title":"渲染修復、札記與獨立時光軸","status":"程式檢查通過，實際畫面待驗收","memo":["修正 v4.7 因 matrixCoreEdges 未宣告造成的 3D 白畫面。","版本時光軸改為獨立入口；不與調節面板共用內容。","三角面 Memo 改為安靜的編輯式札記，沿用既有 JSON 儲存。","限制長幀動畫跳幅，新增桌面與手機 FPS、慢幀診斷。"],"href":"versions/v4.8/"},{"version":"v4.7","date":"2026-12-15","title":"版本時光軸與動態穩定","status":"已知故障：渲染迴圈錯誤","memo":["調節面板內新增可累積的版本時光軸與更新 Memo。","三角面選取不再出現藍色選取光環。","內核矩陣星網的 3D 稜面、實體明暗與結構線加強。","衛星選取取消周邊球面爆開效果；轉正改為連續時間曲線，避免視覺跳動。"],"href":"versions/v4.7/"},{"version":"v4.6","date":"2026-12-15","title":"稜面思維衛星與就地轉正","status":"程式通過靜態檢查，已收到使用回饋","memo":["外部衛星改為不規則立體稜面造型。","收藏衛星轉入內核，以獨立矩陣星網呈現。","加入就地轉正控制；待改善內核稜線與跳動。"],"href":"versions/v4.6/"},{"version":"v4.5","date":"2026-12-14","title":"Mobile Performance","status":"程式基準，手機驗收未完成","memo":["行動裝置畫質、FPS 及拖曳反應調節。","改善核心鏡頭 FOV 與球形透視。"],"href":"versions/v4.5/"},{"version":"v4.4","date":"2026-12-12","title":"Fluid Zoom · Mobile","status":"已在 iPhone Safari 實測基本互動","memo":["首次確認 iPhone Safari 可載入 3D 球體。","衛星可點選、雜誌式文字可顯示。","手機視距控制改善；流暢度仍有待優化。"],"href":"versions/v4.4/"}];
+const OC_VERSION_FALLBACK = [{"version":"v4.14","date":"2026-12-15","title":"Inside the Satellite","status":"預覽","memo":["直接進入衛星網格","遠近蓄力與三角探索"]},{"version":"v4.13","date":"2026-12-15","title":"Orbital Reading Chamber｜真實 3D 思維內艙","status":"程式靜態檢查通過，實際 WebGL／Safari 手感待驗收","memo":["平時三角面停止 hover 閃動；先點選母球，或啟用「三角探索」後，細金線與提亮才會生效。","長按衛星後，相機以連續路徑朝被按住的 3D 衛星位置飛行並穿入，不再顯示替換整個畫面的文字頁。","衛星內部是同一個 Three.js 場景：薄金色球殼、空間網線、三層真正有深度的 CanvasTexture 懸浮文字與小幅視差。","內部文字採靠左雜誌排版，每層短句分行，保留可返回球體的操作；桌機和手機都能輕拖環視。","保留 2.75R 安全縮放、母球深潛、衛星收藏、Memo 和版本歷史；仍須真實設備驗證。"],"href":"versions/v4.13/"},{"version":"v4.12","date":"2026-12-15","title":"Thought Dive｜思維內部與金線微光","status":"程式語法檢查通過，實際 WebGL／手機互動待驗收","memo":["可見三角面的 hover 會出現沿著動態形變移動的細金線，表面略微提亮與膨脹。","移除懸浮蓄力百分比圓圈，保留球體本身的微幅膨脹或收縮進度。","僅按住母球啟動母球深潛；按住思維衛星獨立進入該顆思維內部，不會穿越母球。","為八顆示範衛星提供三個短句探索層次，以非結論式的左對齊雜誌排版、空間漂浮與一鍵返回呈現。","手機觸摸保持即時回饋，拖曳和雙指仍取消長按。"],"href":"versions/v4.12/"},{"version":"v4.11","date":"2026-12-15","title":"觸碰微光與無等待深潛","status":"程式語法／靜態測試通過，Safari／Chrome 實機待驗收","memo":["滑鼠經過可選元件，直接在 3D 稜面、節點、衛星或核心上出現細緻微光與極輕微放大，不新增青藍色標記。","手機觸碰即時顯示相同反應；短點選取，按住球體進入蓄力。","移除 800 毫秒的長按等待；按下就開始漸進膨脹／收縮，到 100% 同幀啟動快速鏡頭穿越。","內核空間長按返回；進入和返回可以各自選擇膨脹或收縮，並儲存為 JSON 設定。","移動拖曳、雙指縮放或中途放開都會取消蓄力，不因短點誤觸轉場。","程式無法在此環境實際運行 WebGL，手機操作仍需實測。"],"href":"versions/v4.11/"},{"version":"v4.10","date":"2026-12-15","title":"衛星安全縮放與三角面點按修復","status":"程式靜態測試通過；實際 Chrome/Safari 互動待驗收","memo":["未選取思維衛星時遠景最近停止於 2.75R，不會靠滾輪直接穿越內核。","選取衛星後，縮放依該衛星的實際 3D 半徑加緩衝距離停止，不會穿過所選衛星。","遠景所有可見透明三角面均可點選，移除曾誤擋有效點按的法線判定。","三角面動態更新其 Raycaster 包圍球，延長點按／深潛判定避免誤入最內核。","保留選取時球體就地轉正與既有 Memo、衛星造型、版本時間軸。"],"href":"versions/v4.10/"},{"version":"v4.9","date":"2026-12-15","title":"金色筆墨・安靜的三角面","status":"程式已檢查，實際 WebGL 效果待驗收","memo":["取消已選取三角面的藍綠色實心發光，改為保留原本透明金色表面。","已寫 Memo 的三角面不再被強制變成 82% 不透明的青綠色。","將黑綠色鉛筆標記改為細緻的暖金色星印，縮小標記。","思維札記的按鈕與色彩同步轉為暖紙色及深褐墨色。"],"href":"versions/v4.9/"},{"version":"v4.8","date":"2026-12-15","title":"渲染修復、札記與獨立時光軸","status":"程式檢查通過，實際畫面待驗收","memo":["修正 v4.7 因 matrixCoreEdges 未宣告造成的 3D 白畫面。","版本時光軸改為獨立入口；不與調節面板共用內容。","三角面 Memo 改為安靜的編輯式札記，沿用既有 JSON 儲存。","限制長幀動畫跳幅，新增桌面與手機 FPS、慢幀診斷。"],"href":"versions/v4.8/"},{"version":"v4.7","date":"2026-12-15","title":"版本時光軸與動態穩定","status":"已知故障：渲染迴圈錯誤","memo":["調節面板內新增可累積的版本時光軸與更新 Memo。","三角面選取不再出現藍色選取光環。","內核矩陣星網的 3D 稜面、實體明暗與結構線加強。","衛星選取取消周邊球面爆開效果；轉正改為連續時間曲線，避免視覺跳動。"],"href":"versions/v4.7/"},{"version":"v4.6","date":"2026-12-15","title":"稜面思維衛星與就地轉正","status":"程式通過靜態檢查，已收到使用回饋","memo":["外部衛星改為不規則立體稜面造型。","收藏衛星轉入內核，以獨立矩陣星網呈現。","加入就地轉正控制；待改善內核稜線與跳動。"],"href":"versions/v4.6/"},{"version":"v4.5","date":"2026-12-14","title":"Mobile Performance","status":"程式基準，手機驗收未完成","memo":["行動裝置畫質、FPS 及拖曳反應調節。","改善核心鏡頭 FOV 與球形透視。"],"href":"versions/v4.5/"},{"version":"v4.4","date":"2026-12-12","title":"Fluid Zoom · Mobile","status":"已在 iPhone Safari 實測基本互動","memo":["首次確認 iPhone Safari 可載入 3D 球體。","衛星可點選、雜誌式文字可顯示。","手機視距控制改善；流暢度仍有待優化。"],"href":"versions/v4.4/"}];
 function App() {
   return /* @__PURE__ */ jsx(ErrorBoundary, { FallbackComponent, children: /* @__PURE__ */ jsx(PerspectiveSphereWidget, {}) });
 }
@@ -4751,7 +4751,7 @@ function PerspectiveSphereWidget() {
         if(cancelled || !data || !Array.isArray(data.releases)) return;
         const valid = data.releases.filter(entry => /^v\d+\.\d+$/.test(entry?.version || '') && Array.isArray(entry.memo))
           .map(entry => ({...entry, memo: entry.memo.slice(0,8)}));
-        if(valid.length) setReleaseMemoEntries(valid);
+        if(valid.length) setReleaseMemoEntries([OC_VERSION_FALLBACK[0],...valid.filter(x=>x.version!=="v4.14")]);
       }).catch(() => {/* Offline preview uses bundled timeline. */});
     return () => { cancelled = true; };
   }, []);
@@ -5912,124 +5912,78 @@ function PerspectiveSphereWidget() {
       innerCollectedSatelliteGroup.add(innerOrb);
       thoughtSatellites.push({mesh:orb, hitDisc, material:sphereMat, haloMaterial, idx, sphereMesh, crystalMesh, meteorMesh, meteorEdges, matrixGroup, matrixCore, matrixCoreEdges, matrixRing, matrixOuterRing, innerMesh:innerOrb, baseColor, card});
     });
-    // v4.13 — Satellite-inside is a physical Three.js chamber, NOT a replacement page.
-    // Camera travels to the exact picked satellite world position and crosses its shell;
-    // text is drawn onto real 3D planes, with 3 distinct depth layers and parallax.
-    const thoughtRoom = new THREE.Group();
-    thoughtRoom.visible = false;
-    scene.add(thoughtRoom);
-    const thoughtRoomShell = new THREE.Mesh(
-      new THREE.SphereGeometry(5.15,36,24),
-      new THREE.MeshBasicMaterial({color:0xf1e1b8,side:THREE.BackSide,transparent:true,opacity:0.075,depthWrite:false}));
-    const thoughtRoomEdges = new THREE.LineSegments(
-      new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(4.72,1),30),
-      new THREE.LineBasicMaterial({color:0xc7ac71,transparent:true,opacity:0.15,depthWrite:false}));
-    const thoughtRoomRibbon = new THREE.Mesh(
-      new THREE.TorusGeometry(4.05,0.007,4,112),
-      new THREE.MeshBasicMaterial({color:0xbfa272,transparent:true,opacity:0.27,depthWrite:false}));
-    thoughtRoomRibbon.rotation.set(0.24,-0.50,0.35);
-    const thoughtRoomRibbon2 = thoughtRoomRibbon.clone();
-    thoughtRoomRibbon2.material=thoughtRoomRibbon.material.clone();
-    thoughtRoomRibbon2.rotation.set(1.24,0.38,0.86);
-    thoughtRoomRibbon2.scale.setScalar(0.94);
-    thoughtRoom.add(thoughtRoomShell,thoughtRoomEdges,thoughtRoomRibbon,thoughtRoomRibbon2);
-    const thoughtRoomMaterials=[thoughtRoomShell.material,thoughtRoomEdges.material,thoughtRoomRibbon.material,thoughtRoomRibbon2.material];
-    thoughtRoomMaterials.forEach(m=>{m.userData.roomBaseOpacity=m.opacity;});
-    const thoughtRoomPlanes=[];
+    let previewSatellite=location.hash==="#satellite";
     let thoughtRoomState=null;
-    const thoughtRoomDrawText=(ctx,text,x,y,maxWidth,leading,maxLines=2)=>{
-      const parts=Array.from(String(text || ""));
-      const lines=[];let line="";
-      for(const ch of parts){
-        if(ch==="\n"){lines.push(line);line="";continue;}
-        const test=line+ch;
-        if(line && ctx.measureText(test).width>maxWidth){lines.push(line);line=ch;} else line=test;
-      }
-      if(line)lines.push(line);
-      lines.slice(0,maxLines).forEach((txt,i)=>ctx.fillText(txt,x,y+i*leading));
-    };
-    const thoughtRoomTexture=(label,title,copy,kind)=>{
-      const c=document.createElement("canvas");c.width=1200;c.height=342;
-      const g=c.getContext("2d");g.clearRect(0,0,c.width,c.height);
-      const ink=kind==="title"?"#304542":"#41504a";
-      g.fillStyle="#b08e56";g.fillRect(68,32,3,245);
-      g.font='500 30px system-ui,-apple-system,sans-serif';g.letterSpacing='4px';
-      g.fillText(label,99,70,1040);g.letterSpacing='0px';
-      g.fillStyle=ink;
-      g.font=kind==="title"?'500 83px "Noto Serif TC","Songti TC",serif':'500 70px "Noto Serif TC","Songti TC",serif';
-      thoughtRoomDrawText(g,title,98,163,1020,83,2);
-      g.fillStyle="#66736c";g.font='400 40px "Noto Serif TC","Songti TC",serif';
-      thoughtRoomDrawText(g,copy,101,263,1032,55,2);
-      const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;
-      tex.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
-      return tex;
-    };
-    const clearThoughtRoomText=()=>{
-      for(const m of thoughtRoomPlanes){thoughtRoom.remove(m);m.geometry.dispose();m.material.map?.dispose();m.material.dispose();}
-      thoughtRoomPlanes.length=0;
-    };
-    const buildThoughtRoom=(card)=>{
-      clearThoughtRoomText();
-      const number=card.uid.replace("SAT-","").padStart(2,"0");
-      const pages=[
-        [`PERSPHERE  /  THOUGHT ${number}`,card.title,card.body,"title"],
-        ...(SATELLITE_DEPTH_NOTES[card.uid] || []).map(x=>[x[0],x[1],x[2],"question"])
-      ];
-      pages.forEach(([label,title,copy,kind],i)=>{
-        const mesh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:thoughtRoomTexture(label,title,copy,kind),transparent:true,opacity:0,side:THREE.DoubleSide,depthTest:false,depthWrite:false,toneMapped:false}));
-        mesh.renderOrder=28+i;
-        mesh.userData={roomIndex:i,baseY:0,roomBaseOpacity:1};
-        thoughtRoom.add(mesh);thoughtRoomPlanes.push(mesh);
-      });
-    };
-    const placeThoughtRoomText=()=>{
-      const isPhone=(canvas.clientWidth||640)<640;
-      const aspect=(canvas.clientWidth||640)/Math.max(1,(canvas.clientHeight||760));
-      // The card occupies 83–87% of the phone/desktop viewport, measured in
-      // world units AT ITS OWN 3D DEPTH. Lettering is left-aligned, never a page.
-      const positions=isPhone?[1.09,0.48,-0.20,-0.88]:[1.31,0.48,-0.52,-1.49];
-      thoughtRoomPlanes.forEach((mesh,i)=>{
-        const z=-3.15-i*0.27;
-        const visibleWidth=2*(-z)*Math.tan(THREE.MathUtils.degToRad(50)/2)*aspect;
-        const width=Math.min(isPhone?2.24:3.65,visibleWidth*(isPhone?0.87:0.76));
-        mesh.scale.set(width,width*(342/1200),1);
-        mesh.position.set(isPhone?0:-0.19,positions[i],z);
-        mesh.userData.baseY=positions[i];
-      });
-    };
-    const setThoughtRoomAlpha=(amount)=>{
-      const opacity=THREE.MathUtils.clamp(amount,0,1);
-      thoughtRoom.visible=opacity>0.002;
-      thoughtRoomMaterials.forEach(m=>{m.opacity=m.userData.roomBaseOpacity*opacity;});
-      thoughtRoomPlanes.forEach(m=>{m.material.opacity=opacity;});
-    };
-    const beginThoughtRoom=(card,hitObj)=>{
-      if(!card || !hitObj || thoughtRoomState) return;
-      // Not a simulated HTML page: this anchor is the currently picked 3D body.
-      modelGroup.updateMatrixWorld(true);
-      const satelliteWorld=hitObj.getWorldPosition(new THREE.Vector3());
-      const departure=camera.position.clone();
-      const forward=new THREE.Matrix4().lookAt(departure,satelliteWorld,camera.up);
-      const orientation=new THREE.Quaternion().setFromRotationMatrix(forward);
-      thoughtRoom.position.copy(satelliteWorld);
-      thoughtRoom.quaternion.copy(orientation);
-      thoughtRoom.scale.setScalar(1);
-      buildThoughtRoom(card);placeThoughtRoomText();setThoughtRoomAlpha(0);
-      thoughtRoomState={phase:"enter",elapsed:0,card,center:satelliteWorld,fromCamera:departure,
-        fromQuaternion:camera.quaternion.clone(),roomQuaternion:orientation,
-        fromFov:camera.fov,yaw:0,pitch:0,dragging:false};
-      thoughtRoomActiveRef.current=true;
-      thoughtRoomCommandRef.current=null;
+    function beginThoughtRoom(card,hit){
+      const sat=thoughtSatellites[hit.userData.satelliteIdx];
+      const body=hit.userData.innerSatellite?sat.innerMesh:sat.mesh;
+      const part=body.children.slice(0,4).find(o=>o.visible);
+      const skin=part.isGroup?part.children[0]:part;
+      skin.updateWorldMatrix(true,false);
+      const center=skin.getWorldPosition(new THREE.Vector3());
+      const radius=skin.geometry.boundingSphere?.radius || (skin.geometry.computeBoundingSphere(),skin.geometry.boundingSphere.radius);
+      const r=radius*skin.getWorldScale(new THREE.Vector3()).x;
+      const eye=camera.position.clone(), q=camera.quaternion.clone();
+      const facing=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(eye,center,camera.up));
+      const mat=skin.material, side=mat.side, opacity=mat.opacity;
+      const halo=body.children.find(o=>o.isSprite), visible=halo.visible;
+      halo.visible=false;
+      mat.side=THREE.DoubleSide;mat.needsUpdate=true;
+      const edges=new THREE.LineSegments(new THREE.EdgesGeometry(skin.geometry,1),
+        new THREE.LineBasicMaterial({color:mat.color.clone().multiplyScalar(.18),transparent:true,opacity:0,depthWrite:false}));
+      edges.scale.setScalar(.998);edges.renderOrder=999;skin.add(edges);
+      const oldEdge=skin.children.find(o=>o!==edges&&o.isLineSegments);
+      if(oldEdge)oldEdge.visible=false;
+      thoughtRoomState={eye,q,center,r,facing,phase:'enter',yaw:0,pitch:0,t:0,skin,edges,opacity,
+        zoom:camera.zoom,near:camera.near,fov:camera.fov,view:camera.view?.enabled?{...camera.view}:null,
+        restore(){
+          skin.remove(edges);edges.geometry.dispose();edges.material.dispose();
+          if(oldEdge)oldEdge.visible=true;
+          mat.side=side;mat.opacity=opacity;mat.needsUpdate=true;halo.visible=visible;
+          camera.zoom=this.zoom;camera.near=this.near;camera.fov=this.fov;camera.position.copy(eye);camera.quaternion.copy(q);
+          if(this.view)camera.view={...this.view};
+          camera.updateProjectionMatrix();
+          thoughtRoomState=null;thoughtRoomActiveRef.current=false;setThoughtDiveCard(null);
+        }};
+      veil.style.display="none";rotatingByPointer=false;hoveredObjectRef.current=null;thoughtRoomActiveRef.current=true;thoughtRoomCommandRef.current=null;
       selectionFacingTransit=false;angularVelocity.x=0;angularVelocity.y=0;
       cancelHoldCharge();setActiveMemoKey(null);setActiveCard(null);setThoughtDiveCard(card);
       sound.playCrystalSnap(true,Math.round(depthProgress));
-    };
-    const exitThoughtRoom=()=>{
-      if(!thoughtRoomState || thoughtRoomState.phase==="exit")return;
-      thoughtRoomState.phase="exit";thoughtRoomState.elapsed=0;
-      thoughtRoomState.fromInsidePos=camera.position.clone();
-      thoughtRoomState.fromInsideQuat=camera.quaternion.clone();
-    };
+    }
+    function renderSatellite(s,dt){
+      if(thoughtRoomCommandRef.current?.kind==='exit'){
+        thoughtRoomCommandRef.current=null;s.phase='exit';s.exitT=s.t;
+        s.backQ=camera.quaternion.clone();s.backPos=camera.position.clone();
+      }
+      if(s.phase==='enter')s.t=Math.min(1,s.t+dt/1.75);
+      if(s.phase==='exit')s.t=Math.max(0,s.t-dt/1.25);
+      const t=s.t, ease=THREE.MathUtils.smoothstep(t,0,1);
+      const d=s.eye.distanceTo(s.center);
+      const proximity=THREE.MathUtils.smoothstep(t,.42,1);
+      camera.zoom=THREE.MathUtils.lerp(s.zoom,1,proximity);camera.near=Math.min(s.near,s.r*.005);
+      camera.fov=THREE.MathUtils.lerp(s.fov,98,proximity);
+      if(s.view){camera.view.offsetX=s.view.offsetX*(1-ease);camera.view.offsetY=s.view.offsetY*(1-ease);
+        camera.view.width=THREE.MathUtils.lerp(s.view.width,s.view.fullWidth,ease);
+        camera.view.height=THREE.MathUtils.lerp(s.view.height,s.view.fullHeight,ease);}
+      camera.updateProjectionMatrix();
+      s.edges.material.opacity=.8*proximity;
+      s.skin.material.opacity=THREE.MathUtils.lerp(s.opacity,.82,proximity);
+      const dist=s.r*.32*Math.expm1(Math.log1p(d/(s.r*.32)) * (1-ease));
+      camera.position.lerpVectors(s.center,s.eye,dist/d);
+      camera.quaternion.slerpQuaternions(s.q,s.facing,THREE.MathUtils.smoothstep(t,0,.54));
+      if(t===1 && s.phase==='enter')s.phase='inside';
+      if(s.phase==='inside'){
+        camera.quaternion.copy(s.facing).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(s.pitch,s.yaw,0,'YXZ')));
+        camera.position.add(new THREE.Vector3(Math.sin(s.yaw)*.23,Math.sin(s.pitch)*.18,0).multiplyScalar(s.r).applyQuaternion(s.facing));
+      }else if(s.phase==='exit'){
+        const k=THREE.MathUtils.smoothstep(t/Math.max(.001,s.exitT),.65,1);
+        camera.quaternion.slerp(s.backQ,k);camera.position.lerp(s.backPos,k);
+        if(t===0)s.restore();
+      }
+      renderer.render(scene,camera);
+      frameId=requestAnimationFrame(safeTick);
+    }
+
     const interactiveTargets = [coreMesh, coreWire];
     thoughtShells.forEach((sh2) => {
       sh2.facets.forEach((f) => interactiveTargets.push(f.mesh));
@@ -6718,8 +6672,8 @@ function PerspectiveSphereWidget() {
       if(thoughtRoomState){
         const prevRoom=pointers.get(e.pointerId);
         if(prevRoom && thoughtRoomState.phase==="inside" && pointers.size===1){
-          thoughtRoomState.yaw=THREE.MathUtils.clamp(thoughtRoomState.yaw+(e.clientX-prevRoom.x)*0.0022,-0.23,0.23);
-          thoughtRoomState.pitch=THREE.MathUtils.clamp(thoughtRoomState.pitch+(e.clientY-prevRoom.y)*0.0018,-0.15,0.15);
+          thoughtRoomState.yaw+=(e.clientX-prevRoom.x)*4.5/Math.max(320,canvas.clientWidth);
+          thoughtRoomState.pitch=THREE.MathUtils.clamp(thoughtRoomState.pitch+(e.clientY-prevRoom.y)*.006,-1.54,1.54);
           pointers.set(e.pointerId,{...prevRoom,x:e.clientX,y:e.clientY});
         }
         return;
@@ -6798,6 +6752,10 @@ function PerspectiveSphereWidget() {
           hoveredObjectRef.current=null;setHoveredTargetLabel(null);
         } else if(clickedObj){
           triggerElementThought(clickedObj);
+        } else if(facetExploreRef.current){
+          facetExploreRef.current=false;setFacetExploreEnabled(false);
+          hoveredObjectRef.current=null;setHoveredTargetLabel(null);
+          if(focusTargetRef.current.active)dismissElementFocus();
         } else if(isPlanetPress(e.clientX,e.clientY,null)){
           // Empty but visible part of the mother globe toggles this mode.
           const enabled=!facetExploreRef.current;
@@ -6827,7 +6785,7 @@ function PerspectiveSphereWidget() {
     const onWheel = (e) => {
       e.preventDefault();
       if(thoughtRoomState){
-        if(thoughtRoomState.phase==="inside")thoughtRoomState.pitch=THREE.MathUtils.clamp(thoughtRoomState.pitch+e.deltaY*0.00026,-0.15,0.15);
+        if(thoughtRoomState.phase==="inside")thoughtRoomState.pitch=THREE.MathUtils.clamp(thoughtRoomState.pitch+e.deltaY*0.0015,-1.54,1.54);
         return;
       }
       sound.unlock();
@@ -6874,6 +6832,41 @@ function PerspectiveSphereWidget() {
     let morphSpeedCurrent = 1;
     const organicState = createOrganicState();
     let particleOrbitPhase = 0;
+
+    const veil=document.createElement('canvas');
+    veil.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none';
+    canvas.after(veil);
+    const ctxCharge=veil.getContext('2d');
+    let chargeClock=0;
+    const sparks=Array.from({length:135},(_,i)=>[i*2.39996,Math.random(),Math.random(),Math.random()]);
+    function paintCharge(q,far,dt){
+      if(q<.002){veil.style.display='none';return;}
+      veil.style.display='block';
+      const w=canvas.clientWidth,h=canvas.clientHeight;
+      if(veil.width!==w||veil.height!==h){veil.width=w;veil.height=h;}
+      const g=ctxCharge;
+      g.clearRect(0,0,w,h);
+      const center=modelGroup.getWorldPosition(new THREE.Vector3()).project(camera);
+      const x=(1+center.x)*w*.5,y=(1-center.y)*h*.5,L=Math.hypot(w,h);
+      const rad=Math.min(.42*L,h*2.1/(2*Math.tan(camera.fov*Math.PI/360)*cameraRadius));
+      const shade=g.createRadialGradient(x,y,rad*.64,x,y,Math.max(rad*1.65,L*.51));
+      shade.addColorStop(0,'rgba(12,19,34,0)');shade.addColorStop(.5,'rgba(10,19,33,.53)');shade.addColorStop(1,'rgba(6,12,24,.88)');
+      g.globalAlpha=q;g.fillStyle=shade;g.fillRect(0,0,w,h);
+      chargeClock+=dt*(.14+.65*q*q);
+      g.lineCap='round';
+      for(const [a,b,c,e] of sparks){
+        const u=(b+chargeClock*(.52+c*.48))%1;
+        const radius=rad*(.86+.25*e)+L*.73*(1-u);
+        const angle=a+u*.6;
+        const px=x+Math.cos(angle)*radius,py=y+Math.sin(angle)*radius;
+        const track=(b+chargeClock*(.85+c))%1;
+        const sx=x+(track-.5)*2*w,sy=h*e+Math.sin(track*3+a)*.09*h;
+        const xx=sx+(px-sx)*far,yy=sy+(py-sy)*far;
+        g.globalAlpha=q*(.32+.65*c)*Math.min(1,(1-u)*6,u*6)*Math.min(1,track*9,(1-track)*9);
+        g.strokeStyle=c>.55?'#fff6d7':'#eabb66';g.lineWidth=.8+2*c*c;
+        g.beginPath();g.moveTo(xx,yy);g.lineTo(xx+(1-far)*q*q*32*c+far*Math.cos(angle)*q*5,yy+Math.sin(angle)*q*4);g.stroke();
+      }
+    }
     const motionChaos = {
       core: { mult: 1, target: 1, hold: 0, dir: 1, dirHold: 0 },
       network: { mult: 1, target: 1, hold: 0, dir: 1, dirHold: 0 },
@@ -6950,6 +6943,7 @@ function PerspectiveSphereWidget() {
       const dt = Math.min(realFrameMs / 1e3, 0.034);
       if (realFrameMs > 50) longFrameCount++;
       lastTime = now;
+      if(thoughtRoomState && resetTriggerRef.current===lastResetToken)return renderSatellite(thoughtRoomState,Math.min(.1,realFrameMs/1000));
       if (resetTriggerRef.current !== lastResetToken) {
         lastResetToken = resetTriggerRef.current;
         depthTargetRef.current = 0;
@@ -6965,7 +6959,7 @@ function PerspectiveSphereWidget() {
         panTarget.set(0,0,0);panCurrent.set(0,0,0);
         angularVelocity.x=0;angularVelocity.y=0;chargeEnvelopeTransfer=false;deepDiveCharge=0;
         cancelHoldCharge();holdTransitionArmed=false;chargeCommitted=false;modelGroup.scale.setScalar(1);
-        thoughtRoomState=null;thoughtRoomActiveRef.current=false;thoughtRoom.visible=false;
+        thoughtRoomState?.restore();
         modelGroup.visible=true;setThoughtDiveCard(null);thoughtRoomCommandRef.current=null;
         facetExploreRef.current=false;setFacetExploreEnabled(false);
         Object.values(motionChaos).forEach(ch => { ch.mult = 1; ch.target = 1; ch.hold = 0; ch.dir = 1; ch.dirHold = 0; ch.dirSmooth = 1; });
@@ -7051,6 +7045,7 @@ function PerspectiveSphereWidget() {
           thoughtDiveHeldCard=null;thoughtDiveHeldObject=null;
           beginThoughtRoom(reachedThought,selectedBody);
           try{navigator.vibrate?.(18);}catch{}
+          return renderSatellite(thoughtRoomState,0);
         }
       } else if(!isLongPressThoughtDive){ thoughtHoldRatio=Math.max(0,thoughtHoldRatio-dt*2.2); }
       const targetTimeScale = focusState.active ? 0.04 : 1;
@@ -7058,7 +7053,8 @@ function PerspectiveSphereWidget() {
       const timeScale = smoothTimeScale;
       if (playing) {
         elapsedSim += dt * (0.45 + spd * 0.55) * timeScale;
-        particleOrbitPhase += dt * dynDirs.particle * (0.3+spdParticle*0.7) * timeScale;
+
+        particleOrbitPhase += dt * dynDirs.particle * (0.3+spdParticle*0.7) * timeScale * (1+deepDiveCharge**2*5*(1-THREE.MathUtils.smoothstep(cameraRadius,4,9)));
         // Animate the phase rather than multiply elapsed time, to avoid jumps when collecting.
         const desiredMorphSpeed = morphSpeedForCollection(
           paramsRef.current.collectedCount,
@@ -7202,7 +7198,7 @@ function PerspectiveSphereWidget() {
       const netBri = paramsRef.current.networkBrightness;
       // Existing triangle brightness remains a master calibration slider (17% = neutral).
       // New motion-state sliders determine the actual requested level at the neutral point.
-      const triBri = THREE.MathUtils.clamp(triangleVisualBrightness * (paramsRef.current.triangleBrightness / 0.17), 0, 1);
+      const triBri = facetExploreRef.current ? 1 : THREE.MathUtils.clamp(triangleVisualBrightness * (paramsRef.current.triangleBrightness / 0.17), 0, 1);
       const morphAmp = paramsRef.current.morphAmplitude;
       const vortexImmersion = THREE.MathUtils.smoothstep(depthProgress, 1.15, 3);
       const radialDispersion = THREE.MathUtils.smoothstep(depthProgress, 0.85, 3);
@@ -7544,7 +7540,7 @@ function PerspectiveSphereWidget() {
       // Fade the traced perimeter on leaving the facet, avoiding a persistent ring.
       const traceTarget=facetHoverLastTouched ? 0.73 : 0;
       facetHoverOutlineMat.opacity += (traceTarget-facetHoverOutlineMat.opacity)*dampAlpha(18,dt);
-      facetHoverOutline.visible=facetHoverOutlineMat.opacity>0.012;
+      facetHoverOutline.visible=facetExploreRef.current&&facetHoverOutlineMat.opacity>0.012;
       const pAttr = particleGeo.getAttribute(
         "position"
       );
@@ -7904,60 +7900,14 @@ function PerspectiveSphereWidget() {
       } else {
         updateRibbon(now/1000,dt,focusState,camera,canvas.clientHeight || 750,depthProgress);
       }
-      // Satellite Thought Dive: camera travels into the actual 3D satellite world coordinate.
-      // The editorial words remain independent 3D textured planes in that very scene.
-      if(thoughtRoomCommandRef.current?.kind === "exit"){
-        thoughtRoomCommandRef.current=null;
-        exitThoughtRoom();
-      }
-      if(thoughtRoomState){
-        const room=thoughtRoomState;
-        // Keep mother's scene quiet while reading, so orbit cannot drift behind the user.
-        if(room.phase==="enter"){
-          room.elapsed=Math.min(1.45,room.elapsed+dt);
-          const t=THREE.MathUtils.clamp(room.elapsed/1.45,0,1);
-          const eased=t*t*(3-2*t);
-          camera.position.lerpVectors(room.fromCamera,room.center,eased);
-          camera.quaternion.slerpQuaternions(room.fromQuaternion,room.roomQuaternion,eased);
-          const alpha=THREE.MathUtils.smoothstep(t,0.67,0.98);
-          setThoughtRoomAlpha(alpha);
-          modelGroup.visible=t<0.79;
-          thoughtRoom.scale.setScalar(0.23+alpha*0.77);
-          if(t>=1){room.phase="inside";room.elapsed=0;modelGroup.visible=false;thoughtRoom.scale.setScalar(1);}
-        }else if(room.phase==="inside"){
-          modelGroup.visible=false;thoughtRoom.visible=true;
-          const yawQ=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),room.yaw);
-          const pitchQ=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),room.pitch);
-          camera.position.copy(room.center);
-          camera.quaternion.copy(room.roomQuaternion).multiply(yawQ).multiply(pitchQ);
-          thoughtRoomRibbon.rotation.y+=dt*0.026;
-          thoughtRoomRibbon2.rotation.z+=dt*0.018;
-          thoughtRoomPlanes.forEach((p,i)=>{p.position.y=p.userData.baseY+Math.sin(now*0.00058+i*1.3)*0.025;});
-        }else if(room.phase==="exit"){
-          room.elapsed=Math.min(1.06,room.elapsed+dt);
-          const t=THREE.MathUtils.clamp(room.elapsed/1.06,0,1);
-          const eased=t*t*(3-2*t);
-          camera.position.lerpVectors(room.fromInsidePos,room.fromCamera,eased);
-          camera.quaternion.slerpQuaternions(room.fromInsideQuat,room.fromQuaternion,eased);
-          modelGroup.visible=t>0.18;
-          setThoughtRoomAlpha(1-THREE.MathUtils.smoothstep(t,0.13,0.65));
-          if(t>=1){
-            thoughtRoomState=null;thoughtRoomActiveRef.current=false;
-            setThoughtDiveCard(null);modelGroup.visible=true;thoughtRoom.visible=false;
-            camera.fov=room.fromFov;dynamicFov=room.fromFov;camera.updateProjectionMatrix();
-            ocLastFraming=""; // restore the previous phone wallpaper camera view-offset.
-          }
-        }
-        if(thoughtRoomState){
-          // Inside a thought uses its own finite 3D camera field of view.
-          const nextFov=THREE.MathUtils.lerp(room.fromFov,50,room.phase==="enter"?Math.min(1,room.elapsed/1.45):room.phase==="inside"?1:1-Math.min(1,room.elapsed/1.06));
-          if(Math.abs(camera.fov-nextFov)>0.005){camera.fov=nextFov;camera.updateProjectionMatrix();}
-          if(camera.view?.enabled){camera.clearViewOffset();camera.updateProjectionMatrix();}
-          placeThoughtRoomText();
-          ribbonGroup.visible=false;selectionBeaconGroup.visible=false;
-        }
-      }
+
       renderer.render(scene, camera);
+      if(previewSatellite && !pointers.size){
+        previewSatellite=false;
+        const sat=thoughtSatellites.find(s=>s.outerBlend>.1);
+        if(sat)beginThoughtRoom(sat.card,sat.hitDisc);
+      }
+      paintCharge(deepDiveCharge*(1-THREE.MathUtils.smoothstep(depthProgress,0,1.2)),THREE.MathUtils.smoothstep(cameraRadius,4,9),dt);
       // Observe actual render cadence; resize GPU drawing buffer only at long intervals.
       // This adjusts pixel density, never object transforms, text data or user settings.
       if (paramsRef.current.mobileCameraActive || paramsRef.current.mobileShowFPS) {
@@ -8048,10 +7998,7 @@ function PerspectiveSphereWidget() {
       ribbonGlyphCache.forEach(texture=>texture.dispose());
       ribbonPlaneGeo.dispose();
       ribbonBands.forEach(strip=>{strip.geometry.dispose();strip.material.dispose();});
-      clearThoughtRoomText();
-      thoughtRoomShell.geometry.dispose();thoughtRoomEdges.geometry.dispose();
-      thoughtRoomRibbon.geometry.dispose();thoughtRoomRibbon2.geometry.dispose();
-      thoughtRoomMaterials.forEach(m=>m.dispose());
+      thoughtRoomState?.restore(); veil.remove();
       renderer.dispose();
     };
   }, []);
@@ -8193,12 +8140,12 @@ function PerspectiveSphereWidget() {
             {
               ref: canvasRef,
               role: "img",
-              "aria-label": "視角球：先點選母球啟用三角探索才出現金線回饋；長按母球進入核心；長按思維衛星以 3D 鏡頭穿入衛星，在內部閱讀懸浮文字；拖曳旋轉與雙指縮放",
+              "aria-label": "視角球：先點選母球啟用三角探索才出現金線回饋；長按母球進入核心；長按思維衛星以 3D 鏡頭穿入衛星，從內側環視原有稜面；拖曳旋轉與雙指縮放",
               className: "block w-full h-full touch-none cursor-grab active:cursor-grabbing"
             }
           ),
           thoughtDiveCard ? jsxs("div",{className:"oc-thought-space-ui","aria-label":`衛星內部空間 · ${thoughtDiveCard.title}`,children:[
-            jsxs("div",{className:"oc-thought-space-meta",children:[jsx("span",{children:"PERSPHERE  /  INSIDE A THOUGHT"}),jsx("strong",{children:thoughtDiveCard.title}),jsx("small",{children:"真實 3D 內艙 · 拖曳可微微環視 · 探索提問並非事實判斷"})]}),
+            jsx("span",{}),
             jsx("button",{type:"button",className:"oc-thought-space-back",onClick:leaveThoughtRoom,"aria-label":"返回視角球",children:"↖ 返回球體"})
           ]}) : null,
           mobileShowFPS ? jsx("div",{className:"oc-mobile-perf-hud",children:`${perfStats.fps || "--"} FPS · ${perfStats.hitches ?? 0} 慢幀 / 1.6s · DPR ${perfStats.dpr || "--"}`}) : null,
@@ -8423,7 +8370,7 @@ null
             jsx("button",{className:"oc-version-close",title:"關閉版本時光軸",onClick:()=>setVersionPanelOpen(false),children:"×"})
           ]}),
           jsx("div",{className:"oc-version-drawer-body",children:[
-            jsx("div",{className:"oc-version-current",children:[jsx("span",{children:"目前展示"}),jsx("strong",{children:"v4.13 · 球體探索／3D 思維內艙"})]}),
+            jsx("div",{className:"oc-version-current",children:[jsx("span",{children:"目前展示"}),jsx("strong",{children:"v4.14 · 衛星內部／三角探索"})]}),
             ...releaseMemoEntries.map((entry)=>jsxs("article",{className:"oc-version-entry",children:[
               jsxs("div",{className:"oc-version-entry-meta",children:[jsx("strong",{children:entry.version}),jsx("span",{children:entry.date||""})]}),
               jsx("h3",{children:entry.title||"版本紀錄"}),
