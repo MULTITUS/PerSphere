@@ -1,5 +1,20 @@
 # PerSphere — Change Log
 
+## v4.11 — Interactive Depth / Responsive Hover & Continuous Portals (2026-12-15)
+
+**Status:** JavaScript syntax check and 18 targeted source assertions passed. Live Three.js/WebGL rendering cannot be verified by the local browser (its navigation is blocked). iPhone Safari/desktop Chrome behavior remains pending.
+
+- **Hover/Touch feedback:** Interactive 3D facets, nodes, particles, thought satellites, and core now respond directly through subdued warming, emissive micro-light, and modest scale increase. No additional cyan hover beacon. On touch devices, the same feedback appears on pointer-down and fades after release.
+- **Immediate press-and-hold:** Removes the previous 800ms deep-dive activation delay. Hold begins at pointer-down on the globe or a selectable object, or within the inner-core space, presenting a restrained champagne-gold charge ring with a numeric progress display.
+- **Direct transitions:** At 100% charge, the destination depth is updated during the same animation tick. The hold-triggered camera move uses a 0.72s ease-out transition, rather than the previous up-to-1.55s delayed-feeling glide. A camera transition still necessarily takes frames; “instant” means no extra wait after full charge.
+- **Reversible press effects:** Entry and return can independently use gradual globe expansion or contraction. Defaults: enter = expand, return = contract; configurable in 視角穿越與蓄力. These values are stored in settings JSON.
+- **Gesture coexistence:** Short taps still select objects; a sustained press charges; moving more than 10px, pinch or early release cancels. Touch cancel/lost capture no longer causes accidental selection.
+- **Preserved behavior:** 2.75R unselected far minimum, object-aware satellite zoom floors, Gold Ink facets, triangle Memo, version history, local browser data keys, and JSON export/import.
+- **Testing note:** Real hover picks and the feel of hold duration, cancellation, core transition and 100% response still need actual desktop and phone testing.
+
+App: https://multitus.github.io/PerSphere/
+Replay snapshot: https://multitus.github.io/PerSphere/versions/v4.11/
+
 ## v4.10 — Satellite-Safe Zoom & Facet Picking (2026-12-15)
 
 **Status:** 14 targeted source/static checks and JavaScript `node --check` passed. Actual desktop Chrome/iPhone Safari visual and interaction checks still needed: the available automated browser environment returned `ERR_BLOCKED_BY_ADMINISTRATOR` for both local files and localhost.
