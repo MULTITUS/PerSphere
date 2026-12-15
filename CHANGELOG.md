@@ -1,5 +1,20 @@
 # PerSphere — Change Log
 
+## v4.8 — Render Recovery, Separate Timeline & Editorial Facet Notes (2026-12-15)
+
+**Status:** JavaScript syntax checks, TS identifier diagnostics and CSS-only desktop/mobile layout previews passed. Actual Three.js WebGL rendering, iPhone performance and drag-jitter regression tests remain pending.
+
+- **Critical fix:** v4.7 referred to `matrixCoreEdges` inside the satellite animation loop without including it in the per-satellite record/destructuring. This threw a `ReferenceError` and stopped the renderer on the first frame. v4.8 includes the edge object correctly.
+- **Independent archive:** The “◷ 版本” button now opens its own styled version drawer, without opening the “參數調節” control panel. The versions category was removed from parameter settings.
+- **Facet Memo redesign:** Selecting a triangular face opens a quiet editorial field-note panel (kicker, serif title, context quotation, open writing area and save action) rather than a system-style settings popup. It uses the existing triangle-based Memo keys, persistent browser storage and JSON export.
+- **Motion diagnostics and mitigation:** Long frame deltas are capped at 34 ms of animation simulation to avoid a full 100 ms visual jump after a GPU/CPU stall. The optional FPS overlay now also works on desktop and counts frames longer than 50 ms per 1.6-second measurement window. This is a mitigation and diagnostic instrument, **not evidence that the cause of all perceived jitter is fully solved**.
+- Existing facet/no-halo and independently faceted internal satellite changes from v4.7 retained.
+- Archived interactive build: https://multitus.github.io/PerSphere/versions/v4.8/
+- Permanent live URL: https://multitus.github.io/PerSphere/
+
+### Known failure — v4.7
+v4.7 has a reproducible frame-loop `ReferenceError` involving `matrixCoreEdges`. The user experienced a blank 3D scene. Preserve this archive with a conspicuous failure label, and do not treat it as a validated rollback baseline. Earlier user observation of intermittent drag stutter is a separate issue and predates v4.7.
+
 ## v4.7 — Version Timeline & Stable Satellite Focus (2026-12-15)
 
 **Status:** JavaScript syntax/static checks passed. Real-device/WebGL smoothness and new inner-core geometry remain to be accepted by the user.
