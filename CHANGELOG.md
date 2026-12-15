@@ -1,5 +1,28 @@
 # PerSphere — Change Log
 
+## v4.10 — Satellite-Safe Zoom & Facet Picking (2026-12-15)
+
+**Status:** 14 targeted source/static checks and JavaScript `node --check` passed. Actual desktop Chrome/iPhone Safari visual and interaction checks still needed: the available automated browser environment returned `ERR_BLOCKED_BY_ADMINISTRATOR` for both local files and localhost.
+
+### Requested camera behavior
+- **Unselected thought satellite, far-view:** minimum zoom **2.75R**. No ordinary wheel/pinch/+ button path can approach the core below this far-view floor.
+- **Selected outer thought satellite:** do not cross the selected satellite's actual 3D orbital radius; the selected satellite's radial distance from the globe center plus **0.68R** becomes the active minimum. This does not depend on the satellite's fluctuating screen position while the globe turns to face the user.
+- **Selected inner thought satellite:** keep a separate near-surface buffer of **0.43R** based on its radius.
+- These protections apply across desktop wheel/buttons/sliders, mobile touch/pinch/zoom rail, and imported settings. Users can still enter the inner core deliberately through the explicit inner-core action.
+- Zoom wheel sensitivity was reduced to prevent one gesture rushing through too much of the camera distance.
+
+### Facet interaction and depth entry
+- Removes the old depth-tier gate that rejected visible inner triangular facets during far-view exploration.
+- Removes the normal/winding-based rejection that incorrectly blocked valid transparent double-sided facet clicks; preserves ray distance and front hemisphere filtering.
+- Rebuilds each deforming facet's bounding sphere so raycaster intersections follow actual triangle geometry.
+- Increases long-press threshold to **800ms** and does not start long-press core entry when pressing on a selectable component, reducing accidental core dives while selecting facets.
+
+### Compatibility and QA
+- Preserves Gold Ink, Memo, local browser storage keys, JSON settings backup, existing satellite models, editorial design and in-app version history.
+- Existing v4.9 remains available at https://multitus.github.io/PerSphere/versions/v4.9/.
+- v4.10 archive: https://multitus.github.io/PerSphere/versions/v4.10/.
+- Follow-up acceptance: tap multiple gold facets, select outer satellites at different angles, zoom in to the selected satellite but not beyond it, compare mouse wheel and phone pinch, switch explicitly to the inner core, and check drag jitter.
+
 ## v4.9 — Gold Ink / Quiet Facet Focus (2026-12-15)
 
 **Status:** JavaScript syntax check and targeted static assertions passed. Real desktop GPU/WebGL and iPhone Safari color/contrast are pending visual acceptance.
