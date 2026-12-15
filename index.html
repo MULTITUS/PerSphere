@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PerSphere · v4.10 | Satellite-Safe Zoom · Facet Picking</title><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"><style>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PerSphere · v4.11 | Responsive Hover · Continuous Portal</title><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"><style>
 @import "https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap";@import "https://fonts.googleapis.com/icon?family=Material+Icons";
 
 
@@ -2212,6 +2212,14 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   initial-value: "";
 }
 
+</style><style id="persphere-v411-interaction">
+.oc-charge-feedback{position:absolute;z-index:9;pointer-events:none;display:none;left:0;top:0;width:94px;height:94px;margin:-47px 0 0 -47px;place-items:center;transform-origin:center;transition:opacity 140ms ease;filter:drop-shadow(0 2px 10px rgba(143,117,66,.15));}
+.oc-charge-feedback.is-active{display:grid;opacity:1}
+.oc-charge-ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from -90deg,rgba(169,138,86,.88) 0deg,rgba(212,178,107,.93) var(--oc-charge-deg,0deg),rgba(193,171,130,.18) var(--oc-charge-deg,0deg),rgba(193,171,130,.18) 360deg);-webkit-mask:radial-gradient(transparent 62%,black 65%);mask:radial-gradient(transparent 62%,black 65%)}
+.oc-charge-center{display:grid;place-items:center;gap:0;min-width:53px;min-height:53px;border-radius:50%;background:rgba(252,250,242,.68);border:1px solid rgba(185,159,108,.32);font:500 10px/1.5 'Noto Serif TC',Georgia,serif;letter-spacing:.13em;color:#76613f;transform:scale(var(--oc-charge-scale,1));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.oc-charge-center b{font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+@media(max-width:640px){.oc-charge-feedback{width:83px;height:83px;margin:-41.5px 0 0 -41.5px}.oc-charge-center{min-width:48px;min-height:48px}}
+@media(prefers-reduced-motion:reduce){.oc-charge-feedback,.oc-charge-center{transition:none!important}}
 </style><style id="open-dual-viewport">#root>div>div:first-child{height:calc(100dvh - 74px)!important;aspect-ratio:auto!important;min-height:320px}body{background:#f9f9f4;margin:0;overflow:hidden}html{overflow:hidden}
 #root>div{height:100dvh!important;min-height:0!important;overflow:hidden!important}
 #root>div>.oc-status{height:74px;align-items:center;padding:8px 14px!important;gap:8px!important}
@@ -2511,7 +2519,7 @@ body.oc-preview-mobile .oc-mobile-zoom-rail{
 @media(max-width:640px){.oc-mobile-perf-hud{top:calc(env(safe-area-inset-top,0px) + 104px)}}
 </style>
 
-</head><body><div class="dual-banner" style="font:12px/1.5 system-ui;position:fixed;z-index:50;left:16px;top:18px;background:#ffffffe8;border:1px solid #b5b2aa88;border-radius:14px;padding:10px 14px;pointer-events:none;color:#383c40;box-shadow:0 8px 22px #4442">OPEN CORE · v4.10 · SATELLITE-SAFE ZOOM + FACET PICKING<br><b>遠觀 ⇄ 最內核</b>｜滾輪縮放 · 長按穿越 · 拖曳母體</div><div id="root"></div><style id="persphere-v49-editorial-overrides">
+</head><body><div class="dual-banner" style="font:12px/1.5 system-ui;position:fixed;z-index:50;left:16px;top:18px;background:#ffffffe8;border:1px solid #b5b2aa88;border-radius:14px;padding:10px 14px;pointer-events:none;color:#383c40;box-shadow:0 8px 22px #4442">OPEN CORE · v4.11 · RESPONSIVE HOVER + CONTINUOUS PORTAL<br><b>遠觀 ⇄ 最內核</b>｜滾輪縮放 · 按住即時蓄力 · 拖曳母體</div><div id="root"></div><style id="persphere-v49-editorial-overrides">
 /* Independent version archive: not part of the parameter-tuning panel. */
 .oc-version-drawer{position:absolute;z-index:81;right:16px;bottom:66px;width:min(406px,calc(100vw - 32px));max-height:min(76dvh,690px);display:flex;flex-direction:column;border:1px solid #d2d7d1;border-radius:15px;background:#faf9f5f5;box-shadow:0 17px 55px #34413d22;backdrop-filter:blur(20px);color:#293f43}
 .oc-version-drawer-head{padding:24px 23px 16px;display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #deded4}
@@ -4400,7 +4408,7 @@ function createCycloramaTexture() {
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
-const OC_VERSION_FALLBACK = [{"version":"v4.10","date":"2026-12-15","title":"衛星安全縮放與三角面點按修復","status":"程式靜態測試通過；實際 Chrome/Safari 互動待驗收","memo":["未選取思維衛星時遠景最近停止於 2.75R，不會靠滾輪直接穿越內核。","選取衛星後，縮放依該衛星的實際 3D 半徑加緩衝距離停止，不會穿過所選衛星。","遠景所有可見透明三角面均可點選，移除曾誤擋有效點按的法線判定。","三角面動態更新其 Raycaster 包圍球，延長點按／深潛判定避免誤入最內核。","保留選取時球體就地轉正與既有 Memo、衛星造型、版本時間軸。"],"href":"versions/v4.10/"},{"version":"v4.9","date":"2026-12-15","title":"金色筆墨・安靜的三角面","status":"程式已檢查，實際 WebGL 效果待驗收","memo":["取消已選取三角面的藍綠色實心發光，改為保留原本透明金色表面。","已寫 Memo 的三角面不再被強制變成 82% 不透明的青綠色。","將黑綠色鉛筆標記改為細緻的暖金色星印，縮小標記。","思維札記的按鈕與色彩同步轉為暖紙色及深褐墨色。"],"href":"versions/v4.9/"},{"version":"v4.8","date":"2026-12-15","title":"渲染修復、札記與獨立時光軸","status":"程式檢查通過，實際畫面待驗收","memo":["修正 v4.7 因 matrixCoreEdges 未宣告造成的 3D 白畫面。","版本時光軸改為獨立入口；不與調節面板共用內容。","三角面 Memo 改為安靜的編輯式札記，沿用既有 JSON 儲存。","限制長幀動畫跳幅，新增桌面與手機 FPS、慢幀診斷。"],"href":"versions/v4.8/"},{"version":"v4.7","date":"2026-12-15","title":"版本時光軸與動態穩定","status":"已知故障：渲染迴圈錯誤","memo":["調節面板內新增可累積的版本時光軸與更新 Memo。","三角面選取不再出現藍色選取光環。","內核矩陣星網的 3D 稜面、實體明暗與結構線加強。","衛星選取取消周邊球面爆開效果；轉正改為連續時間曲線，避免視覺跳動。"],"href":"versions/v4.7/"},{"version":"v4.6","date":"2026-12-15","title":"稜面思維衛星與就地轉正","status":"程式通過靜態檢查，已收到使用回饋","memo":["外部衛星改為不規則立體稜面造型。","收藏衛星轉入內核，以獨立矩陣星網呈現。","加入就地轉正控制；待改善內核稜線與跳動。"],"href":"versions/v4.6/"},{"version":"v4.5","date":"2026-12-14","title":"Mobile Performance","status":"程式基準，手機驗收未完成","memo":["行動裝置畫質、FPS 及拖曳反應調節。","改善核心鏡頭 FOV 與球形透視。"],"href":"versions/v4.5/"},{"version":"v4.4","date":"2026-12-12","title":"Fluid Zoom · Mobile","status":"已在 iPhone Safari 實測基本互動","memo":["首次確認 iPhone Safari 可載入 3D 球體。","衛星可點選、雜誌式文字可顯示。","手機視距控制改善；流暢度仍有待優化。"],"href":"versions/v4.4/"}];
+const OC_VERSION_FALLBACK = [{"version":"v4.11","date":"2026-12-15","title":"觸碰微光與無等待深潛","status":"程式語法／靜態測試通過，Safari／Chrome 實機待驗收","memo":["滑鼠經過可選元件，直接在 3D 稜面、節點、衛星或核心上出現細緻微光與極輕微放大，不新增青藍色標記。","手機觸碰即時顯示相同反應；短點選取，按住球體進入蓄力。","移除 800 毫秒的長按等待；按下就開始漸進膨脹／收縮，到 100% 同幀啟動快速鏡頭穿越。","內核空間長按返回；進入和返回可以各自選擇膨脹或收縮，並儲存為 JSON 設定。","移動拖曳、雙指縮放或中途放開都會取消蓄力，不因短點誤觸轉場。","程式無法在此環境實際運行 WebGL，手機操作仍需實測。"],"href":"versions/v4.11/"},{"version":"v4.10","date":"2026-12-15","title":"衛星安全縮放與三角面點按修復","status":"程式靜態測試通過；實際 Chrome/Safari 互動待驗收","memo":["未選取思維衛星時遠景最近停止於 2.75R，不會靠滾輪直接穿越內核。","選取衛星後，縮放依該衛星的實際 3D 半徑加緩衝距離停止，不會穿過所選衛星。","遠景所有可見透明三角面均可點選，移除曾誤擋有效點按的法線判定。","三角面動態更新其 Raycaster 包圍球，延長點按／深潛判定避免誤入最內核。","保留選取時球體就地轉正與既有 Memo、衛星造型、版本時間軸。"],"href":"versions/v4.10/"},{"version":"v4.9","date":"2026-12-15","title":"金色筆墨・安靜的三角面","status":"程式已檢查，實際 WebGL 效果待驗收","memo":["取消已選取三角面的藍綠色實心發光，改為保留原本透明金色表面。","已寫 Memo 的三角面不再被強制變成 82% 不透明的青綠色。","將黑綠色鉛筆標記改為細緻的暖金色星印，縮小標記。","思維札記的按鈕與色彩同步轉為暖紙色及深褐墨色。"],"href":"versions/v4.9/"},{"version":"v4.8","date":"2026-12-15","title":"渲染修復、札記與獨立時光軸","status":"程式檢查通過，實際畫面待驗收","memo":["修正 v4.7 因 matrixCoreEdges 未宣告造成的 3D 白畫面。","版本時光軸改為獨立入口；不與調節面板共用內容。","三角面 Memo 改為安靜的編輯式札記，沿用既有 JSON 儲存。","限制長幀動畫跳幅，新增桌面與手機 FPS、慢幀診斷。"],"href":"versions/v4.8/"},{"version":"v4.7","date":"2026-12-15","title":"版本時光軸與動態穩定","status":"已知故障：渲染迴圈錯誤","memo":["調節面板內新增可累積的版本時光軸與更新 Memo。","三角面選取不再出現藍色選取光環。","內核矩陣星網的 3D 稜面、實體明暗與結構線加強。","衛星選取取消周邊球面爆開效果；轉正改為連續時間曲線，避免視覺跳動。"],"href":"versions/v4.7/"},{"version":"v4.6","date":"2026-12-15","title":"稜面思維衛星與就地轉正","status":"程式通過靜態檢查，已收到使用回饋","memo":["外部衛星改為不規則立體稜面造型。","收藏衛星轉入內核，以獨立矩陣星網呈現。","加入就地轉正控制；待改善內核稜線與跳動。"],"href":"versions/v4.6/"},{"version":"v4.5","date":"2026-12-14","title":"Mobile Performance","status":"程式基準，手機驗收未完成","memo":["行動裝置畫質、FPS 及拖曳反應調節。","改善核心鏡頭 FOV 與球形透視。"],"href":"versions/v4.5/"},{"version":"v4.4","date":"2026-12-12","title":"Fluid Zoom · Mobile","status":"已在 iPhone Safari 實測基本互動","memo":["首次確認 iPhone Safari 可載入 3D 球體。","衛星可點選、雜誌式文字可顯示。","手機視距控制改善；流暢度仍有待優化。"],"href":"versions/v4.4/"}];
 function App() {
   return /* @__PURE__ */ jsx(ErrorBoundary, { FallbackComponent, children: /* @__PURE__ */ jsx(PerspectiveSphereWidget, {}) });
 }
@@ -4630,7 +4638,9 @@ function PerspectiveSphereWidget() {
   const [inertiaSeconds, setInertiaSeconds] = useState(1.8);
   const [networkGravity, setNetworkGravity] = useState(0.90);
   const [particleGravity, setParticleGravity] = useState(0.20);
-  const [reverseCharge, setReverseCharge] = useState(0.3);
+  const [reverseCharge, setReverseCharge] = useState(1.0);
+  const [entryHoldEffect, setEntryHoldEffect] = useState("expand");
+  const [returnHoldEffect, setReturnHoldEffect] = useState("contract");
   const [satelliteGlow, setSatelliteGlow] = useState(100);
   const [satelliteOpacity, setSatelliteOpacity] = useState(96);
   const [satelliteHue, setSatelliteHue] = useState(0);
@@ -4811,7 +4821,7 @@ function PerspectiveSphereWidget() {
     farZoom: 5.00, innerZoom: 1.20,
     satelliteZoomFloor: 2.75,
     inertiaSeconds: 1.8, networkGravity: 0.90, particleGravity: 0.20,
-    reverseCharge: 0.3, satelliteGlow: 1.00, satelliteOpacity: 0.96, satelliteHue: 0, satelliteStyle: "meteor",
+    reverseCharge: 1.0, entryHoldEffect: "expand", returnHoldEffect: "contract", satelliteGlow: 1.00, satelliteOpacity: 0.96, satelliteHue: 0, satelliteStyle: "meteor",
     innerSatelliteStyle: "matrix", satelliteFacetDefinition: 0.74,
     satelliteDisplayMode: "transfer", satelliteSize: 1.30,
     chargeBrightness: 0.16, dragResponseSeconds: 0.35, idleResponseSeconds: 1.00,
@@ -4869,6 +4879,8 @@ function PerspectiveSphereWidget() {
   useEffect(() => { paramsRef.current.networkGravity = networkGravity; }, [networkGravity]);
   useEffect(() => { paramsRef.current.particleGravity = particleGravity; }, [particleGravity]);
   useEffect(() => { paramsRef.current.reverseCharge = reverseCharge; }, [reverseCharge]);
+  useEffect(() => { paramsRef.current.entryHoldEffect = entryHoldEffect; }, [entryHoldEffect]);
+  useEffect(() => { paramsRef.current.returnHoldEffect = returnHoldEffect; }, [returnHoldEffect]);
   useEffect(() => { paramsRef.current.satelliteGlow = satelliteGlow / 100; }, [satelliteGlow]);
   useEffect(() => { paramsRef.current.satelliteOpacity = satelliteOpacity / 100; }, [satelliteOpacity]);
   useEffect(() => { paramsRef.current.satelliteHue = satelliteHue; }, [satelliteHue]);
@@ -4987,10 +4999,10 @@ function PerspectiveSphereWidget() {
     }
   }, [activeCard]);
   const collectSettings = () => ({
-    version: "oc410",
+    version: "oc411",
     rotTarget, componentDirs, componentSpeeds, coreBrightness, networkBrightness, triangleBrightness,
     morphAmplitude, farZoomRange, farZoom, innerZoom, inertiaSeconds, networkGravity, particleGravity,
-    reverseCharge, satelliteGlow, satelliteOpacity, satelliteHue, satelliteStyle, innerSatelliteStyle, satelliteFacetDefinition, satelliteDisplayMode, satelliteSize,
+    reverseCharge, entryHoldEffect, returnHoldEffect, satelliteGlow, satelliteOpacity, satelliteHue, satelliteStyle, innerSatelliteStyle, satelliteFacetDefinition, satelliteDisplayMode, satelliteSize,
     chargeDurations, chargeBrightness, dragResponseSeconds, idleResponseSeconds,
     focusCenteringEase, selectionCameraMode, selectionFacingStrength, memoMarkerSize, facetSelectionSpread,
     beaconMotion, beaconColor, globalPalette, coreTheme, triangleTheme, networkTheme, particleTheme,
@@ -5025,6 +5037,8 @@ function PerspectiveSphereWidget() {
     if (cfg.networkGravity != null) setNetworkGravity(Number(cfg.networkGravity));
     if (cfg.particleGravity != null) setParticleGravity(Number(cfg.particleGravity));
     if (cfg.reverseCharge != null) setReverseCharge(Number(cfg.reverseCharge));
+    if (["expand","contract"].includes(cfg.entryHoldEffect)) setEntryHoldEffect(cfg.entryHoldEffect);
+    if (["expand","contract"].includes(cfg.returnHoldEffect)) setReturnHoldEffect(cfg.returnHoldEffect);
     if (cfg.satelliteGlow != null) setSatelliteGlow(Number(cfg.satelliteGlow));
     if (cfg.satelliteOpacity != null) setSatelliteOpacity(Number(cfg.satelliteOpacity));
     if (cfg.satelliteHue != null) setSatelliteHue(Number(cfg.satelliteHue));
@@ -6155,6 +6169,7 @@ function PerspectiveSphereWidget() {
     let glideGoalDepth = 0;
     let glideElapsed = 1;
     let glideDuration = 1.15;
+    let holdGlideActive = false;
     let lastTrackedTarget = 0;
     const raycaster = new THREE.Raycaster();
     const pointerNdc = new THREE.Vector2();
@@ -6381,8 +6396,42 @@ function PerspectiveSphereWidget() {
     let diveStageTimer = 0;
     let deepDiveCharge = 0;
     let lastChargePulseStep = -1;
-    let longPressTimer = null;
+    let longPressTimer = null; // legacy handle kept only for safe cleanup
     let pressedObject = null;
+    let chargeCommitted = false;
+    let holdTransitionArmed = false;
+    const chargeIndicator=document.createElement("div");
+    chargeIndicator.className="oc-charge-feedback";
+    chargeIndicator.setAttribute("aria-hidden","true");
+    chargeIndicator.innerHTML='<span class="oc-charge-ring"></span><span class="oc-charge-center"><span class="oc-charge-word">深入</span><b class="oc-charge-percent">0%</b></span>';
+    canvas.parentElement.appendChild(chargeIndicator);
+    const chargeWord=chargeIndicator.querySelector(".oc-charge-word");
+    const chargePercent=chargeIndicator.querySelector(".oc-charge-percent");
+    const hideChargeIndicator=()=>chargeIndicator.classList.remove("is-active");
+    const setPressIndicator=(clientX,clientY)=>{
+      const rect=canvas.getBoundingClientRect();
+      chargeIndicator.style.left=`${clientX-rect.left}px`;
+      chargeIndicator.style.top=`${clientY-rect.top}px`;
+      chargeIndicator.classList.add("is-active");
+      chargeWord.textContent=diveDirection==="retreat"?"返回":"深入";
+      chargePercent.textContent="0%";
+      chargeIndicator.style.setProperty("--oc-charge-deg","0deg");
+    };
+    const cancelHoldCharge=()=>{
+      isLongPressDeepDive=false;
+      sound.stopChargeDrone();
+      hideChargeIndicator();
+    };
+    // Press on the planet itself, on a selectable object, or anywhere in the core
+    // space. Transparent gaps between facets are still part of the planet.
+    const isPlanetPress=(clientX,clientY,obj)=>{
+      if(depthTargetRef.current>=2.55)return true;
+      if(obj)return true;
+      updatePointerNdc(clientX,clientY);
+      raycaster.setFromCamera(pointerNdc,camera);
+      const origin=modelGroup.getWorldPosition(new THREE.Vector3());
+      return raycaster.ray.distanceSqToPoint(origin)<=2.15*2.15;
+    };
     const getTierChargeDuration = (currentDepth, dir) => {
       const { t1, t2, t3 } = paramsRef.current.chargeDurations;
       if (dir === "retreat") return Math.max(0.3,paramsRef.current.reverseCharge);
@@ -6418,21 +6467,20 @@ function PerspectiveSphereWidget() {
         movedDist = 0;
         pressedObject = middlePanning ? null : pickInteractiveObject(e.clientX, e.clientY);
         clearLongPressTimer();
-        if (!middlePanning && !pressedObject) longPressTimer = window.setTimeout(() => {
-          if (movedDist < 10 && pointers.size === 1) {
-            isLongPressDeepDive = true;
-            diveStageTimer = 0;
-            lastChargePulseStep = -1;
-            diveDirection = depthTargetRef.current >= 2.88 ? "retreat" : "inward";
-            sound.playChargePulse(
-              0.08,
-              Math.round(depthTargetRef.current),
-              diveDirection === "retreat"
-            );
-          }
-        }, 800);
+        chargeCommitted=false;
+        isLongPressDeepDive = !middlePanning && isPlanetPress(e.clientX,e.clientY,pressedObject)
+          && Math.abs(depthTargetRef.current-depthProgress)<0.22;
+        diveStageTimer=0;
+        lastChargePulseStep=-1;
+        diveDirection=depthTargetRef.current>=2.5?"retreat":"inward";
+        if(isLongPressDeepDive){
+          setPressIndicator(e.clientX,e.clientY);
+          hoveredObjectRef.current=pressedObject;
+        }
       } else if (pointers.size === 2) {
         clearLongPressTimer();
+        cancelHoldCharge();
+        hoveredObjectRef.current=null;
         const [a, b] = Array.from(pointers.values());
         prevPinchDist = Math.hypot(a.x - b.x, a.y - b.y);
         prevPinchCentre = {x:(a.x+b.x)/2,y:(a.y+b.y)/2};
@@ -6458,6 +6506,8 @@ function PerspectiveSphereWidget() {
         movedDist += Math.hypot(dx, dy);
         if (movedDist > 10) {
           clearLongPressTimer();
+          cancelHoldCharge();
+          hoveredObjectRef.current=null;
         }
         if (prev.middle) {
           panViewport(dx,dy);
@@ -6487,19 +6537,18 @@ function PerspectiveSphereWidget() {
       }
     };
     const onPointerUp = (e) => {
+      if(!pointers.has(e.pointerId))return;
       const elapsed = performance.now() - downTime;
-      const wasQuickClick = pointers.size === 1 && movedDist < 10 && elapsed < 700 && !isLongPressDeepDive && !middlePanning && performance.now()>ignoreClickUntil;
+      const aborted = e.type!=="pointerup";
+      const wasQuickClick = !aborted && pointers.size === 1 && movedDist < 10 && elapsed < 510 && !chargeCommitted && !middlePanning && performance.now()>ignoreClickUntil;
       pointers.delete(e.pointerId);
       prevPinchDist = 0;
       prevPinchCentre=null;
       clearLongPressTimer();
+      cancelHoldCharge();
       if (pointers.size===0) {rotatingByPointer=false;middlePanning=false;}
       if (pointers.size===1) {ignoreClickUntil=performance.now()+500;angularVelocity.x=0;angularVelocity.y=0;}
-      if (isLongPressDeepDive && pointers.size === 0) {
-        isLongPressDeepDive = false;
-        sound.stopChargeDrone();
-        sound.playCrystalSnap(diveDirection === "inward", lastTierIndex);
-      } else if (wasQuickClick) {
+      if (wasQuickClick) {
         const clickedObj = pressedObject || pickInteractiveObject(e.clientX, e.clientY);
         if (clickedObj) {
           triggerElementThought(clickedObj);
@@ -6507,12 +6556,20 @@ function PerspectiveSphereWidget() {
           dismissElementFocus();
         }
       }
+      if(e.pointerType!=="mouse" || aborted) hoveredObjectRef.current=null;
       pressedObject = null;
       try {
         if (canvas.hasPointerCapture(e.pointerId)) {
           canvas.releasePointerCapture(e.pointerId);
         }
       } catch {
+      }
+    };
+    const onPointerLeave=(e)=>{
+      if(!pointers.has(e.pointerId)){
+        hoveredObjectRef.current=null;
+        setHoveredTargetLabel(null);
+        canvas.style.cursor="grab";
       }
     };
     const onWheel = (e) => {
@@ -6529,6 +6586,7 @@ function PerspectiveSphereWidget() {
     const onContextMenu=(e)=>e.preventDefault();
     canvas.addEventListener("auxclick",onAuxClick);
     canvas.addEventListener("contextmenu",onContextMenu);
+    canvas.addEventListener("pointerleave",onPointerLeave);
     canvas.addEventListener("pointerdown", onPointerDown);
     canvas.addEventListener("pointermove", onPointerMove);
     canvas.addEventListener("pointerup", onPointerUp);
@@ -6642,6 +6700,7 @@ function PerspectiveSphereWidget() {
         farNetworkFrame.quaternion.identity();farParticleFrame.quaternion.identity();
         panTarget.set(0,0,0);panCurrent.set(0,0,0);
         angularVelocity.x=0;angularVelocity.y=0;chargeEnvelopeTransfer=false;deepDiveCharge=0;
+        cancelHoldCharge();holdTransitionArmed=false;chargeCommitted=false;modelGroup.scale.setScalar(1);
         Object.values(motionChaos).forEach(ch => { ch.mult = 1; ch.target = 1; ch.hold = 0; ch.dir = 1; ch.dirHold = 0; ch.dirSmooth = 1; });
         organicState.channels = createOrganicState().channels;
         organicState.resonance = createOrganicState().resonance;
@@ -6712,6 +6771,7 @@ function PerspectiveSphereWidget() {
         Math.max(0.9*paramsRef.current.particleGravity, focusTargetRef.current.active && focusTargetRef.current.kind==="satellite" && focusTargetRef.current.satelliteSpace==="outer" ? 8.5:0),dt));
       panCurrent.lerp(panTarget,dampAlpha(11,dt));
       const focusState = focusTargetRef.current;
+      const hoverData = (!rotatingByPointer || (pointers.size === 1 && movedDist < 10)) ? hoveredObjectRef.current?.userData : null;
       const targetTimeScale = focusState.active ? 0.04 : 1;
       smoothTimeScale += (targetTimeScale - smoothTimeScale) * Math.min(1, dt * (focusState.active ? 2.6 : 2.2));
       const timeScale = smoothTimeScale;
@@ -6754,7 +6814,7 @@ function PerspectiveSphereWidget() {
           depthTargetRef.current,
           diveDirection
         );
-        diveStageTimer += dt;
+        diveStageTimer = Math.max(0,(now-downTime)/1000);
         activeChargeRatio = THREE.MathUtils.clamp(
           diveStageTimer / requiredDuration,
           0,
@@ -6763,7 +6823,12 @@ function PerspectiveSphereWidget() {
         activeChargeRemaining = Math.max(0, requiredDuration - diveStageTimer);
         // Preserve the expanded envelope across stage boundaries. UI progress may
         // restart at 0 for the next stage, but the geometry must not collapse.
-        deepDiveCharge = Math.max(deepDiveCharge, activeChargeRatio);
+        deepDiveCharge = activeChargeRatio;
+        const visualMode=diveDirection==="retreat"?paramsRef.current.returnHoldEffect:paramsRef.current.entryHoldEffect;
+        const scaleBias=visualMode==="contract"?-0.15:0.17;
+        chargeIndicator.style.setProperty("--oc-charge-deg",`${Math.round(activeChargeRatio*360)}deg`);
+        chargeIndicator.style.setProperty("--oc-charge-scale",String(1+scaleBias*activeChargeRatio));
+        chargePercent.textContent=`${Math.round(activeChargeRatio*100)}%`;
         sound.updateChargeDrone(
           true,
           activeChargeRatio,
@@ -6788,14 +6853,17 @@ function PerspectiveSphereWidget() {
         if (diveStageTimer >= requiredDuration) {
           diveStageTimer = 0;
           lastChargePulseStep = -1;
-          const destination = depthTargetRef.current >= 1.5 ? 0 : 3;
+          const destination = diveDirection === "retreat" ? 0 : 3;
           depthTargetRef.current = destination;
-          diveDirection = destination === 3 ? "retreat" : "inward";
+          holdTransitionArmed=true;
+          chargeCommitted=true;
           sound.playCrystalSnap(destination === 3, destination);
           try { navigator.vibrate?.(28); } catch {}
           // The 1 and 2 layer geometries remain present during camera transit.
           // Never dwell at intermediate tiers; charging is one completed dive.
           isLongPressDeepDive = false;
+          hideChargeIndicator();
+          sound.stopChargeDrone();
           chargeEnvelopeTransfer = true;
           deepDiveCharge = 1; // Hold the fully expanded silhouette while diving.
         }
@@ -6812,12 +6880,18 @@ function PerspectiveSphereWidget() {
         diveStageTimer = 0;
         lastChargePulseStep = -1;
       }
+      const chargeEffect = diveDirection==="retreat" ? paramsRef.current.returnHoldEffect : paramsRef.current.entryHoldEffect;
+      const signedCharge = deepDiveCharge * (chargeEffect==="contract"?-1:1);
+      // Natural total-globe expansion/contraction: whole sphere responds with no shader lag.
+      modelGroup.scale.setScalar(1 + signedCharge * 0.115);
       if (Math.abs(depthTargetRef.current - lastTrackedTarget) > 5e-4) {
         const deltaSpan = Math.abs(depthTargetRef.current - depthProgress);
         glideStartDepth = depthProgress;
         glideGoalDepth = depthTargetRef.current;
         glideElapsed = 0;
-        glideDuration = THREE.MathUtils.clamp(0.42 + deltaSpan * 0.48, 0.42, 1.55);
+        glideDuration = holdTransitionArmed ? 0.72 : THREE.MathUtils.clamp(0.42 + deltaSpan * 0.48, 0.42, 1.55);
+        holdGlideActive=holdTransitionArmed;
+        holdTransitionArmed=false;
         lastTrackedTarget = depthTargetRef.current;
       }
       if (glideElapsed < glideDuration) {
@@ -6825,7 +6899,7 @@ function PerspectiveSphereWidget() {
         const normT = glideElapsed / glideDuration;
         const cubicEase = normT < 0.5 ? 4 * normT * normT * normT : 1 - Math.pow(-2 * normT + 2, 3) / 2;
         const expoEase = easeInOutExpo(normT);
-        const easedT = THREE.MathUtils.lerp(cubicEase, expoEase, 0.42);
+        const easedT = holdGlideActive ? 1-Math.pow(1-normT,3) : THREE.MathUtils.lerp(cubicEase, expoEase, 0.42);
         depthProgress = THREE.MathUtils.lerp(
           glideStartDepth,
           glideGoalDepth,
@@ -6902,7 +6976,7 @@ function PerspectiveSphereWidget() {
         corePulse * (0.82 + coreBri * 0.32) * (1 - coreProximity * 0.28) * (1 + coreFocusBlend * (0.14 + Math.sin(now * 7e-3) * 0.05))
       );
       coreWire.scale.setScalar(
-        corePulse * (1.04 + deepDiveCharge * 0.22) * (1 - coreProximity * 0.22) * (1 + coreFocusBlend * 0.24)
+        corePulse * (1.04 + signedCharge * 0.22) * (1 - coreProximity * 0.22) * (1 + coreFocusBlend * 0.24)
       );
       // The classic path preserves the exact v2.9 colours before optional hue shift.
       if (classicCore) {
@@ -6917,6 +6991,11 @@ function PerspectiveSphereWidget() {
         1.95 + Math.sin(now * 8e-3) * 0.35,
         coreFocusBlend
       ) + resonanceStrength * 0.22;
+      // Even the inner origin responds to hover or touch with a small glow, not a cyan overlay.
+      const hotCore=hoverData?.interactKind==="core";
+      coreGroup.userData.hoverBlend=(coreGroup.userData.hoverBlend||0)+(Number(hotCore)-(coreGroup.userData.hoverBlend||0))*dampAlpha(13,dt);
+      coreMat.emissiveIntensity+=coreGroup.userData.hoverBlend*0.22;
+      coreMesh.scale.multiplyScalar(1+coreGroup.userData.hoverBlend*0.075);
       coreMat.transparent = true;
       coreMat.opacity = THREE.MathUtils.lerp(1, 0.76, coreFocusBlend);
       if (classicCore) coreWireMat.color.setHex(14251782).offsetHSL(paramsRef.current.coreHue / 360, 0, 0).lerp(selectedWireColor, coreFocusBlend);
@@ -6952,7 +7031,7 @@ function PerspectiveSphereWidget() {
           shell.group.position.set(0, 0, 0);
         }
         shell.netGroup.position.copy(shell.group.position);
-        const layerSpreadFactor = 1 + radialDispersion * (0.28 + s * 0.32) + deepDiveCharge * 0.12 * (s + 1);
+        const layerSpreadFactor = 1 + radialDispersion * (0.28 + s * 0.32) + signedCharge * 0.12 * (s + 1);
         const effectiveShellRadius = shell.baseRadius * layerSpreadFactor;
         let hasShellFocus = false;
         if (focusState.blastAmount > 5e-3) {
@@ -7011,7 +7090,9 @@ function PerspectiveSphereWidget() {
           const hasCard = Boolean(nm.userData?.card);
           const nodeFocusBlend = nm.userData.focusBlend = (nm.userData.focusBlend || 0)
             + (Number(isPinnedSelectedNode) - (nm.userData.focusBlend || 0)) * dampAlpha(11, dt);
-          nm.scale.setScalar(1 + nodeFocusBlend * (0.85 + Math.sin(now * 8e-3) * 0.24));
+          const hotNode=hoverData?.interactKind==="node"&&hoverData.shellIdx===s&&hoverData.nodeIdx===vi;
+          nm.userData.hoverBlend=(nm.userData.hoverBlend||0)+(Number(hotNode)-(nm.userData.hoverBlend||0))*dampAlpha(14,dt);
+          nm.scale.setScalar(1 + nodeFocusBlend * (0.85 + Math.sin(now * 8e-3) * 0.24) + nm.userData.hoverBlend*0.24);
           if (classicNetwork) {
             nmMat.color.setHex(hasCard ? activeTierMeta.nodeHex : 16096779).offsetHSL(paramsRef.current.networkHue / 360, 0, 0).lerp(selectedSurfaceColor, nodeFocusBlend);
             nmMat.emissive.setHex(hasCard ? activeTierMeta.colorHex : 14251782).offsetHSL(paramsRef.current.networkHue / 360, 0, 0).lerp(highlightColor, nodeFocusBlend);
@@ -7024,11 +7105,12 @@ function PerspectiveSphereWidget() {
             1.85 + Math.sin(now * 9e-3) * 0.35,
             nodeFocusBlend
           );
-          nmMat.opacity = THREE.MathUtils.lerp(
+          nmMat.opacity = Math.min(0.9,THREE.MathUtils.lerp(
             (0.35 + netBri * 0.65) * (1 - focusState.blastAmount * 0.35),
             0.74,
             nodeFocusBlend
-          );
+          ) + nm.userData.hoverBlend*0.10);
+          nmMat.emissiveIntensity+=nm.userData.hoverBlend*0.21;
           if (isPinnedSelectedNode) shell.netGroup.localToWorld(focusState.worldPos.copy(dv));
         }
         const lAttr = shell.latticeGeo.getAttribute(
@@ -7068,12 +7150,14 @@ function PerspectiveSphereWidget() {
           const cy = (p0.y + p1.y + p2.y) / 3;
           const cz = (p0.z + p1.z + p2.z) / 3;
           facet.focusBlend += (Number(isSelectedFacet) - facet.focusBlend) * dampAlpha(11, dt);
+          const hotFacet=hoverData?.interactKind==="facet"&&hoverData.shellIdx===s&&hoverData.facetIdx===f;
+          facet.hoverBlend=(facet.hoverBlend||0)+(Number(hotFacet)-(facet.hoverBlend||0))*dampAlpha(13,dt);
           const facetBlend = facet.focusBlend;
           const inset = THREE.MathUtils.lerp(
             0.962 - radialDispersion * 0.065 - focusState.blastAmount * 0.055,
             1.04,
             facetBlend
-          );
+          ) + facet.hoverBlend*0.018;
           const fAttr = facet.geo.getAttribute(
             "position"
           );
@@ -7113,7 +7197,7 @@ function PerspectiveSphereWidget() {
           // Do not turn the selected face into a luminous cyan polygon.
           // Its original glass/gold tone remains visible through a restrained
           // warm-paper tint, with focus indicated through subtle translucency.
-          facet.mat.color.copy(tmpColorB).lerp(facetFocusTint, facetBlend * 0.14);
+          facet.mat.color.copy(tmpColorB).lerp(facetFocusTint, facetBlend * 0.14 + facet.hoverBlend*0.14);
           if (classicTriangle) {
             facet.mat.emissive.copy(facet.card ? classicTierColor : facet.isGoldAccent ? goldColor : classicTierColor);
             if (paramsRef.current.triangleHue) facet.mat.emissive.offsetHSL(paramsRef.current.triangleHue / 360, 0, 0);
@@ -7133,6 +7217,8 @@ function PerspectiveSphereWidget() {
             0.39 + Math.sin(now * 2.2e-3) * 0.02,
             facetBlend
           );
+          facet.mat.opacity=Math.min(0.54,facet.mat.opacity+facet.hoverBlend*0.075);
+          facet.mat.emissiveIntensity+=facet.hoverBlend*0.15;
           const savedMemo = paramsRef.current.memoByFacet?.[facet.memoKey];
           const hasMemo = Boolean(savedMemo?.text?.trim());
           facet.memoStamp.visible = hasMemo;
@@ -7169,7 +7255,7 @@ function PerspectiveSphereWidget() {
         const equatFactor = Math.sin(sp.phi);
         const vortexSpinBoost = 1 + vortexImmersion * (2.8 + equatFactor * 2.2);
         const dynamicTheta = sp.theta + particleOrbitPhase * sp.speed * 0.38 * vortexSpinBoost;
-        const tornadoFunnelExpand = 1 + radialDispersion * (0.35 + equatFactor * 0.35) + deepDiveCharge * 0.16;
+        const tornadoFunnelExpand = 1 + radialDispersion * (0.35 + equatFactor * 0.35) + signedCharge * 0.16;
         const dynamicR = sp.r * tornadoFunnelExpand * (1 + Math.sin(elapsedSim * 1.5 + i) * 0.05 * morphAmp);
         tmpWorldV.set(
           dynamicR * Math.sin(sp.phi) * Math.cos(dynamicTheta),
@@ -7215,7 +7301,9 @@ function PerspectiveSphereWidget() {
         const orbMat = mesh.material;
         const particleFocusBlend = mesh.userData.focusBlend = (mesh.userData.focusBlend || 0)
           + (Number(isSelectedOrb) - (mesh.userData.focusBlend || 0)) * dampAlpha(11, dt);
-        mesh.scale.setScalar(1 + particleFocusBlend * (0.95 + Math.sin(now * 8e-3) * 0.26));
+        const hotParticle=hoverData?.interactKind==="particle"&&hoverData.particleIdx===particleIdx;
+        mesh.userData.hoverBlend=(mesh.userData.hoverBlend||0)+(Number(hotParticle)-(mesh.userData.hoverBlend||0))*dampAlpha(14,dt);
+        mesh.scale.setScalar(1 + particleFocusBlend * (0.95 + Math.sin(now * 8e-3) * 0.26) + mesh.userData.hoverBlend*0.22);
         if (classicParticle) {
           orbMat.color.setHex(16498468).offsetHSL(paramsRef.current.particleHue / 360, 0, 0).lerp(selectedSurfaceColor, particleFocusBlend);
           orbMat.emissive.setHex(165063).offsetHSL(paramsRef.current.particleHue / 360, 0, 0).lerp(highlightColor, particleFocusBlend);
@@ -7226,16 +7314,17 @@ function PerspectiveSphereWidget() {
         orbMat.emissiveIntensity = THREE.MathUtils.lerp(
           0.85, 1.9 + Math.sin(now * 9e-3) * 0.35, particleFocusBlend
         );
-        orbMat.opacity = THREE.MathUtils.lerp(0.95, 0.72, particleFocusBlend);
+        orbMat.opacity = Math.min(1,THREE.MathUtils.lerp(0.95, 0.72, particleFocusBlend)+mesh.userData.hoverBlend*0.04);
+        orbMat.emissiveIntensity+=mesh.userData.hoverBlend*0.32;
         if (isSelectedOrb) particleGroup.localToWorld(focusState.worldPos.copy(mesh.position));
       });
       const hoverObj = hoveredObjectRef.current;
-      const hoverActive = !focusState.active && !!hoverObj;
+      const hoverActive = !rotatingByPointer && !!hoverObj;
       // Triangle selection has its own surface highlight and Memo badge: no cyan beacon ring.
       const suppressFacetBeacon = focusState.active && focusState.kind === "facet";
       const beaconTargetObj = focusState.active ? null : hoverObj;
-      let beaconStrength = focusState.active ? (focusState.kind === "satellite" ? 0.76 : focusState.blastAmount) : hoverActive ? 0.36 : 0;
-      if ((focusState.active || hoverActive) && !suppressFacetBeacon) {
+      let beaconStrength = focusState.active ? (focusState.kind === "satellite" ? 0.76 : focusState.blastAmount) : 0;
+      if (focusState.active && !suppressFacetBeacon) {
         selectionBeaconGroup.visible = true;
         const beaconTarget = focusState.active ? focusState.worldPos : beaconTargetObj ? beaconTargetObj.getWorldPosition(new THREE.Vector3()) : beaconVisualPos;
         if (!beaconHasAnchor) { beaconVisualPos.copy(beaconTarget); beaconHasAnchor = true; }
@@ -7395,8 +7484,13 @@ function PerspectiveSphereWidget() {
           if (innerParts[3].children[2]) innerParts[3].children[2].rotation.y -= dt*0.82;
         }
         innerParts.forEach(child=>{ if(child.isSprite) child.visible = innerStyle !== "matrix"; });
-        mesh.scale.setScalar((0.95+glow*0.30+Math.sin(elapsedSim*1.9+idx)*0.09) * sat.outerBlend * paramsRef.current.satelliteSize);
-        innerMesh.scale.setScalar(THREE.MathUtils.lerp(0.001, 0.72 * paramsRef.current.satelliteSize, sat.innerBlend));
+        const hotSat=hoverData?.interactKind==="satellite"&&hoverData.satelliteIdx===idx;
+        sat.hoverOuter=(sat.hoverOuter||0)+(Number(hotSat&&!hoverData.innerSatellite)-(sat.hoverOuter||0))*dampAlpha(13,dt);
+        sat.hoverInner=(sat.hoverInner||0)+(Number(hotSat&&hoverData.innerSatellite)-(sat.hoverInner||0))*dampAlpha(13,dt);
+        mesh.scale.setScalar((0.95+glow*0.30+Math.sin(elapsedSim*1.9+idx)*0.09) * sat.outerBlend * paramsRef.current.satelliteSize * (1+sat.hoverOuter*0.115));
+        innerMesh.scale.setScalar(THREE.MathUtils.lerp(0.001, 0.72 * paramsRef.current.satelliteSize, sat.innerBlend)*(1+sat.hoverInner*0.115));
+        meteorMesh.material.emissiveIntensity+=sat.hoverOuter*0.14;
+        matrixCore.material.emissiveIntensity=0.065+sat.hoverInner*0.13;
         // No large white bloom in the core: match materials, but keep the halo hidden on matrix satellites.
         innerMesh.traverse((child)=>{ if (child.material && child.material.opacity != null) {
           child.material.opacity = child.isSprite ? (innerStyle === "matrix" ? 0 : 0.14 * sat.innerBlend * opacity)
@@ -7589,7 +7683,9 @@ function PerspectiveSphereWidget() {
       resizeObserver.disconnect();
       canvas.removeEventListener("auxclick",onAuxClick);
       canvas.removeEventListener("contextmenu",onContextMenu);
-      canvas.removeEventListener("pointerdown", onPointerDown);
+      canvas.removeEventListener("pointerleave",onPointerLeave);
+    chargeIndicator.remove();
+    canvas.removeEventListener("pointerdown", onPointerDown);
       canvas.removeEventListener("pointermove", onPointerMove);
       canvas.removeEventListener("pointerup", onPointerUp);
       canvas.removeEventListener("pointercancel", onPointerUp);
@@ -7741,7 +7837,7 @@ function PerspectiveSphereWidget() {
             {
               ref: canvasRef,
               role: "img",
-              "aria-label": "透視球體：滑鼠左鍵旋轉母體，滾輪縮放，中鍵平移；手機單指旋轉、雙指平移與縮放；長按穿越，點擊選擇元件",
+              "aria-label": "透視球體：滑鼠移動可看微光回饋，左鍵拖曳母體、滾輪縮放；按住母球即時蓄力深潛，內核按住返回；手機單指拖曳、雙指縮放，輕點選取元件",
               className: "block w-full h-full touch-none cursor-grab active:cursor-grabbing"
             }
           ),
@@ -7966,7 +8062,7 @@ null
             jsx("button",{className:"oc-version-close",title:"關閉版本時光軸",onClick:()=>setVersionPanelOpen(false),children:"×"})
           ]}),
           jsx("div",{className:"oc-version-drawer-body",children:[
-            jsx("div",{className:"oc-version-current",children:[jsx("span",{children:"目前展示"}),jsx("strong",{children:"v4.10 · 衛星安全視距"})]}),
+            jsx("div",{className:"oc-version-current",children:[jsx("span",{children:"目前展示"}),jsx("strong",{children:"v4.11 · 輕觸回應／連續穿越"})]}),
             ...releaseMemoEntries.map((entry)=>jsxs("article",{className:"oc-version-entry",children:[
               jsxs("div",{className:"oc-version-entry-meta",children:[jsx("strong",{children:entry.version}),jsx("span",{children:entry.date||""})]}),
               jsx("h3",{children:entry.title||"版本紀錄"}),
@@ -8291,6 +8387,10 @@ jsxs("details",{key:"text",className:"oc-category",open:openSections.includes("t
 jsxs("details",{key:"deepdive",className:"oc-category",open:openSections.includes("deepdive"),onToggle:(e)=>handleSectionToggle("deepdive",e.currentTarget.open),children:[
     jsxs("summary",{className:"oc-category-heading",children:[jsx("span",{className:"oc-category-icon",children:"▸"}),jsxs("span",{className:"oc-category-label",children:[jsx("strong",{children:"視角穿越與蓄力"}),jsx("small",{children:"反轉時間、三階段深潛蓄力"})]})]}),
     jsxs("div",{className:"oc-category-content",children:[jsx(Slider,{label:"反轉／退回蓄力時間",value:[reverseCharge],onValueChange:([v])=>setReverseCharge(v),min:0.3,max:6,step:0.1,formatValue:v=>fmt(v,1," 秒")}),
+jsxs("div",{className:"oc-hold-style-settings grid grid-cols-1 sm:grid-cols-2 gap-3",children:[
+jsx("label",{className:"text-xs text-muted-foreground flex flex-col gap-2",children:["進入內核 · 蓄力效果",jsx("select",{value:entryHoldEffect,onChange:e=>setEntryHoldEffect(e.target.value),className:"rounded-lg border border-border bg-card text-foreground px-2 py-2",children:[jsx("option",{value:"expand",children:"緩緩膨脹"}),jsx("option",{value:"contract",children:"緩緩收縮"})]})]}),
+jsx("label",{className:"text-xs text-muted-foreground flex flex-col gap-2",children:["從內核返回 · 蓄力效果",jsx("select",{value:returnHoldEffect,onChange:e=>setReturnHoldEffect(e.target.value),className:"rounded-lg border border-border bg-card text-foreground px-2 py-2",children:[jsx("option",{value:"expand",children:"緩緩膨脹"}),jsx("option",{value:"contract",children:"緩緩收縮"})]})]})]}),
+jsx("p",{className:"text-[11px] text-muted-foreground",children:"按住球體即時蓄力；拖曳、雙指縮放或提前放開會取消。到 100% 立即穿越，短點仍可選取元件。"}),
 jsxs("div", { className: "sm:col-span-2 rounded-lg border border-border/80 bg-muted/40 p-3.5 grid grid-cols-1 sm:grid-cols-3 gap-x-5 gap-y-3", children: [
             /* @__PURE__ */ jsxs("div", { className: "sm:col-span-3 flex flex-wrap items-center justify-between gap-2", children: [
               /* @__PURE__ */ jsx("span", { className: "text-xs font-semibold text-foreground", children: "長按深潛蓄力（階段 T1 / T2 / T3 · 穿越 L1/L2）" }),
