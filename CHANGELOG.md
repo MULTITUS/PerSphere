@@ -1,5 +1,20 @@
 # PerSphere — Change Log
 
+## v4.12 — Thought Dive / Golden Facet Hover (2026-12-15)
+
+**Status:** JavaScript parser check and 12 targeted source assertions passed. Browser testing from the available environment failed at navigation with `ERR_BLOCKED_BY_ADMINISTRATOR`; real desktop and iPhone interaction remain pending.
+
+- **Facet hover:** A single reusable `THREE.LineLoop` now traces the actual deformed face's edges in faint antique-gold while the face brightens, gains modest opacity, and expands a fraction. It follows dynamically morphing triangles. No opaque mint face, no cyan halo.
+- **Charge-ring removed:** The former cursor-centred percentage dial is no longer created. On the mother globe, press feedback now comes from the globe's own gradual expansion/contraction.
+- **Distinct hold gestures:** Holding a **mother-globe surface** (facet, node, core, or a gap within the projected globe radius) performs the original dive/return. Holding an **outer/inner thought satellite** does **not** dive into the mother globe; its own 1.20-second charge uses gentle extra 3D scale and emission, then immediately opens that specific thought's interior. Outer free particles are excluded from globe-dive activation.
+- **Inside the satellite:** Each of the eight existing demonstration thought cards has a static three-layer question sequence, with short paragraphs, deliberate line breaks, left alignment, restrained serif editorial typography, subtly floating spatial cards, and a clearly visible return control (Escape on desktop). This is a **designed exploration prototype**, not live AI inference about specific people or facts.
+- **Touch:** Pointer-based hold logic applies to mouse, pen, and touch. Dragging more than 10px, adding a second pointer/pinch, or releasing early cancels; short taps retain satellite selection and facet Memo.
+- **Continuity:** v4.11 globe depth logic, 2.75R unselected zoom floor, Gold Ink style, satellite collection, facet Memo localStorage keys, JSON settings and in-app version timeline are retained.
+- **Known open QA:** Does the gold outline follow faces smoothly in a real browser? Does holding satellites avoid triggering mother core transition on both mouse and touch? Does the overlay retain a natural feeling of entering a 3D body? Test the actual mobile readability and back-to-globe control.
+
+Live: https://multitus.github.io/PerSphere/
+Archived standalone preview: https://multitus.github.io/PerSphere/versions/v4.12/
+
 ## v4.11 — Interactive Depth / Responsive Hover & Continuous Portals (2026-12-15)
 
 **Status:** JavaScript syntax check and 18 targeted source assertions passed. Live Three.js/WebGL rendering cannot be verified by the local browser (its navigation is blocked). iPhone Safari/desktop Chrome behavior remains pending.
