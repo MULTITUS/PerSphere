@@ -1,5 +1,19 @@
 # PerSphere — Change Log
 
+## v4.9 — Gold Ink / Quiet Facet Focus (2026-12-15)
+
+**Status:** JavaScript syntax check and targeted static assertions passed. Real desktop GPU/WebGL and iPhone Safari color/contrast are pending visual acceptance.
+
+- **Design correction:** The selected triangle no longer lerps to the bright blue `selectedSurfaceColor`; it retains its own champagne-gold/ivory glass tone with a subtle warm focus tint.
+- **Memo correction:** A saved memo no longer forces the triangle to 82% opacity or applies 59% turquoise color tint and 44% turquoise emissive tint. It now preserves its material translucency with a restrained warm-gold ink accent.
+- **Memo marker:** Replaces the dark teal circular pencil with a smaller translucent ivory and antique-gold four-point seal, without changing memo coordinates or stored content.
+- **Editorial note styling:** Warmer paper and subdued brown ink save action, in line with the established gold globe and magazine visual language.
+- **Scope guard:** Does not alter satellite geometry, orbit/drag controls, selection facing, memo storage keys, JSON settings, version panel wiring, or engine behavior.
+- Permanent site: https://multitus.github.io/PerSphere/
+- Archive: https://multitus.github.io/PerSphere/versions/v4.9/
+
+**Acceptance:** Confirm that a triangle without Memo and a triangle with an existing saved Memo both remain semi-transparent, without a large mint/cyan fill or a dark pencil medallion; then confirm the Memo still edits and saves.
+
 ## v4.8 — Render Recovery, Separate Timeline & Editorial Facet Notes (2026-12-15)
 
 **Status:** JavaScript syntax checks, TS identifier diagnostics and CSS-only desktop/mobile layout previews passed. Actual Three.js WebGL rendering, iPhone performance and drag-jitter regression tests remain pending.
