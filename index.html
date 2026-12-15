@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PerSphere · v4.7 | Version Timeline · Stable Satellite Focus</title><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"><style>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PerSphere · v4.8 | Renderer Recovery · Field Notes · Motion Diagnostics</title><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"><style>
 @import "https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap";@import "https://fonts.googleapis.com/icon?family=Material+Icons";
 
 
@@ -2511,7 +2511,49 @@ body.oc-preview-mobile .oc-mobile-zoom-rail{
 @media(max-width:640px){.oc-mobile-perf-hud{top:calc(env(safe-area-inset-top,0px) + 104px)}}
 </style>
 
-</head><body><div class="dual-banner" style="font:12px/1.5 system-ui;position:fixed;z-index:50;left:16px;top:18px;background:#ffffffe8;border:1px solid #b5b2aa88;border-radius:14px;padding:10px 14px;pointer-events:none;color:#383c40;box-shadow:0 8px 22px #4442">OPEN CORE · v4.7 · TIMELINE + STABLE FOCUS<br><b>遠觀 ⇄ 最內核</b>｜滾輪縮放 · 長按穿越 · 拖曳母體</div><div id="root"></div><script type="module">
+</head><body><div class="dual-banner" style="font:12px/1.5 system-ui;position:fixed;z-index:50;left:16px;top:18px;background:#ffffffe8;border:1px solid #b5b2aa88;border-radius:14px;padding:10px 14px;pointer-events:none;color:#383c40;box-shadow:0 8px 22px #4442">OPEN CORE · v4.8 · RENDER RECOVERY + FIELD NOTES<br><b>遠觀 ⇄ 最內核</b>｜滾輪縮放 · 長按穿越 · 拖曳母體</div><div id="root"></div><style id="persphere-v48-editorial-overrides">
+/* Independent version archive: not part of the parameter-tuning panel. */
+.oc-version-drawer{position:absolute;z-index:81;right:16px;bottom:66px;width:min(406px,calc(100vw - 32px));max-height:min(76dvh,690px);display:flex;flex-direction:column;border:1px solid #d2d7d1;border-radius:15px;background:#faf9f5f5;box-shadow:0 17px 55px #34413d22;backdrop-filter:blur(20px);color:#293f43}
+.oc-version-drawer-head{padding:24px 23px 16px;display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #deded4}
+.oc-version-eyebrow,.oc-facet-note-eyebrow{font:600 10px/1.5 system-ui;letter-spacing:.23em;color:#a28b6b}
+.oc-version-drawer h2{font:normal 29px/1.2 Georgia,'Noto Serif TC',serif;letter-spacing:.04em;margin:8px 0}
+.oc-version-drawer-head p{font:12px/1.6 system-ui;color:#73817f}
+.oc-version-close,.oc-facet-note-close{border:none;background:transparent;color:#6b7a75;cursor:pointer;padding:0 2px;font:24px/1 Georgia,serif;align-self:flex-start}
+.oc-version-drawer-body{padding:11px 22px 19px;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.oc-version-current{display:flex;justify-content:space-between;gap:10px;padding:12px 0 17px;font:11px system-ui;color:#73817f}
+.oc-version-current strong{color:#526b62;font-size:11px}
+.oc-version-entry{border-top:1px solid #d8dbd2;padding:17px 0 20px}
+.oc-version-entry-meta{display:flex;justify-content:space-between;align-items:baseline}
+.oc-version-entry-meta strong{font:normal 25px Georgia,serif;color:#ac8a55}
+.oc-version-entry-meta span{font:11px system-ui;color:#82908b}
+.oc-version-entry h3{font:600 14px/1.5 system-ui;margin:5px 0}
+.oc-version-status{font:11px system-ui;color:#8d7660;margin:0 0 10px}
+.oc-version-entry ul{margin:0 0 11px 0;padding-left:18px;font:12px/1.7 system-ui;color:#5f706a}
+.oc-version-entry li+li{margin-top:4px}
+.oc-version-entry a{font:600 12px system-ui;text-decoration:none;color:#406f78;border-bottom:1px solid #a5c5c4;padding-bottom:3px}
+.oc-version-caution{font:11px/1.6 system-ui;color:#778680;margin-top:15px}
+/* Selected triangle: editorial field note instead of a system settings card. */
+.oc-bottom-thought.oc-has-memo{left:35px!important;right:auto!important;bottom:38px!important;max-width:calc(100% - 70px);width:min(434px,calc(100% - 70px));padding:0!important;z-index:28!important}
+.oc-facet-note{width:100%;max-height:min(68dvh,645px);overflow:auto;padding:25px 28px 22px;background:linear-gradient(123deg,#fcfbf6fa,#f4f7f3f3);border:1px solid #d5dad1;border-radius:2px 12px 12px 2px;box-shadow:0 18px 48px #53665a26;border-left:3px solid #b4b5a3;color:#253f40;backdrop-filter:blur(18px)}
+.oc-facet-note-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.oc-facet-note-number{font:12px/1.5 Georgia,'Noto Serif TC',serif;color:#83908a;margin-top:6px}
+.oc-facet-note-rule{width:57px;height:2px;background:#a7b7aa;margin-top:19px;margin-bottom:18px}
+.oc-facet-note-title{font:normal clamp(25px,3vw,34px)/1.33 Georgia,'Noto Serif TC',serif;letter-spacing:.05em;color:#2d514c;margin:0 0 10px}
+.oc-facet-note-quote{font:14px/1.85 Georgia,'Noto Serif TC',serif;color:#5f716a;margin:0 0 24px;white-space:pre-wrap}
+.oc-facet-note-label{display:block;font:600 10px/1.6 system-ui;letter-spacing:.13em;color:#8e9381;margin-bottom:9px}
+.oc-facet-note textarea{box-sizing:border-box;width:100%;min-height:106px;resize:vertical;border:0;border-top:1px solid #d8ddd3;border-bottom:1px solid #bfcfc6;border-radius:0;padding:15px 0 14px;background:transparent;outline:none;color:#294a44;font:14px/1.85 Georgia,'Noto Serif TC',serif;box-shadow:none}
+.oc-facet-note textarea:focus{border-bottom-color:#557b70}
+.oc-facet-note textarea::placeholder{color:#9baa9d}
+.oc-facet-note-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:15px}
+.oc-facet-note-status{font:11px/1.5 system-ui;color:#77867b}
+.oc-facet-note-save{background:#365d55;color:#fff;border:0;border-radius:3px;padding:10px 14px;font:600 12px system-ui;cursor:pointer;white-space:nowrap}
+.oc-facet-note-save:hover{background:#254940}
+.oc-facet-note-save:focus-visible,.oc-version-close:focus-visible,.oc-facet-note-close:focus-visible{outline:2px solid #7b9d93;outline-offset:3px}
+@media(max-width:640px){.oc-version-drawer{right:9px;left:9px;bottom:67px;width:auto;max-height:min(70dvh,570px);z-index:95}.oc-bottom-thought.oc-has-memo{left:12px!important;right:12px!important;bottom:76px!important;max-width:none!important;width:auto!important;max-height:min(66dvh,550px)!important}.oc-facet-note{padding:20px 19px;max-height:min(64dvh,530px);overflow:auto}.oc-facet-note-title{font-size:26px}}
+body.oc-preview-mobile .oc-version-drawer{position:fixed;left:50%;right:auto;transform:translateX(-50%);width:min(372px,calc(100vw - 34px));bottom:24px;max-height:min(67dvh,570px)}
+body.oc-preview-mobile .oc-bottom-thought.oc-has-memo{left:50%!important;right:auto!important;transform:translateX(-50%);width:min(360px,calc(100vw - 32px))!important;bottom:77px!important}
+</style>
+<script type="module">
 import { jsx, jsxs } from 'https://widgetlibs.static.usercontent.goog/react/jsx-runtime-Dc9ViRTo.js';
 import * as React from 'https://widgetlibs.static.usercontent.goog/react-Dd1pKoqe.js';
 import React__default, { useRef, useState, useEffect } from 'https://widgetlibs.static.usercontent.goog/react-Dd1pKoqe.js';
@@ -4358,7 +4400,7 @@ function createCycloramaTexture() {
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
-const OC_VERSION_FALLBACK = [{"version":"v4.7","date":"2026-12-15","title":"版本時光軸與動態穩定","status":"待實際驗收","memo":["調節面板內新增可累積的版本時光軸與更新 Memo。","三角面選取不再出現藍色選取光環。","內核矩陣星網的 3D 稜面、實體明暗與結構線加強。","衛星選取取消周邊球面爆開效果；轉正改為連續時間曲線，避免視覺跳動。"],"href":"versions/v4.7/"},{"version":"v4.6","date":"2026-12-15","title":"稜面思維衛星與就地轉正","status":"程式通過靜態檢查，已收到使用回饋","memo":["外部衛星改為不規則立體稜面造型。","收藏衛星轉入內核，以獨立矩陣星網呈現。","加入就地轉正控制；待改善內核稜線與跳動。"],"href":"versions/v4.6/"},{"version":"v4.5","date":"2026-12-14","title":"Mobile Performance","status":"程式基準，手機驗收未完成","memo":["行動裝置畫質、FPS 及拖曳反應調節。","改善核心鏡頭 FOV 與球形透視。"],"href":"versions/v4.5/"},{"version":"v4.4","date":"2026-12-12","title":"Fluid Zoom · Mobile","status":"已在 iPhone Safari 實測基本互動","memo":["首次確認 iPhone Safari 可載入 3D 球體。","衛星可點選、雜誌式文字可顯示。","手機視距控制改善；流暢度仍有待優化。"],"href":"versions/v4.4/"}];
+const OC_VERSION_FALLBACK = [{"version":"v4.8","date":"2026-12-15","title":"渲染修復、札記與獨立時光軸","status":"程式檢查通過，實際畫面待驗收","memo":["修正 v4.7 因 matrixCoreEdges 未宣告造成的 3D 白畫面。","版本時光軸改為獨立入口；不與調節面板共用內容。","三角面 Memo 改為安靜的編輯式札記，沿用既有 JSON 儲存。","限制長幀動畫跳幅，新增桌面與手機 FPS、慢幀診斷。"],"href":"versions/v4.8/"},{"version":"v4.7","date":"2026-12-15","title":"版本時光軸與動態穩定","status":"已知故障：渲染迴圈錯誤","memo":["調節面板內新增可累積的版本時光軸與更新 Memo。","三角面選取不再出現藍色選取光環。","內核矩陣星網的 3D 稜面、實體明暗與結構線加強。","衛星選取取消周邊球面爆開效果；轉正改為連續時間曲線，避免視覺跳動。"],"href":"versions/v4.7/"},{"version":"v4.6","date":"2026-12-15","title":"稜面思維衛星與就地轉正","status":"程式通過靜態檢查，已收到使用回饋","memo":["外部衛星改為不規則立體稜面造型。","收藏衛星轉入內核，以獨立矩陣星網呈現。","加入就地轉正控制；待改善內核稜線與跳動。"],"href":"versions/v4.6/"},{"version":"v4.5","date":"2026-12-14","title":"Mobile Performance","status":"程式基準，手機驗收未完成","memo":["行動裝置畫質、FPS 及拖曳反應調節。","改善核心鏡頭 FOV 與球形透視。"],"href":"versions/v4.5/"},{"version":"v4.4","date":"2026-12-12","title":"Fluid Zoom · Mobile","status":"已在 iPhone Safari 實測基本互動","memo":["首次確認 iPhone Safari 可載入 3D 球體。","衛星可點選、雜誌式文字可顯示。","手機視距控制改善；流暢度仍有待優化。"],"href":"versions/v4.4/"}];
 function App() {
   return /* @__PURE__ */ jsx(ErrorBoundary, { FallbackComponent, children: /* @__PURE__ */ jsx(PerspectiveSphereWidget, {}) });
 }
@@ -4598,7 +4640,8 @@ function PerspectiveSphereWidget() {
   const [satelliteDisplayMode, setSatelliteDisplayMode] = useState("transfer");
   const [satelliteSize, setSatelliteSize] = useState(130);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const SECTION_KEYS = ["versionHistory","mobilePerformance","mobileLayout","mobileReading","camera","rotation","organic","morph","brightness","dynamics","selection","palettes","satellites","text","deepdive","environment","presets"];
+  const [versionPanelOpen, setVersionPanelOpen] = useState(false);
+  const SECTION_KEYS = ["mobilePerformance","mobileLayout","mobileReading","camera","rotation","organic","morph","brightness","dynamics","selection","palettes","satellites","text","deepdive","environment","presets"];
   const [openSections, setOpenSections] = useState(["palettes"]);
   const [releaseMemoEntries, setReleaseMemoEntries] = useState(OC_VERSION_FALLBACK);
   useEffect(() => {
@@ -5738,7 +5781,7 @@ function PerspectiveSphereWidget() {
       innerOrb.position.set(Math.cos(angle) * 0.48, Math.sin(angle * 1.6) * 0.14, Math.sin(angle) * 0.48);
       innerOrb.scale.setScalar(0.001);
       innerCollectedSatelliteGroup.add(innerOrb);
-      thoughtSatellites.push({mesh:orb, hitDisc, material:sphereMat, haloMaterial, idx, sphereMesh, crystalMesh, meteorMesh, meteorEdges, matrixGroup, matrixCore, matrixRing, matrixOuterRing, innerMesh:innerOrb, baseColor, card});
+      thoughtSatellites.push({mesh:orb, hitDisc, material:sphereMat, haloMaterial, idx, sphereMesh, crystalMesh, meteorMesh, meteorEdges, matrixGroup, matrixCore, matrixCoreEdges, matrixRing, matrixOuterRing, innerMesh:innerOrb, baseColor, card});
     });
     const interactiveTargets = [coreMesh, coreWire];
     thoughtShells.forEach((sh2) => {
@@ -6490,6 +6533,7 @@ function PerspectiveSphereWidget() {
     let lastTime = performance.now();
     let fpsWindowStart = lastTime;
     let fpsFrames = 0;
+    let longFrameCount = 0;
     let fpsLastQualityChange = lastTime;
     let lastQualityMode = paramsRef.current.mobileQuality;
     let elapsedSim = 0;
@@ -6555,7 +6599,11 @@ function PerspectiveSphereWidget() {
       };
     };
     const tick = (now) => {
-      const dt = Math.min((now - lastTime) / 1e3, 0.1);
+      // Never simulate a 100 ms mechanical/organic jump after a delayed GPU frame.
+      // Animation may slow briefly on weak devices but rotational position stays continuous.
+      const realFrameMs = Math.max(0, now-lastTime);
+      const dt = Math.min(realFrameMs / 1e3, 0.034);
+      if (realFrameMs > 50) longFrameCount++;
       lastTime = now;
       if (resetTriggerRef.current !== lastResetToken) {
         lastResetToken = resetTriggerRef.current;
@@ -7249,7 +7297,7 @@ function PerspectiveSphereWidget() {
         macroParticleMat.size = 0.036 + netBri * 0.016;
       }
       thoughtSatellites.forEach((sat)=>{
-        const {mesh,material,haloMaterial,idx,sphereMesh,crystalMesh,meteorMesh,meteorEdges,matrixGroup,matrixCore,matrixRing,matrixOuterRing,innerMesh,baseColor,card} = sat;
+        const {mesh,material,haloMaterial,idx,sphereMesh,crystalMesh,meteorMesh,meteorEdges,matrixGroup,matrixCore,matrixCoreEdges,matrixRing,matrixOuterRing,innerMesh,baseColor,card} = sat;
         const collected = (paramsRef.current.collectedIds || []).includes(card.uid);
         const displayMode=paramsRef.current.satelliteDisplayMode;
         const outerGoal=displayMode==='all' ? 1 : displayMode==='dim' ? (collected ? 0.46 : 1) : (collected ? 0 : 1);
@@ -7418,19 +7466,20 @@ function PerspectiveSphereWidget() {
       renderer.render(scene, camera);
       // Observe actual render cadence; resize GPU drawing buffer only at long intervals.
       // This adjusts pixel density, never object transforms, text data or user settings.
-      if (paramsRef.current.mobileCameraActive) {
+      if (paramsRef.current.mobileCameraActive || paramsRef.current.mobileShowFPS) {
         fpsFrames++;
         const windowMs = now - fpsWindowStart;
         if (windowMs >= 1600) {
           const fps = fpsFrames * 1000 / Math.max(windowMs,1);
           fpsWindowStart = now; fpsFrames = 0;
           const mode = paramsRef.current.mobileQuality;
-          if (mode !== lastQualityMode) {
+          const recentLongFrames = longFrameCount; longFrameCount = 0;
+          if (paramsRef.current.mobileCameraActive && mode !== lastQualityMode) {
             lastQualityMode = mode;
             currentDpr = pixelRatioForMode(mode);
             renderer.setPixelRatio(currentDpr);
             fpsLastQualityChange = now;
-          } else if (mode === "auto" && now - fpsLastQualityChange > 4200 && document.visibilityState === "visible") {
+          } else if (paramsRef.current.mobileCameraActive && mode === "auto" && now - fpsLastQualityChange > 4200 && document.visibilityState === "visible") {
             const upper = Math.min(nativeDpr,1.65);
             if (fps < 47 && currentDpr > 1.05) {
               currentDpr = Math.max(1.05,currentDpr-0.13);
@@ -7443,8 +7492,8 @@ function PerspectiveSphereWidget() {
             }
           }
           if (paramsRef.current.mobileShowFPS) {
-            setPerfStats(prev => Math.round(prev.fps) === Math.round(fps) && Math.abs(prev.dpr - currentDpr) < 0.01
-              ? prev : { fps:Math.round(fps), dpr:Math.round(currentDpr*100)/100 });
+            setPerfStats(prev => Math.round(prev.fps) === Math.round(fps) && Math.abs(prev.dpr - currentDpr) < 0.01 && prev.hitches === recentLongFrames
+              ? prev : { fps:Math.round(fps), dpr:Math.round(currentDpr*100)/100, hitches:recentLongFrames });
           }
         }
       }
@@ -7642,7 +7691,7 @@ function PerspectiveSphereWidget() {
               className: "block w-full h-full touch-none cursor-grab active:cursor-grabbing"
             }
           ),
-          (showEditorial && mobileShowFPS) ? jsx("div",{className:"oc-mobile-perf-hud",children:`${perfStats.fps || "--"} FPS · DPR ${perfStats.dpr || "--"}`}) : null,
+          mobileShowFPS ? jsx("div",{className:"oc-mobile-perf-hud",children:`${perfStats.fps || "--"} FPS · ${perfStats.hitches ?? 0} 慢幀 / 1.6s · DPR ${perfStats.dpr || "--"}`}) : null,
           /* @__PURE__ */ jsxs("div", { className: "oc-mode-hud absolute top-0 start-0 p-3 z-10 flex flex-wrap items-center gap-1.5 pointer-events-none max-w-[82%]", children: [
             /* @__PURE__ */ jsxs(
               Badge,
@@ -7721,8 +7770,8 @@ function PerspectiveSphereWidget() {
           /* @__PURE__ */ jsxs("div",{className:"oc-float-toolbar",children:[
             !showEditorial ? /* @__PURE__ */ jsx("button",{className:"oc-stage-btn",title:"縮小視角",onClick:()=>{const v=viewTierTarget===3?Math.min(1.20,innerZoom+0.06):Math.min(24,farZoom+1.2);viewTierTarget===3?setInnerZoom(v):setFarZoom(v);},children:"−"}) : null,
             !showEditorial ? /* @__PURE__ */ jsx("button",{className:"oc-stage-btn",title:"放大視角",onClick:()=>{const v=viewTierTarget===3?Math.max(0.49,innerZoom-0.06):Math.max(0,farZoom-1.2);viewTierTarget===3?setInnerZoom(v):setFarZoom(v);},children:"+"}) : null,
-            /* @__PURE__ */ jsx("button",{className:"oc-stage-btn",title:"瀏覽版本與更新紀錄",onClick:()=>{setSettingsOpen(true);setOpenSections(prev=>prev.includes("versionHistory")?prev:["versionHistory",...prev]);},children:"◷ 版本"}),
-            /* @__PURE__ */ jsx("button",{className: settingsOpen?"oc-stage-btn primary":"oc-stage-btn",onClick:()=>setSettingsOpen(p=>!p),children:settingsOpen ? (showEditorial && mobileNavStyle === "editorial" ? "收合 ×" : "✕ 收合調節") : (showEditorial && mobileNavStyle === "editorial" ? "排版 / 調節" : "⚙ 參數調節")})
+            /* @__PURE__ */ jsx("button",{className:"oc-stage-btn",title:"瀏覽版本與更新紀錄",onClick:()=>{setVersionPanelOpen(p=>!p);setSettingsOpen(false);},children:versionPanelOpen?"× 版本":"◷ 版本"}),
+            /* @__PURE__ */ jsx("button",{className: settingsOpen?"oc-stage-btn primary":"oc-stage-btn",onClick:()=>{setSettingsOpen(p=>!p);setVersionPanelOpen(false);},children:settingsOpen ? (showEditorial && mobileNavStyle === "editorial" ? "收合 ×" : "✕ 收合調節") : (showEditorial && mobileNavStyle === "editorial" ? "排版 / 調節" : "⚙ 參數調節")})
           ]}),
           showEditorial ? /* @__PURE__ */ jsxs("div",{className:"oc-mobile-zoom-rail",role:"group","aria-label":"手機視距控制",children:[
             jsx("button",{className:"oc-zoom-rail-plus",title:"拉近",onClick:()=>updateMobileZoom(activeMobileZoom-(isMobileCore?0.06:0.48)),children:"+"}),
@@ -7761,7 +7810,25 @@ function PerspectiveSphereWidget() {
               ]})
             ]})
           ]}) : null,
-          /* @__PURE__ */ jsx("div", { className: "oc-bottom-thought absolute bottom-0 inset-x-0 p-3 z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-2 pointer-events-none" + (activeMemoKey ? " oc-has-memo" : ""), children: activeCard ? /* @__PURE__ */ jsxs("div", { className: "pointer-events-auto max-w-md rounded-lg bg-white/95 border border-border shadow-sm px-3.5 py-2.5 backdrop-blur-xs", children: [
+          /* @__PURE__ */ jsx("div", { className: "oc-bottom-thought absolute bottom-0 inset-x-0 p-3 z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-2 pointer-events-none" + (activeMemoKey ? " oc-has-memo" : ""), children: activeMemoKey && activeCard ? jsxs("section",{className:"oc-facet-note pointer-events-auto",role:"dialog","aria-label":"三角面思維札記",children:[
+            jsxs("div",{className:"oc-facet-note-head",children:[
+              jsxs("div",{children:[jsx("div",{className:"oc-facet-note-eyebrow",children:"PERSPHERE / FACET NOTES"}),jsx("div",{className:"oc-facet-note-number",children:"一個值得留下的角度"})]}),
+              jsx("button",{className:"oc-facet-note-close",onClick:()=>{setActiveMemoKey(null);setActiveCard(null);focusTargetRef.current.active=false;},title:"收起筆記",children:"×"})
+            ]}),
+            jsx("div",{className:"oc-facet-note-rule"}),
+            jsx("h2",{className:"oc-facet-note-title",children:activeCard.title}),
+            jsx("p",{className:"oc-facet-note-quote",children:activeCard.body}),
+            jsx("label",{className:"oc-facet-note-label",htmlFor:"oc-facet-note-draft",children:"MY REFLECTION / 我的觀察"}),
+            jsx("textarea",{id:"oc-facet-note-draft",value:memoDraft,onChange:e=>setMemoDraft(e.target.value),rows:4,maxLength:1200,placeholder:"此刻，你看見了什麼不同的可能？"}),
+            jsxs("div",{className:"oc-facet-note-foot",children:[
+              jsx("span",{className:"oc-facet-note-status",children:memoSaveNotice||`${memoDraft.length} / 1200 · 私人筆記`} ),
+              jsx("button",{className:"oc-facet-note-save",onClick:()=>{
+                  const content=memoDraft.trim();
+                  setFacetMemos(prev=>{const next={...prev};if(content)next[activeMemoKey]={text:content,updatedAt:new Date().toISOString(),geometryVersion:"origami-oc37"};else delete next[activeMemoKey];return next;});
+                  setMemoSaveNotice(content?"已保存至這片三角面":"已清除這片三角面的筆記");
+                },children:"保存札記"})
+            ]})
+          ]}) : activeCard ? /* @__PURE__ */ jsxs("div", { className: "pointer-events-auto max-w-md rounded-lg bg-white/95 border border-border shadow-sm px-3.5 py-2.5 backdrop-blur-xs", children: [
             /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between gap-2 mb-1", children: [
               /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-1.5", children: [
                 /* @__PURE__ */ jsxs(Badge, { variant: "secondary", className: "text-[11px]", children: [
@@ -7813,18 +7880,7 @@ function PerspectiveSphereWidget() {
               ] })
             ] }),
             textMode === "card" ? /* @__PURE__ */ jsx("p", { className: "text-xs text-muted-foreground leading-relaxed", children: activeCard.body }) : null,
-            activeMemoKey ? jsxs("div",{className:"oc-memo-editor",children:[
-              jsx("label",{htmlFor:"oc-memo-draft",children:"✎ 我的三角 Memo（只儲存你的思緒，不是衛星收藏）"}),
-              jsx("textarea",{id:"oc-memo-draft",value:memoDraft,onChange:e=>setMemoDraft(e.target.value),rows:3,maxLength:1200,placeholder:"記下你的觀察、疑問或另一個角度……"}),
-              jsxs("div",{className:"oc-memo-actions",children:[
-                jsx("span",{children:memoSaveNotice || `${memoDraft.length}/1200 字 · 儲存後三角面出現深青墨綠印記`}),
-                jsx("button",{onClick:()=>{
-                  const content=memoDraft.trim();
-                  setFacetMemos(prev=>{const next={...prev};if(content)next[activeMemoKey]={text:content,updatedAt:new Date().toISOString(),geometryVersion:"origami-oc37"};else delete next[activeMemoKey];return next;});
-                  setMemoSaveNotice(content?"已保存 Memo":"已清除 Memo");
-                },children:"保存 Memo"})
-              ]})
-            ]}) : null
+null
           ] }) : /* @__PURE__ */ jsx("div", { className: "rounded-lg bg-white/88 border border-border/80 px-3 py-1.5 backdrop-blur-xs max-w-lg", children: /* @__PURE__ */ jsxs("p", { className: "text-xs text-foreground font-medium", children: [
             activeThought.name,
             "（",
@@ -7850,41 +7906,41 @@ function PerspectiveSphereWidget() {
             /* @__PURE__ */ jsx("span", { className: "text-sm font-medium text-foreground tabular-nums leading-tight text-center w-full", children: hudState.deepDive ? hudState.diveDirection === "retreat" ? `反轉蓄力 ${fmt(hudState.chargeRemainingSec, 1, "s")}` : `深潛蓄力 ${fmtPct(hudState.chargeRatio)}` : hudState.bulletTime ? "子彈時間漂浮" : fmt(hudState.cameraRadius, 2, " R") })
           ] })
         ] }),
+        versionPanelOpen ? jsxs("aside",{className:"oc-version-drawer",role:"dialog","aria-label":"PerSphere 版本時光軸",children:[
+          jsxs("div",{className:"oc-version-drawer-head",children:[
+            jsxs("div",{children:[jsx("span",{className:"oc-version-eyebrow",children:"PERSPHERE / DEVELOPMENT ARCHIVE"}),jsx("h2",{children:"版本時光軸"}),jsx("p",{children:"每一次更新，都有留下來的理由。"})]}),
+            jsx("button",{className:"oc-version-close",title:"關閉版本時光軸",onClick:()=>setVersionPanelOpen(false),children:"×"})
+          ]}),
+          jsx("div",{className:"oc-version-drawer-body",children:[
+            jsx("div",{className:"oc-version-current",children:[jsx("span",{children:"目前展示"}),jsx("strong",{children:"v4.8 · Renderer Recovery"})]}),
+            ...releaseMemoEntries.map((entry)=>jsxs("article",{className:"oc-version-entry",children:[
+              jsxs("div",{className:"oc-version-entry-meta",children:[jsx("strong",{children:entry.version}),jsx("span",{children:entry.date||""})]}),
+              jsx("h3",{children:entry.title||"版本紀錄"}),
+              jsx("p",{className:"oc-version-status",children:entry.status||"待驗收"}),
+              jsx("ul",{children:(entry.memo||[]).map((m,i)=>jsx("li",{children:m},i))}),
+              jsx("a",{href:(window.location.pathname.includes('/versions/')?'../../':'./')+'versions/'+encodeURIComponent(entry.version)+'/',target:"_blank",rel:"noopener noreferrer",children:"↗ 開啟這個版本"})
+            ]},entry.version)),
+            jsx("p",{className:"oc-version-caution",children:"每個版本的程式與更新 Memo 會保留。私人收藏與筆記儲存在瀏覽器內，不會跟著程式版本自動備份。"})
+          ]})
+        ]}) : null,
         /* @__PURE__ */ jsxs("div", { className: settingsOpen ? "oc-panel grid gap-y-3.5" : "oc-panel oc-closed grid gap-y-3.5", children: [jsxs("div", {className:"oc-panel-head",children:[
             /* @__PURE__ */ jsxs("div",{children:[/* @__PURE__ */ jsx("strong",{style:{fontSize:"14px"},children:"OPEN CORE · 動態調節"}),/* @__PURE__ */ jsx("div",{style:{fontSize:"11px",color:"#64748b"},children:"即時微調 · 所有參數保留"})]}),
             /* @__PURE__ */ jsx("button",{className:"oc-stage-btn",onClick:()=>setSettingsOpen(false),children:"完成 ×"})
           ]}),
 jsxs("div", {className:"oc-category-toolbar",children:[
-          jsx("span",{className:"oc-toolbar-note",children:"17 個分類 · 自由展開／收合"}),
+          jsx("span",{className:"oc-toolbar-note",children:"16 個分類 · 自由展開／收合"}),
           jsx("button",{className:"oc-category-action",onClick:()=>setOpenSections(SECTION_KEYS),children:"全部展開"}),
           jsx("button",{className:"oc-category-action",onClick:()=>setOpenSections([]),children:"全部收合"})
         ]}),
-jsxs("details",{key:"versionHistory",className:"oc-category",open:openSections.includes("versionHistory"),onToggle:(e)=>handleSectionToggle("versionHistory",e.currentTarget.open),children:[
-  jsxs("summary",{className:"oc-category-heading",children:[jsx("span",{className:"oc-category-icon",children:"▸"}),jsxs("span",{className:"oc-category-label",children:[jsx("strong",{children:"版本時光軸 · 每次更新都留痕"}),jsx("small",{children:"舊版體驗、版本 Memo、驗收狀態與回復紀錄"})]})]}),
-  jsxs("div",{className:"oc-category-content oc-release-timeline",children:[
-    jsx("p",{className:"oc-tuning-note",children:"各正式版本持續累積，不只保留最近幾個。每個歷史版本可以獨立開啟，不會覆蓋正在使用的 PerSphere。"}),
-    ...releaseMemoEntries.map(entry => jsxs("article",{className:"oc-release-card",children:[
-      jsxs("div",{className:"oc-release-title",children:[jsx("strong",{children:entry.version}),jsx("span",{children:entry.date || ""})]}),
-      jsx("h4",{children:entry.title || "版本更新"}),
-      jsx("p",{className:"oc-release-status",children:entry.status || "待驗收"}),
-      jsx("ul",{children:(entry.memo || []).map((memo,i)=>jsx("li",{children:memo},i))}),
-      jsxs("div",{className:"oc-release-links",children:[
-        jsx("a",{href:(window.location.pathname.includes('/versions/')?'../../':'./')+'versions/'+encodeURIComponent(entry.version)+'/',target:"_blank",rel:"noopener noreferrer",children:"↗ 開啟此版本"}),
-        jsx("a",{href:'https://github.com/MULTITUS/PerSphere/commits/main/',target:"_blank",rel:"noopener noreferrer",children:"程式紀錄"})
-      ]})
-    ]},entry.version)),
-    jsx("p",{className:"oc-tuning-note",children:"程式版本由 GitHub 保存；收藏、Memo、個人設定仍應另外匯出 JSON。"})
-  ]})
-]}),
 jsxs("details",{key:"mobilePerformance",className:"oc-category",open:openSections.includes("mobilePerformance"),onToggle:(e)=>handleSectionToggle("mobilePerformance",e.currentTarget.open),children:[
   jsxs("summary",{className:"oc-category-heading",children:[jsx("span",{className:"oc-category-icon",children:"▸"}),jsxs("span",{className:"oc-category-label",children:[jsx("strong",{children:"手機效能與手感｜實機調校"}),jsx("small",{children:"FPS、GPU 畫質、拖曳反應與內核圓潤度"})]})]}),
   jsxs("div",{className:"oc-category-content",children:[
     jsx("label",{className:"text-xs font-medium text-foreground flex flex-col gap-1",children:["手機 GPU 畫質",jsx("select",{value:mobileQuality,onChange:e=>setMobileQuality(e.target.value),className:"h-9 rounded-lg border border-border bg-muted px-2",children:[jsx("option",{value:"auto",children:"自動 · 依 FPS 微調（建議）"}),jsx("option",{value:"balanced",children:"流暢優先 · 降低像素負擔"}),jsx("option",{value:"quality",children:"畫質優先 · 細緻輸出"})]})]}),
-    jsx(Switch,{label:"顯示手機 FPS / 繪圖倍率（測試用）",checked:mobileShowFPS,onCheckedChange:setMobileShowFPS}),
+    jsx(Switch,{label:"顯示 FPS／慢幀診斷（手機與電腦）",checked:mobileShowFPS,onCheckedChange:setMobileShowFPS}),
     jsx(Slider,{label:"手機觸控 · 轉動幅度",value:[mobileTouchGain],onValueChange:([v])=>setMobileTouchGain(v),min:60,max:200,step:5,formatValue:v=>fmtPct(v/100)}),
     jsx(Slider,{label:"手機觸控 · 跟手回應速度",value:[mobileTouchResponse],onValueChange:([v])=>setMobileTouchResponse(v),min:70,max:240,step:5,formatValue:v=>fmtPct(v/100)}),
     jsx(Slider,{label:"手機內核 · 球形穩定度",value:[mobileCoreShapeStability],onValueChange:([v])=>setMobileCoreShapeStability(v),min:0,max:100,step:5,formatValue:v=>fmtPct(v/100)}),
-    jsx("p",{className:"oc-tuning-note",children:"先開 FPS 判斷：數值持續偏低是效能問題；FPS 穩定卻感覺拖泥帶水，才調整觸控回應。球形穩定度只作用於手機內核的形變，桌面外觀不變。"})
+    jsx("p",{className:"oc-tuning-note",children:"先開 FPS 診斷：每 1.6 秒的「慢幀」表示有畫面更新超過 50ms。若慢幀經常出現，應優先優化渲染；FPS 正常仍跳動，才進一步檢查動畫與旋轉。球形穩定度只作用於手機內核的形變，桌面外觀不變。"})
   ]})
 ]}),
 jsxs("details",{key:"mobileLayout",className:"oc-category",open:openSections.includes("mobileLayout"),onToggle:(e)=>handleSectionToggle("mobileLayout",e.currentTarget.open),children:[
