@@ -2560,7 +2560,7 @@ body.oc-preview-mobile .oc-mobile-zoom-rail{
 @media(max-width:640px){.oc-mobile-perf-hud{top:calc(env(safe-area-inset-top,0px) + 104px)}}
 </style>
 
-</head><body><div class="dual-banner" style="font:12px/1.5 system-ui;position:fixed;z-index:50;left:16px;top:18px;background:#ffffffe8;border:1px solid #b5b2aa88;border-radius:14px;padding:10px 14px;pointer-events:none;color:#383c40;box-shadow:0 8px 22px #4442">OPEN CORE · v4.16 · OPEN HORIZON<br><b>遠觀 ⇄ 最內核 / 思維深探</b>｜母球長按穿越 · 衛星長按探索</div><div id="root"></div><style id="persphere-v49-editorial-overrides">
+</head><body><div class="dual-banner" style="font:12px/1.5 system-ui;position:fixed;z-index:50;left:16px;top:18px;background:#ffffffe8;border:1px solid #b5b2aa88;border-radius:14px;padding:10px 14px;pointer-events:none;color:#383c40;box-shadow:0 8px 22px #4442">OPEN CORE · v4.16 · OPEN HORIZON<br><b>遠觀 ⇄ 最內核 / 思維深探</b>｜母球長按穿越 · 衛星長按進出</div><div id="root"></div><style id="persphere-v49-editorial-overrides">
 /* Independent version archive: not part of the parameter-tuning panel. */
 .oc-version-drawer{position:absolute;z-index:81;right:16px;bottom:66px;width:min(406px,calc(100vw - 32px));max-height:min(76dvh,690px);display:flex;flex-direction:column;border:1px solid #d2d7d1;border-radius:15px;background:#faf9f5f5;box-shadow:0 17px 55px #34413d22;backdrop-filter:blur(20px);color:#293f43}
 .oc-version-drawer-head{padding:24px 23px 16px;display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #deded4}
@@ -4496,7 +4496,7 @@ function createCycloramaTexture() {
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
-const OC_VERSION_FALLBACK = [{"version":"v4.16","date":"2026-12-15","title":"Open Horizon","status":"預覽","memo":["固定視線進出衛星","三角探索微膨與亮度漸變"]},{"version":"v4.15","date":"2026-12-15","title":"Live Orbit","status":"預覽","memo":["跟隨衛星公轉","原生三維粒子蓄力"]},{"version":"v4.14","date":"2026-12-15","title":"Inside the Satellite","status":"預覽","memo":["直接進入衛星網格","遠近蓄力與三角探索"]},{"version":"v4.13","date":"2026-12-15","title":"Orbital Reading Chamber｜真實 3D 思維內艙","status":"程式靜態檢查通過，實際 WebGL／Safari 手感待驗收","memo":["平時三角面停止 hover 閃動；先點選母球，或啟用「三角探索」後，細金線與提亮才會生效。","長按衛星後，相機以連續路徑朝被按住的 3D 衛星位置飛行並穿入，不再顯示替換整個畫面的文字頁。","衛星內部是同一個 Three.js 場景：薄金色球殼、空間網線、三層真正有深度的 CanvasTexture 懸浮文字與小幅視差。","內部文字採靠左雜誌排版，每層短句分行，保留可返回球體的操作；桌機和手機都能輕拖環視。","保留 2.75R 安全縮放、母球深潛、衛星收藏、Memo 和版本歷史；仍須真實設備驗證。"],"href":"versions/v4.13/"},{"version":"v4.12","date":"2026-12-15","title":"Thought Dive｜思維內部與金線微光","status":"程式語法檢查通過，實際 WebGL／手機互動待驗收","memo":["可見三角面的 hover 會出現沿著動態形變移動的細金線，表面略微提亮與膨脹。","移除懸浮蓄力百分比圓圈，保留球體本身的微幅膨脹或收縮進度。","僅按住母球啟動母球深潛；按住思維衛星獨立進入該顆思維內部，不會穿越母球。","為八顆示範衛星提供三個短句探索層次，以非結論式的左對齊雜誌排版、空間漂浮與一鍵返回呈現。","手機觸摸保持即時回饋，拖曳和雙指仍取消長按。"],"href":"versions/v4.12/"},{"version":"v4.11","date":"2026-12-15","title":"觸碰微光與無等待深潛","status":"程式語法／靜態測試通過，Safari／Chrome 實機待驗收","memo":["滑鼠經過可選元件，直接在 3D 稜面、節點、衛星或核心上出現細緻微光與極輕微放大，不新增青藍色標記。","手機觸碰即時顯示相同反應；短點選取，按住球體進入蓄力。","移除 800 毫秒的長按等待；按下就開始漸進膨脹／收縮，到 100% 同幀啟動快速鏡頭穿越。","內核空間長按返回；進入和返回可以各自選擇膨脹或收縮，並儲存為 JSON 設定。","移動拖曳、雙指縮放或中途放開都會取消蓄力，不因短點誤觸轉場。","程式無法在此環境實際運行 WebGL，手機操作仍需實測。"],"href":"versions/v4.11/"},{"version":"v4.10","date":"2026-12-15","title":"衛星安全縮放與三角面點按修復","status":"程式靜態測試通過；實際 Chrome/Safari 互動待驗收","memo":["未選取思維衛星時遠景最近停止於 2.75R，不會靠滾輪直接穿越內核。","選取衛星後，縮放依該衛星的實際 3D 半徑加緩衝距離停止，不會穿過所選衛星。","遠景所有可見透明三角面均可點選，移除曾誤擋有效點按的法線判定。","三角面動態更新其 Raycaster 包圍球，延長點按／深潛判定避免誤入最內核。","保留選取時球體就地轉正與既有 Memo、衛星造型、版本時間軸。"],"href":"versions/v4.10/"},{"version":"v4.9","date":"2026-12-15","title":"金色筆墨・安靜的三角面","status":"程式已檢查，實際 WebGL 效果待驗收","memo":["取消已選取三角面的藍綠色實心發光，改為保留原本透明金色表面。","已寫 Memo 的三角面不再被強制變成 82% 不透明的青綠色。","將黑綠色鉛筆標記改為細緻的暖金色星印，縮小標記。","思維札記的按鈕與色彩同步轉為暖紙色及深褐墨色。"],"href":"versions/v4.9/"},{"version":"v4.8","date":"2026-12-15","title":"渲染修復、札記與獨立時光軸","status":"程式檢查通過，實際畫面待驗收","memo":["修正 v4.7 因 matrixCoreEdges 未宣告造成的 3D 白畫面。","版本時光軸改為獨立入口；不與調節面板共用內容。","三角面 Memo 改為安靜的編輯式札記，沿用既有 JSON 儲存。","限制長幀動畫跳幅，新增桌面與手機 FPS、慢幀診斷。"],"href":"versions/v4.8/"},{"version":"v4.7","date":"2026-12-15","title":"版本時光軸與動態穩定","status":"已知故障：渲染迴圈錯誤","memo":["調節面板內新增可累積的版本時光軸與更新 Memo。","三角面選取不再出現藍色選取光環。","內核矩陣星網的 3D 稜面、實體明暗與結構線加強。","衛星選取取消周邊球面爆開效果；轉正改為連續時間曲線，避免視覺跳動。"],"href":"versions/v4.7/"},{"version":"v4.6","date":"2026-12-15","title":"稜面思維衛星與就地轉正","status":"程式通過靜態檢查，已收到使用回饋","memo":["外部衛星改為不規則立體稜面造型。","收藏衛星轉入內核，以獨立矩陣星網呈現。","加入就地轉正控制；待改善內核稜線與跳動。"],"href":"versions/v4.6/"},{"version":"v4.5","date":"2026-12-14","title":"Mobile Performance","status":"程式基準，手機驗收未完成","memo":["行動裝置畫質、FPS 及拖曳反應調節。","改善核心鏡頭 FOV 與球形透視。"],"href":"versions/v4.5/"},{"version":"v4.4","date":"2026-12-12","title":"Fluid Zoom · Mobile","status":"已在 iPhone Safari 實測基本互動","memo":["首次確認 iPhone Safari 可載入 3D 球體。","衛星可點選、雜誌式文字可顯示。","手機視距控制改善；流暢度仍有待優化。"],"href":"versions/v4.4/"}];
+const OC_VERSION_FALLBACK = [{"version":"v4.16","date":"2026-12-15","title":"Open Horizon","status":"預覽","memo":["長按進出衛星，固定視線","三角探索微膨與亮度漸變"]},{"version":"v4.15","date":"2026-12-15","title":"Live Orbit","status":"預覽","memo":["跟隨衛星公轉","原生三維粒子蓄力"]},{"version":"v4.14","date":"2026-12-15","title":"Inside the Satellite","status":"預覽","memo":["直接進入衛星網格","遠近蓄力與三角探索"]},{"version":"v4.13","date":"2026-12-15","title":"Orbital Reading Chamber｜真實 3D 思維內艙","status":"程式靜態檢查通過，實際 WebGL／Safari 手感待驗收","memo":["平時三角面停止 hover 閃動；先點選母球，或啟用「三角探索」後，細金線與提亮才會生效。","長按衛星後，相機以連續路徑朝被按住的 3D 衛星位置飛行並穿入，不再顯示替換整個畫面的文字頁。","衛星內部是同一個 Three.js 場景：薄金色球殼、空間網線、三層真正有深度的 CanvasTexture 懸浮文字與小幅視差。","內部文字採靠左雜誌排版，每層短句分行，保留可返回球體的操作；桌機和手機都能輕拖環視。","保留 2.75R 安全縮放、母球深潛、衛星收藏、Memo 和版本歷史；仍須真實設備驗證。"],"href":"versions/v4.13/"},{"version":"v4.12","date":"2026-12-15","title":"Thought Dive｜思維內部與金線微光","status":"程式語法檢查通過，實際 WebGL／手機互動待驗收","memo":["可見三角面的 hover 會出現沿著動態形變移動的細金線，表面略微提亮與膨脹。","移除懸浮蓄力百分比圓圈，保留球體本身的微幅膨脹或收縮進度。","僅按住母球啟動母球深潛；按住思維衛星獨立進入該顆思維內部，不會穿越母球。","為八顆示範衛星提供三個短句探索層次，以非結論式的左對齊雜誌排版、空間漂浮與一鍵返回呈現。","手機觸摸保持即時回饋，拖曳和雙指仍取消長按。"],"href":"versions/v4.12/"},{"version":"v4.11","date":"2026-12-15","title":"觸碰微光與無等待深潛","status":"程式語法／靜態測試通過，Safari／Chrome 實機待驗收","memo":["滑鼠經過可選元件，直接在 3D 稜面、節點、衛星或核心上出現細緻微光與極輕微放大，不新增青藍色標記。","手機觸碰即時顯示相同反應；短點選取，按住球體進入蓄力。","移除 800 毫秒的長按等待；按下就開始漸進膨脹／收縮，到 100% 同幀啟動快速鏡頭穿越。","內核空間長按返回；進入和返回可以各自選擇膨脹或收縮，並儲存為 JSON 設定。","移動拖曳、雙指縮放或中途放開都會取消蓄力，不因短點誤觸轉場。","程式無法在此環境實際運行 WebGL，手機操作仍需實測。"],"href":"versions/v4.11/"},{"version":"v4.10","date":"2026-12-15","title":"衛星安全縮放與三角面點按修復","status":"程式靜態測試通過；實際 Chrome/Safari 互動待驗收","memo":["未選取思維衛星時遠景最近停止於 2.75R，不會靠滾輪直接穿越內核。","選取衛星後，縮放依該衛星的實際 3D 半徑加緩衝距離停止，不會穿過所選衛星。","遠景所有可見透明三角面均可點選，移除曾誤擋有效點按的法線判定。","三角面動態更新其 Raycaster 包圍球，延長點按／深潛判定避免誤入最內核。","保留選取時球體就地轉正與既有 Memo、衛星造型、版本時間軸。"],"href":"versions/v4.10/"},{"version":"v4.9","date":"2026-12-15","title":"金色筆墨・安靜的三角面","status":"程式已檢查，實際 WebGL 效果待驗收","memo":["取消已選取三角面的藍綠色實心發光，改為保留原本透明金色表面。","已寫 Memo 的三角面不再被強制變成 82% 不透明的青綠色。","將黑綠色鉛筆標記改為細緻的暖金色星印，縮小標記。","思維札記的按鈕與色彩同步轉為暖紙色及深褐墨色。"],"href":"versions/v4.9/"},{"version":"v4.8","date":"2026-12-15","title":"渲染修復、札記與獨立時光軸","status":"程式檢查通過，實際畫面待驗收","memo":["修正 v4.7 因 matrixCoreEdges 未宣告造成的 3D 白畫面。","版本時光軸改為獨立入口；不與調節面板共用內容。","三角面 Memo 改為安靜的編輯式札記，沿用既有 JSON 儲存。","限制長幀動畫跳幅，新增桌面與手機 FPS、慢幀診斷。"],"href":"versions/v4.8/"},{"version":"v4.7","date":"2026-12-15","title":"版本時光軸與動態穩定","status":"已知故障：渲染迴圈錯誤","memo":["調節面板內新增可累積的版本時光軸與更新 Memo。","三角面選取不再出現藍色選取光環。","內核矩陣星網的 3D 稜面、實體明暗與結構線加強。","衛星選取取消周邊球面爆開效果；轉正改為連續時間曲線，避免視覺跳動。"],"href":"versions/v4.7/"},{"version":"v4.6","date":"2026-12-15","title":"稜面思維衛星與就地轉正","status":"程式通過靜態檢查，已收到使用回饋","memo":["外部衛星改為不規則立體稜面造型。","收藏衛星轉入內核，以獨立矩陣星網呈現。","加入就地轉正控制；待改善內核稜線與跳動。"],"href":"versions/v4.6/"},{"version":"v4.5","date":"2026-12-14","title":"Mobile Performance","status":"程式基準，手機驗收未完成","memo":["行動裝置畫質、FPS 及拖曳反應調節。","改善核心鏡頭 FOV 與球形透視。"],"href":"versions/v4.5/"},{"version":"v4.4","date":"2026-12-12","title":"Fluid Zoom · Mobile","status":"已在 iPhone Safari 實測基本互動","memo":["首次確認 iPhone Safari 可載入 3D 球體。","衛星可點選、雜誌式文字可顯示。","手機視距控制改善；流暢度仍有待優化。"],"href":"versions/v4.4/"}];
 function App() {
   return /* @__PURE__ */ jsx(ErrorBoundary, { FallbackComponent, children: /* @__PURE__ */ jsx(PerspectiveSphereWidget, {}) });
 }
@@ -5952,7 +5952,10 @@ function PerspectiveSphereWidget() {
       sound.playCrystalSnap(true,Math.round(depthProgress));
     }
     function renderSatellite(s,dt){
+      if(s.hold && s.phase==='inside' && pointers.size===1 && pointers.has(s.hold.id) &&
+         performance.now()-s.hold.start>=thoughtHoldDuration*1000)leaveThoughtRoom();
       if(thoughtRoomCommandRef.current?.kind==='exit'){
+        s.hold=null;pointers.clear();
         thoughtRoomCommandRef.current=null;s.phase='exit';s.exitT=s.t;
         // Keep the viewing direction even after the user turns inside.
         if(s.yaw || s.pitch){
@@ -6632,6 +6635,8 @@ function PerspectiveSphereWidget() {
     const onPointerDown = (e) => {
       if(thoughtRoomState){
         e.preventDefault();
+        thoughtRoomState.hold=thoughtRoomState.phase==='inside' && !pointers.size && e.button===0
+          ? {id:e.pointerId,x:e.clientX,y:e.clientY,start:performance.now()}:null;
         pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,t:performance.now(),room:true});
         try{canvas.setPointerCapture(e.pointerId);}catch{}
         return;
@@ -6684,6 +6689,11 @@ function PerspectiveSphereWidget() {
     const onPointerMove = (e) => {
       if(thoughtRoomState){
         const prevRoom=pointers.get(e.pointerId);
+        const hold=thoughtRoomState.hold;
+        if(hold && hold.id===e.pointerId){
+          if(Math.hypot(e.clientX-hold.x,e.clientY-hold.y)<10)return;
+          thoughtRoomState.hold=null;
+        }
         if(prevRoom && thoughtRoomState.phase==="inside" && pointers.size===1){
           thoughtRoomState.yaw+=(e.clientX-prevRoom.x)*4.5/Math.max(320,canvas.clientWidth);
           thoughtRoomState.pitch=THREE.MathUtils.clamp(thoughtRoomState.pitch+(e.clientY-prevRoom.y)*.006,-1.54,1.54);
@@ -6741,6 +6751,7 @@ function PerspectiveSphereWidget() {
     };
     const onPointerUp = (e) => {
       if(thoughtRoomState){
+        thoughtRoomState.hold=null;
         pointers.delete(e.pointerId);
         try{if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId);}catch{}
         return;
@@ -6802,6 +6813,7 @@ function PerspectiveSphereWidget() {
     const onWheel = (e) => {
       e.preventDefault();
       if(thoughtRoomState){
+        thoughtRoomState.hold=null;
         if(thoughtRoomState.phase==="inside")thoughtRoomState.pitch=THREE.MathUtils.clamp(thoughtRoomState.pitch+e.deltaY*0.0015,-1.54,1.54);
         return;
       }
@@ -8143,14 +8155,10 @@ function PerspectiveSphereWidget() {
             {
               ref: canvasRef,
               role: "img",
-              "aria-label": "視角球：先點選母球啟用三角探索才出現金線回饋；長按母球進入核心；長按思維衛星以 3D 鏡頭穿入衛星，從內側環視原有稜面；拖曳旋轉與雙指縮放",
+              "aria-label": "視角球：先點選母球啟用三角探索才出現金線回饋；長按母球進入核心；長按思維衛星以 3D 鏡頭穿入衛星，拖曳環視，長按空白或稜面退出；拖曳旋轉與雙指縮放",
               className: "block w-full h-full touch-none cursor-grab active:cursor-grabbing"
             }
           ),
-          thoughtDiveCard ? jsxs("div",{className:"oc-thought-space-ui","aria-label":`衛星內部空間 · ${thoughtDiveCard.title}`,children:[
-            jsx("span",{}),
-            jsx("button",{type:"button",className:"oc-thought-space-back",onClick:leaveThoughtRoom,"aria-label":"返回視角球",children:"↖ 返回球體"})
-          ]}) : null,
           mobileShowFPS ? jsx("div",{className:"oc-mobile-perf-hud",children:`${perfStats.fps || "--"} FPS · ${perfStats.hitches ?? 0} 慢幀 / 1.6s · DPR ${perfStats.dpr || "--"}`}) : null,
           /* @__PURE__ */ jsxs("div", { className: "oc-mode-hud absolute top-0 start-0 p-3 z-10 flex flex-wrap items-center gap-1.5 pointer-events-none max-w-[82%]", children: [
             /* @__PURE__ */ jsxs(
