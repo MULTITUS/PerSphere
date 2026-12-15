@@ -11,9 +11,9 @@ PerSphere is a spatial studio for exploring multiple perspectives, thoughts and 
 - Live site: https://multitus.github.io/PerSphere/
 - Repository: https://github.com/MULTITUS/PerSphere
 - GitHub Pages source: `main`, `/(root)`
-- `main` currently contains **v4.7 candidate**. The JavaScript syntax check passed; real Safari/WebGL smoothness and inner facets remain unverified.
+- `main` currently contains **v4.8 recovery candidate**. It fixes a proven v4.7 frame-loop crash, but actual WebGL smoothness and the Memo UI are not yet user-accepted.
 - Main code file: `index.html`
-- In-app release timeline: **◷ 版本** next to the adjustment button; metadata in `versions/manifest.json`, with release-specific Memo and acceptance status. Each playable version is archived under `versions/vX.Y/index.html`.
+- In-app release timeline: **◷ 版本** now opens its own independent version drawer, separate from the parameter-tuning panel; metadata is in `versions/manifest.json`, with release-specific Memo, known-failure flags and acceptance status. Each playable version is archived under `versions/vX.Y/index.html`.
 - CHANGELOG: `CHANGELOG.md`
 
 ### Recovery checkpoints
@@ -25,7 +25,7 @@ PerSphere is a spatial studio for exploring multiple perspectives, thoughts and 
 
 | v4.7 timeline & stable-focus candidate | `milestone/v4.7-timeline-focus-candidate` | See branch head / CHANGELOG | Static checks passed; new iPhone/WebGL rendering and satellite focus ease pending real-device acceptance. |
 
-**Do not edit milestone branches.** Preserve their original commit refs. For recovery, restore the relevant `index.html` from the checkpoint to `main` through an explicit reviewed change. A commit SHA is the definitive version reference.
+| v4.8 render recovery, standalone history & editorial Memo candidate | `milestone/v4.8-renderer-recovery-candidate` | See branch head / CHANGELOG | Proven `matrixCoreEdges` crash fixed statically. Safari/WebGL, native device, jitter and controls still pending live validation. |\n\n**Do not edit milestone branches.** Preserve their original commit refs. For recovery, restore the relevant `index.html` from the checkpoint to `main` through an explicit reviewed change. A commit SHA is the definitive version reference.
 
 ## Accepted v4.6 requirements (to validate)
 
@@ -58,12 +58,12 @@ The user should never be asked to manually download and re-upload new app files 
 
 **Important limits:** GitHub does not create or deploy code changes from chat on its own: the assistant must execute the change when asked and tools/permissions are available. A Git commit saves code, but browser-local favourites, Memo and settings need independent JSON export/backups. Historical preview pages have isolated storage keys, not synchronised personal data. GitHub Pages is public.
 
-### Browse & compare versions
+### Known regression and mitigation (2026-12-15)\n\n- v4.7 is a **known-broken** 3D renderer build: `matrixCoreEdges` is referenced without a binding. Keep it for traceability, but do not recommend it as a stable visual baseline.\n- v4.8 restores the missing binding and separates version/settings panels. The selected-triangle Memo editor uses an editorial field-note layout.\n- Intermittent drag stutter was also observed without a selection; do not attribute all of it to selection animation. v4.8 caps the largest simulation delta and exposes an optional FPS / >50ms-frame counter, but the root cause needs a real-browser comparison.\n\n### Browse & compare versions
 
 - Versions homepage: https://multitus.github.io/PerSphere/versions/
 - v4.4 (previously observed working on iPhone Safari via Tiiny): https://multitus.github.io/PerSphere/versions/v4.4/
 - v4.5 (static-check candidate): https://multitus.github.io/PerSphere/versions/v4.5/
-- v4.6 (static-check candidate): https://multitus.github.io/PerSphere/versions/v4.6/
+- v4.6 (static-check candidate): https://multitus.github.io/PerSphere/versions/v4.6/\n- v4.7 (known broken, preserved): https://multitus.github.io/PerSphere/versions/v4.7/\n- v4.8 (recovery candidate): https://multitus.github.io/PerSphere/versions/v4.8/
 
 ## Update and release policy
 
