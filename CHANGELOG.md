@@ -1,5 +1,29 @@
 # PerSphere — Change Log
 
+## v4.13 — Orbital Reading Chamber & Intentional Facet Exploration (2026-12-15)
+
+**Status:** JavaScript `node --check` and 13 targeted source assertions pass. The available Chromium browser blocks local file navigation (`ERR_BLOCKED_BY_ADMINISTRATOR`), so actual WebGL rendering and iPhone Safari gestures remain **unverified**.
+
+### Intentional facet interactions
+- Ordinary orbital browsing is now **quiet**: facets do not emit the gold hover outline/brightness until the user explicitly arms triangle exploration.
+- First click on a mother-globe facet, node, or core arms **◇ 三角探索**. A dedicated small toggle can also arm/disarm it. After arming, a later click on a facet opens its existing Memo. All prior satellite/node interaction remains available.
+- Opt-in is a transient UI interaction mode, not persisted as a new user setting, so each new session starts with the quiet default.
+
+### True 3D Thought Dive — not a separate page
+- A sustained satellite hold identifies the actual 3D satellite mesh and calls its world-space position. A smooth camera move approaches and **crosses that location** in the original Three.js scene.
+- Upon entry, the original mother globe fades out and a scene-native satellite interior becomes visible: large gold/ivory inner sphere, spatial mesh lines, orbit rings and **four 3D textured typography planes** (a title plus three distinct reflection prompts) with staggered depths and slight floating motion.
+- Text is drawn as CanvasTexture onto Three.js meshes, with editorial serif typesetting, left alignment and concise line wraps. Unlike the prior full-screen HTML overlay, these elements share the actual WebGL perspective and respond to subtle camera yaw/pitch while dragging with mouse or finger.
+- The only remaining HTML overlay in this mode is a **small navigation/status strip** with accessible Back action. Back/Escape triggers a camera travel back to the original orbital position and perspective.
+- Core and satellite hold remain distinct. No change to browser-local Memo/collection/settings keys, satellite models, zoom safety or the original version archive.
+
+### QA / risks
+- Release is a **candidate**, not a verified final design. Test: first click arms facet hover; silent browsing when unarmed; second facet click opens its Memo; hold satellite transitions without page swap; camera ends inside 3D sphere with readable floating text; drag produces subtle parallax; Back restores main globe on desktop and iPhone.
+- Rendering/perspective and 3D camera entry smoothness require actual device testing. Mobile GPU quality/size may necessitate follow-up tuning.
+- The existing static SATELLITE_DEPTH_NOTES are illustrative questions, not AI inference.
+
+Live site: https://multitus.github.io/PerSphere/
+Archived replay: https://multitus.github.io/PerSphere/versions/v4.13/
+
 ## v4.12 — Thought Dive / Golden Facet Hover (2026-12-15)
 
 **Status:** JavaScript parser check and 12 targeted source assertions passed. Browser testing from the available environment failed at navigation with `ERR_BLOCKED_BY_ADMINISTRATOR`; real desktop and iPhone interaction remain pending.
