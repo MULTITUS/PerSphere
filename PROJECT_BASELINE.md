@@ -11,7 +11,7 @@ PerSphere is a spatial studio for exploring multiple perspectives, thoughts and 
 - Live site: https://multitus.github.io/PerSphere/
 - Repository: https://github.com/MULTITUS/PerSphere
 - GitHub Pages source: `main`, `/(root)`
-- `main` currently contains **v4.10 satellite-safe zoom candidate**. JavaScript and targeted static checks passed; desktop Chrome/iPhone Safari interaction still requires user acceptance.nk candidate**. It retains the v4.8 renderer recovery and replaces the mint/cyan selection and saved-Memo triangle fill with restrained golden transparency. Actual WebGL visuals still require user acceptance.
+- `main` currently contains **v4.11 Interactive Depth candidate**. Static/JavaScript checks passed; desktop Chrome and iPhone Safari hover/hold behavior still require acceptance.
 - Main code file: `index.html`
 - In-app release timeline: **◷ 版本** now opens its own independent version drawer, separate from the parameter-tuning panel; metadata is in `versions/manifest.json`, with release-specific Memo, known-failure flags and acceptance status. Each playable version is archived under `versions/vX.Y/index.html`.
 - CHANGELOG: `CHANGELOG.md`
@@ -25,7 +25,9 @@ PerSphere is a spatial studio for exploring multiple perspectives, thoughts and 
 
 | v4.7 timeline & stable-focus candidate | `milestone/v4.7-timeline-focus-candidate` | See branch head / CHANGELOG | Static checks passed; new iPhone/WebGL rendering and satellite focus ease pending real-device acceptance. |
 
-| v4.8 render recovery, standalone history & editorial Memo candidate | `milestone/v4.8-renderer-recovery-candidate` | See branch head / CHANGELOG | Proven `matrixCoreEdges` crash fixed statically. Safari/WebGL, native device, jitter and controls still pending live validation. |\n\n| v4.9 Gold Ink / quiet triangular focus candidate | `milestone/v4.9-gold-ink-candidate` | See branch head / CHANGELOG | Syntax and targeted static checks passed; saved-Memo look and real GPU/WebGL rendering still require acceptance. |\n\n| v4.10 satellite-safe zoom / facet picking candidate | `milestone/v4.10-satellite-safe-zoom-candidate` | See branch head / CHANGELOG | 14 source checks and syntax check passed; browser/WebGL verification pending. |\n\n**Do not edit milestone branches.** Preserve their original commit refs. For recovery, restore the relevant `index.html` from the checkpoint to `main` through an explicit reviewed change. A commit SHA is the definitive version reference.
+| v4.8 render recovery, standalone history & editorial Memo candidate | `milestone/v4.8-renderer-recovery-candidate` | See branch head / CHANGELOG | Proven `matrixCoreEdges` crash fixed statically. Safari/WebGL, native device, jitter and controls still pending live validation. |\n\n| v4.9 Gold Ink / quiet triangular focus candidate | `milestone/v4.9-gold-ink-candidate` | See branch head / CHANGELOG | Syntax and targeted static checks passed; saved-Memo look and real GPU/WebGL rendering still require acceptance. |\n\n| v4.10 satellite-safe zoom / facet picking candidate | `milestone/v4.10-satellite-safe-zoom-candidate` | See branch head / CHANGELOG | 14 source checks and syntax check passed; browser/WebGL verification pending. |\n\n| v4.11 responsive hover + continuous hold portal | `milestone/v4.11-interactive-depth-candidate` | See branch head / CHANGELOG | Source/JS checks passed; hover/touch and deep-dive real-device behavior pending. |
+
+**Do not edit milestone branches.** Preserve their original commit refs. For recovery, restore the relevant `index.html` from the checkpoint to `main` through an explicit reviewed change. A commit SHA is the definitive version reference.
 
 ## Accepted v4.6 requirements (to validate)
 
@@ -67,12 +69,22 @@ The user should never be asked to manually download and re-upload new app files 
 - Semi-transparent visible triangles from any shell must be pickable (not blocked by the former depth-tier or face-normal filters). Memo functionality remains attached to the same per-facet storage key.
 - v4.10 static validation passed. No claim that the live visual/gesture behavior has been accepted until Chrome/Safari is tested.
 
+### Gesture & visual interaction direction (2026-12-15)
+
+- Hover on desktop: a selectable **3D object itself** grows only slightly and brightens softly. Avoid new neon rings or opaque cyan/green face overlays; preserve v4.9 Gold Ink.
+- Mobile: there is no hover. Provide instant feedback on finger contact, with a compact golden progress cue for press-and-hold. Keep taps, one-finger rotation and pinch distinguishable.
+- Globe holding: pressing the globe starts a **visible charge at once** with no fixed 800ms wait. Releasing before 100%, starting a drag or beginning pinch cancels. Entering the core should be explicit, not a side effect of ordinary wheel zoom.
+- Once hold progress reaches **100%**, begin the camera transition **on that frame** (v4.11 hold-triggered 0.72s ease-out camera travel; no additional wait). Do not describe travel itself as instantaneous.
+- Within the core, press-and-hold triggers reverse. Entry and return charge effects are independently configurable to **expand** or **contract**; default entry expand, return contract. Persist them in JSON.
+- v4.11 replaces the legacy wait/charge logic. The live scene and Safari responsiveness are **not yet tested** by an interactive browser; accept only after user confirms.
+
 ### Browse & compare versions
 
 - Versions homepage: https://multitus.github.io/PerSphere/versions/
 - v4.4 (previously observed working on iPhone Safari via Tiiny): https://multitus.github.io/PerSphere/versions/v4.4/
 - v4.5 (static-check candidate): https://multitus.github.io/PerSphere/versions/v4.5/
 - v4.6 (static-check candidate): https://multitus.github.io/PerSphere/versions/v4.6/\n- v4.7 (known broken, preserved): https://multitus.github.io/PerSphere/versions/v4.7/\n- v4.8 (recovery candidate): https://multitus.github.io/PerSphere/versions/v4.8/\n- v4.9 (Gold Ink / visual candidate): https://multitus.github.io/PerSphere/versions/v4.9/\n- v4.10 (satellite-safe zoom / facet-picking candidate): https://multitus.github.io/PerSphere/versions/v4.10/
+- v4.11 (responsive hover + continuous portals candidate): https://multitus.github.io/PerSphere/versions/v4.11/
 
 ## Update and release policy
 
