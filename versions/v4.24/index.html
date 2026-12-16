@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 129349)
-Total output lines: 9799
-
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PerSphere · v4.24 | Thought Orbit</title><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"><style>
 @import "https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap";@import "https://fonts.googleapis.com/icon?family=Material+Icons";
 
@@ -5448,7 +5445,796 @@ function PerspectiveSphereWidget() {
     if (cfg.mobileIdleTextEnabled != null) setMobileIdleTextEnabled(Boolean(cfg.mobileIdleTextEnabled));
     if (["editorial","classic"].includes(cfg.mobileNavStyle)) setMobileNavStyle(cfg.mobileNavStyle);
     if (cfg.editorialTextLeft != null) setEditorialTextLeft(THREE.MathUtils.clamp(Number(cfg.editorialTextLeft),12,64));
-    if (cfg.editorialTextBo…9349 tokens truncated…olor:baseColor,transparent:true,opacity:0.82,depthWrite:false,depthTest:true}));
+    if (cfg.editorialTextBottom != null) setEditorialTextBottom(THREE.MathUtils.clamp(Number(cfg.editorialTextBottom),25,170));
+    if (cfg.editorialTextWidth != null) setEditorialTextWidth(THREE.MathUtils.clamp(Number(cfg.editorialTextWidth),60,95));
+    if (cfg.editorialTextHeight != null) setEditorialTextHeight(THREE.MathUtils.clamp(Number(cfg.editorialTextHeight),20,70));
+    if (cfg.editorialTitleScale != null) setEditorialTitleScale(THREE.MathUtils.clamp(Number(cfg.editorialTitleScale),65,145));
+    if (cfg.editorialBodyScale != null) setEditorialBodyScale(THREE.MathUtils.clamp(Number(cfg.editorialBodyScale),70,140));
+    if (cfg.editorialVeilOpacity != null) setEditorialVeilOpacity(THREE.MathUtils.clamp(Number(cfg.editorialVeilOpacity),0,100));
+    if (cfg.editorialVeilAngle != null) setEditorialVeilAngle(THREE.MathUtils.clamp(Number(cfg.editorialVeilAngle),0,85));
+    if (cfg.editorialVeilReach != null) setEditorialVeilReach(THREE.MathUtils.clamp(Number(cfg.editorialVeilReach),35,100));
+    if (cfg.editorialPaperGrain != null) setEditorialPaperGrain(THREE.MathUtils.clamp(Number(cfg.editorialPaperGrain),0,25));
+    if (["ivory","paperwhite","mist"].includes(cfg.editorialPaperTone)) setEditorialPaperTone(cfg.editorialPaperTone);
+    if (cfg.audioEnabled != null) setAudioEnabled(Boolean(cfg.audioEnabled));
+  };
+  const exportUserThoughts = () => {
+    const data={schema:"persphere-thoughts-v1",exportedAt:new Date().toISOString(),satelliteIds:archivedSatellites.map(c=>c.uid),facetMemos,legacyCollections,p422Saved,p422FacetArchives,p422ViewedIds,p422ViewedDimEnabled,p422ViewedOpacity,p422EventDraft:p422Event,p422CurrentRun:p422Run};
+    const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+    const a=document.createElement("a");a.href=url;a.download="PerSphere_MyThoughts_Backup.json";a.click();URL.revokeObjectURL(url);
+  };
+  const importUserThoughts = (file) => {
+    if(!file) return;
+    const reader=new FileReader();
+    reader.onload=()=>{
+      try {
+        const data=JSON.parse(String(reader.result || ""));
+        if(data.schema!=="persphere-thoughts-v1") throw new Error("不是 PerSphere 思維資料檔");
+        if(typeof data.p422EventDraft==="string")setP422Event(data.p422EventDraft.slice(0,1800));
+        if(data.p422CurrentRun&&Array.isArray(data.p422CurrentRun.cards)&&data.p422CurrentRun.cards.length===13&&typeof data.p422CurrentRun.event==="string"){
+          try{const run={...data.p422CurrentRun,cards:validate422(data.p422CurrentRun.cards).map((card,i)=>({...card,...data.p422CurrentRun.cards[i],index422:i,generated422:true,kind:"satellite",kindLabel:"思維衛星",layerIdx:0,harmonic:[330,440,550]}))};p422RunRef.current=run;setP422Run(run);}catch{}
+        }
+        const satIds=Array.isArray(data.satelliteIds) ? data.satelliteIds.filter(id=>SATELLITE_UIDS.has(id)) : [];
+        const legacy=Array.isArray(data.legacyCollections) ? data.legacyCollections.filter(id=>typeof id==="string") : [];
+        const incoming={};
+        if(data.facetMemos && typeof data.facetMemos==="object"){
+          for(const [key,record] of Object.entries(data.facetMemos)){
+            if(!/^facet:s\d+:v[\d-]+$/.test(key)) continue;
+            if(typeof record?.text!=="string" || !record.text.trim()) continue;
+            incoming[key]={text:record.text.slice(0,1200),updatedAt:record.updatedAt || null,geometryVersion:record.geometryVersion || "origami-oc37"};
+          }
+        }
+        setCollectedIds(prev=>[...new Set([...prev,...satIds,...legacy])]);
+        if(Array.isArray(data.p422ViewedIds))setP422ViewedIds(prev=>[...new Set([...prev,...data.p422ViewedIds.filter(id=>typeof id==="string").slice(0,1000)])]);
+        if(typeof data.p422ViewedDimEnabled==="boolean")setP422ViewedDimEnabled(data.p422ViewedDimEnabled);
+        if(Number.isFinite(Number(data.p422ViewedOpacity)))setP422ViewedOpacity(THREE.MathUtils.clamp(Number(data.p422ViewedOpacity),0,100));
+        setFacetMemos(prev=>({...prev,...incoming}));
+        if(data.p422FacetArchives&&typeof data.p422FacetArchives==="object")setP422FacetArchives(prev=>{
+          const merged={...prev};
+          for(const [key,record] of Object.entries(data.p422FacetArchives)){
+            if(!/^facet:s\d+:v[\d-]+$/.test(key)||!Array.isArray(record?.cards)||record.cards.length!==13||typeof record.event!=="string")continue;
+            try{merged[key]={id:String(record.id||crypto.randomUUID()),createdAt:new Date(record.createdAt).toISOString(),event:record.event.slice(0,1800),cards:validate422(record.cards).map((card,i)=>({...card,...record.cards[i],index422:i,generated422:true,kind:"satellite",kindLabel:"思維衛星",layerIdx:0,harmonic:[330,440,550]})),favourites:Array.isArray(record.favourites)?record.favourites.slice(0,13):[]};}catch{}
+          }
+          return merged;
+        });
+        if(Array.isArray(data.p422Saved))setP422Saved(prev=>{
+          const merged=new Map(prev.map(card=>[card.uid,card]));
+          for(const item of data.p422Saved.slice(0,250)){
+            if(typeof item?.uid!=="string"||!item.uid.startsWith("P422-")||typeof item.title!=="string"||typeof item.body!=="string")continue;
+            merged.set(item.uid,{uid:item.uid,generated422:true,title:item.title.slice(0,48),body:item.body.slice(0,520),
+              deeper:String(item.deeper||"").slice(0,520),event422:String(item.event422||"").slice(0,1800),layerIdx:0,kindLabel:"思維紀錄"});
+          }
+          return [...merged.values()];
+        });
+        setContentImportNotice(`已合併 ${satIds.length} 顆衛星、${Object.keys(incoming).length} 則 Memo；原紀錄未清除。`);
+      } catch(e) { setContentImportNotice(`匯入失敗：${e?.message || String(e)}`); }
+    };
+    reader.readAsText(file);
+  };
+  const saveCurrentSettings = () => {
+    const payload = collectSettings();
+    const raw = JSON.stringify(payload, null, 2);
+    setSavedSettingsText(raw);
+    try { window.localStorage.setItem(OC_SETTINGS_STORAGE_KEY, raw); } catch {}
+  };
+  const loadSavedSettings = () => {
+    try {
+      const raw = window.localStorage.getItem(OC_SETTINGS_STORAGE_KEY);
+      if (raw) {
+        setSavedSettingsText(raw);
+        applySettings(JSON.parse(raw));
+      }
+    } catch {}
+  };
+  const exportSettingsFile = () => {
+    const raw = JSON.stringify(collectSettings(), null, 2);
+    setSavedSettingsText(raw);
+    const blob = new Blob([raw], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "PerSphere_OC_settings_oc420.json"; a.click();
+    URL.revokeObjectURL(url);
+  };
+  const importSettingsFile = (file) => {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const raw = String(reader.result || "");
+        setSavedSettingsText(raw);
+        applySettings(JSON.parse(raw));
+      } catch (err) { console.error(err); }
+    };
+    reader.readAsText(file);
+  };
+
+  const jumpToDepthTier = (tier) => {
+    const clamped = tier >= 1.5 ? 3 : 0;
+    // Always write the camera target, not just a visual tab. Stay in the selected tier.
+    // The normal far-view zoom is permitted down to 2.75R; depth traversal is explicit.
+    if (clamped === 0 && farZoom < 2.75) {setFarZoom(2.75);paramsRef.current.farZoom=2.75;}
+    // Entering the core explicitly retires an outer satellite focus so the
+    // satellite-safe far-view guard never fights a deliberate scene switch.
+    if (clamped === 3 && focusTargetRef.current.kind === "satellite" && focusTargetRef.current.satelliteSpace === "outer") {
+      focusTargetRef.current.active = false;
+      focusTargetRef.current.kind = null;
+      paramsRef.current.satelliteZoomFloor = 2.75;
+      setActiveCard(null); setActiveMemoKey(null);
+    }
+    depthTargetRef.current = clamped;
+    setViewTierTarget(clamped);
+    soundRef.current?.unlock();
+    soundRef.current?.playLayerCrossing(clamped, clamped > hudState.layerIdx);
+  };
+  const writeMobileZoom = (requested, core = depthTargetRef.current >= 1.5) => {
+    const ceiling = Math.max(2.75, Number(paramsRef.current.mobileFarLimit) || 9.90);
+    const satSafeFloor = focusTargetRef.current.active && focusTargetRef.current.kind === "satellite" && focusTargetRef.current.satelliteSpace === "outer"
+      ? Math.max(2.75,paramsRef.current.satelliteZoomFloor || 2.75) : 2.75;
+    const value = core
+      ? THREE.MathUtils.clamp(Number(requested),settings419Ref.current.coreNear,settings419Ref.current.coreFar)
+      : THREE.MathUtils.clamp(Number(requested),Math.min(Math.max(satSafeFloor,paramsRef.current.farZoomRange.min),ceiling),ceiling);
+    if (core) { paramsRef.current.mobileInnerR = value; setMobileInnerR(value); }
+    else { paramsRef.current.mobileOuterR = value; setMobileOuterR(value); }
+    return value;
+  };
+  const selectMobileCamera = (preset) => {
+    // Every camera preset updates the same state read by wheel, pinch and the render loop.
+    if (preset === 'inner') {
+      writeMobileZoom(paramsRef.current.mobileInnerR,true);
+      jumpToDepthTier(3);
+    } else {
+      if(depthTargetRef.current<1.5 || preset==='mid')writeMobileZoom(preset==='mid'?mobileMidPreset:mobileFarLimit,false);
+      jumpToDepthTier(0);
+    }
+  };
+  useEffect(() => {
+    try {
+      const raw = typeof window !== "undefined" ? window.localStorage.getItem(OC_SETTINGS_STORAGE_KEY) : null;
+      if (raw) setSavedSettingsText(raw);
+    } catch {}
+  }, []);
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onChange = (e) => setIsPlaying(!e.matches);
+    mq.addEventListener?.("change", onChange);
+    return () => mq.removeEventListener?.("change", onChange);
+  }, []);
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const sound = new OrigamiSoundEngine();
+    soundRef.current = sound;
+    sound.syncState(paramsRef.current.audioEnabled, isPlayingRef.current);
+    const scene = new THREE.Scene();
+    scene.background = createCycloramaTexture();
+    scene.fog = new THREE.FogExp2(16317180, 0.045);
+    const initW = canvas.clientWidth || 640;
+    const initH = canvas.clientHeight || initW * 0.5625;
+    const camera = new THREE.PerspectiveCamera(42, initW / initH, 0.02, 100);
+    const isPortraitMobile = paramsRef.current.mobileCameraActive;
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+    const nativeDpr = Math.min(window.devicePixelRatio || 1, 2.25);
+    const pixelRatioForMode = (mode) => Math.min(nativeDpr,
+      mode === "balanced" ? 1.18 : mode === "quality" ? 1.75 : 1.45);
+    let currentDpr = isPortraitMobile ? pixelRatioForMode(paramsRef.current.mobileQuality) : Math.min(nativeDpr,2);
+    renderer.setPixelRatio(currentDpr);
+    renderer.setSize(initW, initH, false);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.LinearToneMapping;
+    const hemiLight = new THREE.HemisphereLight(16777215, 13358561, 1.35);
+    scene.add(hemiLight);
+    const keyLight = new THREE.DirectionalLight(16777215, 1.65);
+    keyLight.position.set(4.5, 8, 6.5);
+    scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(14742270, 0.85);
+    rimLight.position.set(-5, -3.5, -4.5);
+    scene.add(rimLight);
+    const corePointLight = new THREE.PointLight(16498468, 2.2, 8);
+    scene.add(corePointLight);
+    const floorRingGeo = new THREE.RingGeometry(1.15, 1.85, 64);
+    const floorRingMat = new THREE.MeshBasicMaterial({
+      color: 14870768,
+      transparent: true,
+      opacity: 0,
+      side: THREE.DoubleSide,
+      depthWrite:false
+    });
+    const floorRing = new THREE.Mesh(floorRingGeo, floorRingMat);
+    floorRing.rotation.x = -Math.PI / 2;
+    floorRing.position.y = -1.65;
+    scene.add(floorRing);
+    const modelGroup = new THREE.Group();
+    scene.add(modelGroup);
+    // Drag directly rotates the mother frame. The network and particle frames
+    // chase its quaternion with distance-dependent gravitational damping.
+    const motherFrame = new THREE.Group();
+    const networkFrame = new THREE.Group();
+    const particleFrame = new THREE.Group();
+    const farNetworkFrame = new THREE.Group();
+    const farParticleFrame = new THREE.Group();
+    [motherFrame, networkFrame, particleFrame, farNetworkFrame, farParticleFrame].forEach(g => modelGroup.add(g));
+    const coreGroup = new THREE.Group();
+    motherFrame.add(coreGroup);
+    const coreGeo = new THREE.IcosahedronGeometry(0.36, 2);
+    const coreMat = new THREE.MeshStandardMaterial({
+      color: 16708551,
+      emissive: 16096779,
+      emissiveIntensity: 1.15,
+      roughness: 0.35,
+      metalness: 0
+    });
+    const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+    coreGroup.add(coreMesh);
+    const coreWireGeo = new THREE.IcosahedronGeometry(0.42, 1);
+    const coreWireMat = new THREE.MeshBasicMaterial({
+      color: 14251782,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.55
+    });
+    const coreWire = new THREE.Mesh(coreWireGeo, coreWireMat);
+    coreGroup.add(coreWire);
+    const haloSpriteMat = new THREE.SpriteMaterial({
+      map: createSoftHaloTexture(),
+      color: 16777215,
+      transparent: true,
+      opacity: 0.85,
+      blending: THREE.NormalBlending,
+      depthWrite: false
+    });
+    const haloSprite = new THREE.Sprite(haloSpriteMat);
+    haloSprite.scale.set(2.35, 2.35, 1);
+    coreGroup.add(haloSprite);
+    const SHELL_COUNT = 3;
+    const baseIco = new THREE.IcosahedronGeometry(1, 1);
+    const nonIndexedIco = baseIco.toNonIndexed();
+    const posAttr = nonIndexedIco.getAttribute("position");
+    const triCount = posAttr.count / 3;
+    const uniqueVerts = [];
+    const vertMap = /* @__PURE__ */ new Map();
+    const edgeSet = /* @__PURE__ */ new Set();
+    const edgePairs = [];
+    const triIndices = [];
+    const getVertIdx = (v) => {
+      const key = `${v.x.toFixed(3)},${v.y.toFixed(3)},${v.z.toFixed(3)}`;
+      const existing = vertMap.get(key);
+      if (existing !== void 0) return existing;
+      const idx = uniqueVerts.length;
+      uniqueVerts.push(v.clone().normalize());
+      vertMap.set(key, idx);
+      return idx;
+    };
+    for (let t = 0; t < triCount; t++) {
+      const v0 = new THREE.Vector3().fromBufferAttribute(posAttr, t * 3);
+      const v1 = new THREE.Vector3().fromBufferAttribute(posAttr, t * 3 + 1);
+      const v2 = new THREE.Vector3().fromBufferAttribute(posAttr, t * 3 + 2);
+      const i0 = getVertIdx(v0);
+      const i1 = getVertIdx(v1);
+      const i2 = getVertIdx(v2);
+      triIndices.push([i0, i1, i2]);
+      const pairs = [
+        [i0, i1],
+        [i1, i2],
+        [i2, i0]
+      ];
+      for (const [a, b] of pairs) {
+        const ek = a < b ? `${a}-${b}` : `${b}-${a}`;
+        if (!edgeSet.has(ek)) {
+          edgeSet.add(ek);
+          edgePairs.push([a, b]);
+        }
+      }
+    }
+    const vertexBases = uniqueVerts.map((n, idx) => {
+      const refUp = Math.abs(n.y) < 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0);
+      const tangentU = new THREE.Vector3().crossVectors(refUp, n).normalize();
+      const tangentV = new THREE.Vector3().crossVectors(n, tangentU).normalize();
+      return {
+        normal: n.clone(),
+        tangentU,
+        tangentV,
+        freqA: 0.73 + idx * 7 % 11 * 0.061,
+        freqB: 0.59 + idx * 13 % 9 * 0.073,
+        freqR: 0.87 + idx * 5 % 13 * 0.047,
+        phaseA: idx * 1.6180339,
+        phaseB: idx * 2.4142135,
+        phaseR: idx * 0.8660254
+      };
+    });
+    const facetCardAssignments = /* @__PURE__ */ new Map();
+    const nodeCardAssignments = /* @__PURE__ */ new Map();
+    const particleCardAssignments = /* @__PURE__ */ new Map();
+    const coreCardPool = [];
+    const facetCards = DISTRIBUTED_THOUGHT_CARDS.filter((c) => c.kind === "facet");
+    const nodeCards = DISTRIBUTED_THOUGHT_CARDS.filter((c) => c.kind === "node");
+    const particleCards = DISTRIBUTED_THOUGHT_CARDS.filter((c) => c.kind === "particle");
+    DISTRIBUTED_THOUGHT_CARDS.filter((c) => c.kind === "core").forEach(
+      (c) => coreCardPool.push(c)
+    );
+    facetCards.forEach((card, idx) => {
+      const s = idx % SHELL_COUNT;
+      const f = (idx * 17 + 5) % triCount;
+      facetCardAssignments.set(`${s}-${f}`, card);
+    });
+    nodeCards.forEach((card, idx) => {
+      const s = idx % SHELL_COUNT;
+      const v = (idx * 11 + 3) % uniqueVerts.length;
+      nodeCardAssignments.set(`${s}-${v}`, card);
+    });
+    const nodeSphereGeo = new THREE.OctahedronGeometry(0.036, 0);
+    const shellBaseRadii = [1.05, 1.38, 1.76];
+    // Gold-ink Memo seal: thin antique-gold ring and a small four-point star.
+    // No solid dark editor icon; saved notes remain readable without repainting
+    // the entire transparent triangular pane in a turquoise accent colour.
+    const memoCanvas = document.createElement("canvas");
+    memoCanvas.width = memoCanvas.height = 128;
+    const memoCtx = memoCanvas.getContext("2d");
+    memoCtx.clearRect(0, 0, 128, 128);
+    memoCtx.beginPath(); memoCtx.arc(64, 64, 42, 0, 2*Math.PI);
+    memoCtx.fillStyle = "rgba(250,248,240,0.87)"; memoCtx.fill();
+    memoCtx.strokeStyle = "rgba(176,143,92,0.88)"; memoCtx.lineWidth = 3.5; memoCtx.stroke();
+    memoCtx.fillStyle = "rgba(166,133,80,0.92)";
+    memoCtx.beginPath();
+    memoCtx.moveTo(64,42); memoCtx.lineTo(70,58); memoCtx.lineTo(86,64);
+    memoCtx.lineTo(70,70); memoCtx.lineTo(64,86); memoCtx.lineTo(58,70);
+    memoCtx.lineTo(42,64); memoCtx.lineTo(58,58); memoCtx.closePath(); memoCtx.fill();
+    memoCtx.beginPath(); memoCtx.arc(64,64,4,0,2*Math.PI);
+    memoCtx.fillStyle = "rgba(255,252,240,0.98)"; memoCtx.fill();
+    const memoStampTexture = new THREE.CanvasTexture(memoCanvas);
+    memoStampTexture.colorSpace = THREE.SRGBColorSpace;
+    function memoDateLabel(timestamp) {
+      if (!timestamp) return "";
+      const date = new Date(timestamp);
+      if (!Number.isFinite(date.getTime())) return "";
+      const [year,month,day] = [date.getFullYear(),date.getMonth()+1,date.getDate()];
+      return [year,month,day].map(part=>String(part).padStart(2,"0")).join(".");
+    }
+
+    const dateFamilies={serif:'"Source Serif 4",Georgia,serif',hand:'Lora,Georgia,serif',sans:'Inter,Arial,sans-serif'};
+    const dateAtlasSize=768;
+    function createMemoDateTexture(label,font,cover) {
+      const dateCanvas=document.createElement("canvas");
+      dateCanvas.width=dateAtlasSize;
+      dateCanvas.height=cover?dateAtlasSize:192;
+      const ink=dateCanvas.getContext("2d");
+      const family=dateFamilies[font];
+      const texture=new THREE.CanvasTexture(dateCanvas);
+      texture.colorSpace=THREE.SRGBColorSpace;
+      const [year,month,day]=label.split(".");
+      function draw(){
+        if(texture.userData.disposed)return;
+        ink.clearRect(0,0,dateCanvas.width,dateCanvas.height);
+        ink.fillStyle="#59472e";
+        ink.strokeStyle="#786044";
+        ink.textAlign="left";
+        ink.textBaseline="alphabetic";
+        if(!month || !day){
+          ink.globalAlpha=.78;
+          ink.fillRect(71,91,626,7);
+          ink.globalAlpha=1;
+        }else if(cover){
+          ink.textAlign="center";
+          ink.font='500 92px '+family;
+          ink.letterSpacing="8px";
+          ink.fillText(year,384,354,260);
+          ink.font='400 168px '+family;
+          ink.letterSpacing="3px";
+          ink.fillText(month+" / "+day,384,533,570);
+          ink.lineWidth=4;
+          ink.beginPath();ink.moveTo(299,573);ink.lineTo(469,573);ink.stroke();
+        }else{
+          ink.font='500 83px '+family;
+          ink.letterSpacing="2px";
+          ink.fillText(year,10,130,210);
+          ink.font='400 132px '+family;
+          ink.letterSpacing="3px";
+          ink.fillText(month,252,141,196);
+          ink.fillText(day,522,141,196);
+          ink.lineWidth=3.5;
+          ink.beginPath();ink.moveTo(505,35);ink.lineTo(455,151);ink.stroke();
+        }
+        texture.needsUpdate=true;
+      }
+      draw();
+      if(month && document.fonts){
+        document.fonts.load('500 83px '+family,"0123456789").then(draw).catch(()=>{});
+      }
+      return texture;
+    }
+    const dateWorldCamera=new THREE.Vector3();
+    const dateEdgeVector=new THREE.Vector3(),dateUp=new THREE.Vector3(),dateNormal=new THREE.Vector3();
+    const dateCameraVector=new THREE.Vector3(),dateBasis=new THREE.Matrix4();
+    const dateCenter=new THREE.Vector3(),dateVertex=new THREE.Vector3();
+    const dateTextures=new Map();
+    const dateCandidates=[];
+    const dateProjection = new THREE.Vector3();
+    function spaceDateLabels(){
+      if(dateCandidates.length<2)return;
+      const occupied=new Set();
+      const width=canvas.clientWidth,height=canvas.clientHeight;
+      camera.updateMatrixWorld();
+      dateCandidates.sort((a,b)=>a.order-b.order);
+      for(const entry of dateCandidates){
+        const {stamp,font,selected}=entry;
+        stamp.getWorldPosition(dateProjection);
+        dateProjection.project(camera);
+        if(dateProjection.z< -1 || dateProjection.z>1 || Math.abs(dateProjection.x)>1.2 || Math.abs(dateProjection.y)>1.2)continue;
+        const x=(1+dateProjection.x)*width*.5,y=(1-dateProjection.y)*height*.5;
+        const halfWidth=Math.min(32,Math.max(10,entry.projected*.25));
+        const left=Math.floor((x-halfWidth)/32),right=Math.floor((x+halfWidth)/32);
+        const top=Math.floor((y-7)/22),bottom=Math.floor((y+7)/22);
+        const cells=[];
+        for(let row=top;row<=bottom;row++)for(let col=left;col<=right;col++)cells.push(row*2048+col);
+        if(!selected && cells.some(cell=>occupied.has(cell))){
+          stamp.material.map=memoMarkTexture("—",font,false);
+          stamp.scale.x*=.29;
+          stamp.scale.y*=.58;
+          stamp.material.opacity*=.68;
+        }else cells.forEach(cell=>occupied.add(cell));
+      }
+    }
+    function memoMarkTexture(label,font,cover){
+      const key=font+"|"+(cover?"cover":"corner")+"|"+label;
+      if(!dateTextures.has(key))dateTextures.set(key,createMemoDateTexture(label,font,cover));
+      return dateTextures.get(key);
+    }
+    const thoughtShells = [];
+    coreMesh.userData = { interactKind: "core", label: "奇點核心 · 本源光核" };
+    coreWire.userData = { interactKind: "core", label: "奇點核心 · 經緯拓撲" };
+    for (let s = 0; s < SHELL_COUNT; s++) {
+      const shellGroup = new THREE.Group();
+      motherFrame.add(shellGroup);
+      const nodeNetworkGroup = new THREE.Group();
+      networkFrame.add(nodeNetworkGroup);
+      const baseRadius = shellBaseRadii[s];
+      const deformedVerts = uniqueVerts.map(
+        (v) => v.clone().multiplyScalar(baseRadius)
+      );
+      const facets = [];
+      const reservedDateEdges=new Set();
+      for (let t = 0; t < triCount; t++) {
+        const [i0, i1, i2] = triIndices[t];
+        const triGeo = new THREE.BufferGeometry();
+        const vertsArr = new Float32Array(9);
+        triGeo.setAttribute("position", new THREE.BufferAttribute(vertsArr, 3));
+        const isGoldAccent = (t + s * 3) % 5 === 0 || t % 7 === 1;
+        const assignedCard = facetCardAssignments.get(`${s}-${t}`) ?? null;
+        const triMat = new THREE.MeshStandardMaterial({
+          color: isGoldAccent ? 15381256 : 15857145,
+          emissive: assignedCard ? 165063 : isGoldAccent ? 11817737 : 9741240,
+          emissiveIntensity: assignedCard ? 0.34 : 0.14,
+          roughness: 0.85,
+          metalness: 0,
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.9, depthWrite:false, forceSinglePass:true
+        });
+        const triMesh = new THREE.Mesh(triGeo, triMat);
+        const memoKey = `facet:s${s}:v${[i0,i1,i2].slice().sort((a,b)=>a-b).join("-")}`;
+        triMesh.userData = {
+          memoKey,
+          interactKind: "facet",
+          shellIdx: s,
+          facetIdx: t,
+          card: assignedCard,
+          label: assignedCard ? `三角面 #${t + 1} · 夾帶思維訊息` : `動態三角面 #${t + 1}（AB/BC/AC 協同變形）`
+        };
+        shellGroup.add(triMesh);
+        const memoStamp = new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({
+          map: memoStampTexture, transparent: true, depthWrite: false,
+          depthTest: true, opacity: 1, toneMapped: false
+        }));
+        memoStamp.visible = false;
+        memoStamp.scale.set(0.14, 0.14, 1);
+        memoStamp.renderOrder = 8;
+        shellGroup.add(memoStamp);
+        const memoCoverGeo=new THREE.BufferGeometry();
+        memoCoverGeo.setAttribute("position",new THREE.BufferAttribute(new Float32Array(9),3));
+        memoCoverGeo.setAttribute("uv",new THREE.Float32BufferAttribute([.04,.08,.96,.08,.5,.94],2));
+        const memoCover=new THREE.Mesh(memoCoverGeo,memoStamp.material.clone());
+        memoCover.renderOrder=8;
+        memoCover.frustumCulled=false;
+        memoCover.visible=false;
+        shellGroup.add(memoCover);
+        const dateEdges=[[0,1,2],[1,2,0],[2,0,1]];
+        const indices=[i0,i1,i2];
+        const edgeName=([a,b])=>[indices[a],indices[b]].sort((a,b)=>a-b).join("-");
+        const edgeOrder=[0,1,2].map(k=>dateEdges[(t+k)%3]);
+        const dateEdge=edgeOrder.find(edge=>!reservedDateEdges.has(edgeName(edge)))||edgeOrder[0];
+        reservedDateEdges.add(edgeName(dateEdge));
+        facets.push({
+          memoStamp, memoCover, dateEdge,
+          mesh: triMesh,
+          geo: triGeo,
+          mat: triMat,
+          vIdx: [i0, i1, i2],
+          memoKey,
+          phase: t * 0.37 + s * 1.1,
+          isGoldAccent,
+          shellIdx: s,
+          facetIdx: t,
+          card: assignedCard,
+          pulseHighlight: 0,
+          focusBlend: 0
+        });
+      }
+      const linePositions = new Float32Array(edgePairs.length * 6);
+      const latticeGeo = new THREE.BufferGeometry();
+      latticeGeo.setAttribute(
+        "position",
+        new THREE.BufferAttribute(linePositions, 3)
+      );
+      const latticeMat = new THREE.LineBasicMaterial({
+        color: 14251782,
+        transparent: true,
+        opacity: 0.78
+      });
+      const latticeMesh = new THREE.LineSegments(latticeGeo, latticeMat);
+      nodeNetworkGroup.add(latticeMesh);
+      const nodeMeshes = [];
+      for (let vi = 0; vi < uniqueVerts.length; vi++) {
+        const assignedNodeCard = nodeCardAssignments.get(`${s}-${vi}`) ?? null;
+        const nodeMat = new THREE.MeshStandardMaterial({
+          color: assignedNodeCard ? 3718648 : 16096779,
+          emissive: assignedNodeCard ? 165063 : 14251782,
+          emissiveIntensity: assignedNodeCard ? 0.65 : 0.35,
+          roughness: 0.55,
+          metalness: 0,
+          transparent: true,
+          opacity: 0.96
+        });
+        const nm = new THREE.Mesh(nodeSphereGeo, nodeMat);
+        nm.position.copy(deformedVerts[vi]);
+        nm.userData = {
+          interactKind: "node",
+          shellIdx: s,
+          nodeIdx: vi,
+          card: assignedNodeCard,
+          label: assignedNodeCard ? `神經節點 #${vi + 1} · 夾帶思維訊息` : `星網節點 #${vi + 1}`
+        };
+        nodeNetworkGroup.add(nm);
+        nodeMeshes.push(nm);
+      }
+      thoughtShells.push({
+        group: shellGroup,
+        netGroup: nodeNetworkGroup,
+        baseRadius,
+        facets,
+        deformedVerts,
+        focusOffsets: uniqueVerts.map(() => new THREE.Vector3()),
+        latticeMesh,
+        latticeGeo,
+        latticeMat,
+        nodeMeshes,
+        shellIndex: s
+      });
+    }
+    const PARTICLE_COUNT = 260;
+    const particleGroup = new THREE.Group();
+    particleFrame.add(particleGroup);
+    const pPositions = new Float32Array(PARTICLE_COUNT * 3);
+    const pBaseSpherical = [];
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      const u = i * 0.61803398875 % 1;
+      const v = (i * 0.38196601125 + 0.17) % 1;
+      const theta2 = u * Math.PI * 2;
+      const phi2 = Math.acos(2 * v - 1);
+      const r = 0.58 + i * 19 % 37 * 0.042;
+      pBaseSpherical.push({
+        r,
+        theta: theta2,
+        phi: phi2,
+        speed: 0.25 + i * 13 % 11 * 0.03
+      });
+      pPositions[i * 3 + 0] = r * Math.sin(phi2) * Math.cos(theta2);
+      pPositions[i * 3 + 1] = r * Math.cos(phi2);
+      pPositions[i * 3 + 2] = r * Math.sin(phi2) * Math.sin(theta2);
+    }
+    const particleGeo = new THREE.BufferGeometry();
+    particleGeo.setAttribute(
+      "position",
+      new THREE.BufferAttribute(pPositions, 3)
+    );
+    const particleMat = new THREE.PointsMaterial({
+      color: 14251782,
+      size: 0.038,
+      transparent: true,
+      opacity: 0.78,
+      sizeAttenuation: true
+    });
+    const particlePoints = new THREE.Points(particleGeo, particleMat);
+    particleGroup.add(particlePoints);
+    const carrierParticleMeshes = [];
+    const carrierOrbGeo = new THREE.SphereGeometry(0.042, 12, 12);
+    particleCards.forEach((card, idx) => {
+      const pIdx = (idx * 47 + 19) % PARTICLE_COUNT;
+      particleCardAssignments.set(pIdx, card);
+      const orbMat = new THREE.MeshStandardMaterial({
+        color: 16498468,
+        emissive: 165063,
+        emissiveIntensity: 0.85,
+        roughness: 0.3,
+        transparent: true,
+        opacity: 0.95
+      });
+      const orb = new THREE.Mesh(carrierOrbGeo, orbMat);
+      orb.userData = {
+        interactKind: "particle",
+        particleIdx: pIdx,
+        card,
+        label: `星塵微粒 #${pIdx + 1} · 夾帶思維訊息`
+      };
+      particleGroup.add(orb);
+      carrierParticleMeshes.push({ mesh: orb, particleIdx: pIdx, card });
+    });
+    const macroUniverseGroup = new THREE.Group();
+    farNetworkFrame.add(macroUniverseGroup);
+    const macroShells = [];
+    const macroIcoBase = new THREE.IcosahedronGeometry(1, 2);
+    const macroWireGeo = new THREE.WireframeGeometry(macroIcoBase);
+    const macroPosAttr = macroIcoBase.getAttribute("position");
+    const macroUniqueVerts = [];
+    const macroVertSeen = /* @__PURE__ */ new Set();
+    for (let i = 0; i < macroPosAttr.count; i++) {
+      const vx = macroPosAttr.getX(i);
+      const vy = macroPosAttr.getY(i);
+      const vz = macroPosAttr.getZ(i);
+      const k = `${vx.toFixed(3)},${vy.toFixed(3)},${vz.toFixed(3)}`;
+      if (!macroVertSeen.has(k)) {
+        macroVertSeen.add(k);
+        macroUniqueVerts.push(new THREE.Vector3(vx, vy, vz));
+      }
+    }
+    const macroNodeGeo = new THREE.OctahedronGeometry(0.032, 0);
+    const macroRadii = [2.65, 3.65];
+    const dummyMatrix = new THREE.Matrix4();
+    macroRadii.forEach((mRadius, mIdx) => {
+      const subGroup = new THREE.Group();
+      macroUniverseGroup.add(subGroup);
+      const lineMat = new THREE.LineBasicMaterial({
+        color: mIdx === 0 ? 165063 : 9741240,
+        transparent: true,
+        opacity: 0
+      });
+      const lineMesh = new THREE.LineSegments(macroWireGeo, lineMat);
+      lineMesh.scale.setScalar(mRadius);
+      subGroup.add(lineMesh);
+      const nodeMat = new THREE.MeshBasicMaterial({
+        color: mIdx === 0 ? 3718648 : 16096779,
+        transparent: true,
+        opacity: 0
+      });
+      const instNodes = new THREE.InstancedMesh(
+        macroNodeGeo,
+        nodeMat,
+        macroUniqueVerts.length
+      );
+      macroUniqueVerts.forEach((uv, vi) => {
+        dummyMatrix.makeTranslation(
+          uv.x * mRadius,
+          uv.y * mRadius,
+          uv.z * mRadius
+        );
+        instNodes.setMatrixAt(vi, dummyMatrix);
+      });
+      instNodes.instanceMatrix.needsUpdate = true;
+      subGroup.add(instNodes);
+      macroShells.push({
+        radius: mRadius,
+        lineMesh,
+        lineMat,
+        nodes: instNodes,
+        nodeMat,
+        nodeCount: macroUniqueVerts.length,
+        speedSign: mIdx === 0 ? 1 : -1
+      });
+    });
+    const MACRO_PARTICLE_COUNT = 240;
+    const macroPPositions = new Float32Array(MACRO_PARTICLE_COUNT * 3);
+    const macroPSpherical = [];
+    for (let i = 0; i < MACRO_PARTICLE_COUNT; i++) {
+      const u = i * 0.7548776662 % 1;
+      const v = (i * 0.569840291 + 0.13) % 1;
+      const theta2 = u * Math.PI * 2;
+      const phi2 = Math.acos(2 * v - 1);
+      const r = 2.35 + i * 29 % 43 * 0.054;
+      macroPSpherical.push({
+        r,
+        theta: theta2,
+        phi: phi2,
+        speed: 0.12 + i * 17 % 13 * 0.014,
+        inclination: (i % 7 - 3) * 0.08
+      });
+      macroPPositions[i * 3 + 0] = r * Math.sin(phi2) * Math.cos(theta2);
+      macroPPositions[i * 3 + 1] = r * Math.cos(phi2);
+      macroPPositions[i * 3 + 2] = r * Math.sin(phi2) * Math.sin(theta2);
+    }
+    const macroParticleGeo = new THREE.BufferGeometry();
+    macroParticleGeo.setAttribute(
+      "position",
+      new THREE.BufferAttribute(macroPPositions, 3)
+    );
+    const macroParticleMat = new THREE.PointsMaterial({
+      color: 165063,
+      size: 0.042,
+      transparent: true,
+      opacity: 0,
+      sizeAttenuation: true
+    });
+    const macroParticlePoints = new THREE.Points(
+      macroParticleGeo,
+      macroParticleMat
+    );
+    farParticleFrame.add(macroParticlePoints);
+    // PerSphere v4.6: each faceted asteroid is genuine non-uniform 3D geometry.
+    // Shared corner vertices receive identical displacement, so adjacent faces remain watertight.
+    const createFacetedMeteorGeometry = (seed) => {
+      const geometry = new THREE.IcosahedronGeometry(0.104, 0);
+      const pos = geometry.getAttribute("position");
+      const offsets = new Map();
+      for (let i=0;i<pos.count;i++) {
+        const x=pos.getX(i), y=pos.getY(i), z=pos.getZ(i);
+        const key=[x,y,z].map(v=>Math.round(v*100000)).join(":");
+        if (!offsets.has(key)) {
+          const phase = seed*1.67 + x*42.19 + y*77.35 + z*119.93;
+          const bump = 0.84 + 0.30 * (0.5+0.5*Math.sin(phase*7.4+Math.cos(phase*2.9)*2.7));
+          offsets.set(key, bump);
+        }
+        const scale=offsets.get(key);
+        pos.setXYZ(i,x*scale,y*scale,z*scale);
+      }
+      pos.needsUpdate = true;
+      geometry.computeVertexNormals();
+      geometry.computeBoundingSphere();
+      return geometry;
+    };
+    // Prototype thought satellites: outer faceted asteroids and inner matrix-star bodies
+    // have independent styles/materials; collection never mutates the outer material.
+    const thoughtSatellites = [];
+    const innerCollectedSatelliteGroup = new THREE.Group();
+    motherFrame.add(innerCollectedSatelliteGroup);
+    const satelliteGlowTexture=createSatelliteGlowTexture();
+    const satelliteFrame = new THREE.Group();
+    farParticleFrame.add(satelliteFrame);
+    const satellitePalette = [0xffab47,0x35bada,0xb68cff,0x64cba8,0xff7a9b,0x8ba5ff,0xffd16c,0x66ccdc];
+    const legacySatelliteCount=0;
+    const satelliteCardSource=Array.from({length:13},(_,i)=>({
+      uid:"P422-SLOT-"+i,title:"思維衛星 "+(i+1),body:"開啟「13× 思維探索」後，這裡會呈現針對當次事件生成的視角。",kind:"satellite",kindLabel:"思維衛星",layerIdx:0,harmonic:[330,440,550],generated422:true,index422:i
+    }));
+    satelliteCardSource.forEach((card, idx) => {
+      const generated=idx>=legacySatelliteCount;
+      const slot=idx-legacySatelliteCount;
+      const angle=generated?slot*Math.PI*(3-Math.sqrt(5)):(idx/legacySatelliteCount)*Math.PI*2+.4;
+      const sphereY=generated?1-2*(slot+.5)/13:0;
+      const sphereRing=Math.sqrt(Math.max(0,1-sphereY*sphereY));
+      const radius=generated?3.05+0.34*Math.sin((slot+1)*2.399):3.0+(idx%3)*.45;
+      const elevation=generated?sphereY*radius:Math.sin(idx*2.23)*.54;
+      const orb = new THREE.Group();
+      const baseColor = satellitePalette[idx%satellitePalette.length];
+      const sphereMat = new THREE.MeshBasicMaterial({color:baseColor,transparent:true,opacity:0.96,depthWrite:false});
+      const crystalMat = new THREE.MeshBasicMaterial({color:baseColor,transparent:true,opacity:0.96,depthWrite:false,wireframe:false});
+      const meteorMat = new THREE.MeshStandardMaterial({
+        color:baseColor,emissive:baseColor,emissiveIntensity:0.08,
+        roughness:0.68,metalness:0.06,flatShading:true,side:THREE.DoubleSide,
+        transparent:true,opacity:0.96,depthWrite:false
+      });
+      const sphereMesh = new THREE.Mesh(new THREE.SphereGeometry(0.102,16,14), sphereMat);
+      const crystalMesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.095,0), crystalMat);
+      const meteorGeometry = createFacetedMeteorGeometry(idx+1);
+      const meteorMesh = new THREE.Mesh(meteorGeometry, meteorMat);
+      const meteorEdges = new THREE.LineSegments(new THREE.EdgesGeometry(meteorGeometry, 16),
+        new THREE.LineBasicMaterial({color:baseColor,transparent:true,opacity:0.26,depthWrite:false}));
+      meteorEdges.scale.setScalar(1.012);
+      meteorMesh.add(meteorEdges);
+      const matrixGroup = new THREE.Group();
+      const matrixFacetGeometry = createFacetedMeteorGeometry(idx + 101);
+      // The inner matrix star needs its own light-reactive faceted CORE, not a luminous flat blob.
+      const matrixCore = new THREE.Mesh(matrixFacetGeometry,
+        new THREE.MeshStandardMaterial({color:baseColor,emissive:baseColor,emissiveIntensity:0.065,
+          roughness:0.77,metalness:0.06,flatShading:true,side:THREE.DoubleSide,transparent:true,opacity:0.96,depthWrite:false}));
+      matrixCore.scale.setScalar(0.78);
+      const matrixCoreEdges = new THREE.LineSegments(new THREE.EdgesGeometry(matrixFacetGeometry, 12),
+        new THREE.LineBasicMaterial({color:baseColor,transparent:true,opacity:0.82,depthWrite:false,depthTest:true}));
       matrixCoreEdges.scale.setScalar(1.035);
       matrixCore.add(matrixCoreEdges);
       const matrixRing = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(0.13,0)), new THREE.LineBasicMaterial({color:baseColor,transparent:true,opacity:0.7}));
