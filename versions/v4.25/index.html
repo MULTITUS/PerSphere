@@ -4,23 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>PerSphere · v4.25 | Eco-Planet & Quiet Orbit</title>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <script crossorigin src="https://unpkg.com"></script>
+  <script crossorigin src="https://unpkg.com"></script>
+  <script src="https://cloudflare.com"></script>
   <style>
     *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-    html,body,#root{width:100%;height:100dvh;overflow:hidden;background:#f7f7f2;font-family:"Inter","Noto Serif TC",system-ui,sans-serif;color:#27383a;user-select:none}
+    html,body,#root{width:100%;height:100dvh;overflow:hidden;background:#f7f7f2;font-family:system-ui,-apple-system,"Noto Serif TC",sans-serif;color:#27383a;user-select:none}
     .zen-stage{position:relative;width:100%;height:100%;overflow:hidden}
     canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
     canvas:active{cursor:grabbing}
     .zen-top-bar{position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);left:18px;right:18px;z-index:20;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;gap:12px}
-    .zen-brand{pointer-events:auto;background:rgba(252,251,247,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(182,163,126,.35);border-radius:14px;padding:10px 14px;box-shadow:0 8px 28px rgba(38,54,56,.06)}
+    .zen-brand{pointer-events:auto;background:rgba(252,251,247,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(182,163,126,.35);border-radius:14px;padding:10px 14px;box-shadow:0 8px 28px rgba(38,54,56,.06)}
     .zen-kicker{font-size:10px;letter-spacing:.2em;color:#9b8358;font-weight:600;text-transform:uppercase}
-    .zen-title{font-family:"Noto Serif TC",Georgia,serif;font-size:17px;font-weight:600;color:#263d3f;margin-top:2px;letter-spacing:.04em}
+    .zen-title{font-family:Georgia,"Noto Serif TC",serif;font-size:17px;font-weight:600;color:#263d3f;margin-top:2px;letter-spacing:.04em}
     .zen-sub{font-size:11px;color:#627473;margin-top:3px}
     .zen-controls{pointer-events:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px}
-    .zen-btn{appearance:none;border:1px solid rgba(175,163,140,.42);background:rgba(255,254,250,.85);backdrop-filter:blur(12px);color:#334648;border-radius:99px;padding:7px 13px;font-size:12px;font-weight:500;cursor:pointer;transition:all .2s ease;box-shadow:0 4px 14px rgba(30,45,48,.05);white-space:nowrap}
+    .zen-btn{appearance:none;border:1px solid rgba(175,163,140,.42);background:rgba(255,254,250,.88);backdrop-filter:blur(12px);color:#334648;border-radius:99px;padding:7px 13px;font-size:12px;font-weight:500;cursor:pointer;transition:all .2s ease;box-shadow:0 4px 14px rgba(30,45,48,.05);white-space:nowrap}
     .zen-btn:hover{background:#fff;border-color:#b2945b;transform:translateY(-1px)}
     .zen-btn.active{background:#324b4a;color:#faf8f2;border-color:#324b4a}
-    .zen-progress-pill{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);left:50%;transform:translateX(-50%);z-index:20;pointer-events:auto;display:flex;align-items:center;gap:12px;background:rgba(252,251,246,.86);backdrop-filter:blur(16px);border:1px solid rgba(184,162,120,.4);border-radius:99px;padding:9px 18px;box-shadow:0 10px 32px rgba(34,48,50,.08)}
+    .zen-progress-pill{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);left:50%;transform:translateX(-50%);z-index:20;pointer-events:auto;display:flex;align-items:center;gap:12px;background:rgba(252,251,246,.88);backdrop-filter:blur(16px);border:1px solid rgba(184,162,120,.4);border-radius:99px;padding:9px 18px;box-shadow:0 10px 32px rgba(34,48,50,.08)}
     .zen-dots{display:flex;gap:5px;align-items:center}
     .zen-dot{width:8px;height:8px;border-radius:50%;background:rgba(150,162,165,.32);transition:all .35s ease}
     .zen-dot.done{background:#d4a349;box-shadow:0 0 8px rgba(212,163,73,.65);transform:scale(1.15)}
@@ -28,44 +30,35 @@
     @keyframes zenPulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.35);opacity:1}}
     .zen-progress-text{font-size:12px;font-weight:500;color:#2f4446;letter-spacing:.03em;white-space:nowrap}
     .zen-modal{position:absolute;z-index:40;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,calc(100vw - 32px));background:rgba(252,251,246,.96);backdrop-filter:blur(20px);border:1px solid #d7cfc0;border-left:3px solid #bfa16c;border-radius:14px;padding:22px 24px;box-shadow:0 24px 64px rgba(28,42,44,.18);color:#2c3d3f}
-    .zen-modal h3{font-family:"Noto Serif TC",serif;font-size:20px;font-weight:600;margin:6px 0 8px}
+    .zen-modal h3{font-family:Georgia,"Noto Serif TC",serif;font-size:20px;font-weight:600;margin:6px 0 8px}
     .zen-modal p{font-size:13px;line-height:1.7;color:#5a6b6c;margin-bottom:14px}
     .zen-modal textarea{width:100%;min-height:84px;border:1px solid #d5cebe;border-radius:8px;padding:10px;font-size:13px;line-height:1.6;background:#fff;color:#26383a;resize:vertical;margin-bottom:12px;outline:none}
-    .zen-modal textarea:focus{border-color:#b2945b}
     .zen-modal-actions{display:flex;justify-content:flex-end;gap:8px}
     .zen-gallery{position:absolute;top:76px;right:18px;z-index:35;width:min(320px,calc(100vw - 36px));max-height:65vh;overflow-y:auto;background:rgba(252,251,246,.95);backdrop-filter:blur(18px);border:1px solid #d8d1c3;border-radius:16px;padding:16px;box-shadow:0 18px 48px rgba(30,45,48,.14)}
     .zen-gallery-item{padding:10px 0;border-bottom:1px solid #e7e2d8;display:flex;justify-content:space-between;align-items:center}
-    .zen-gallery-item:last-child{border-bottom:none}
-    .zen-toast{position:absolute;top:84px;left:50%;transform:translateX(-50%);z-index:30;background:rgba(44,68,67,.9);color:#faf8f2;padding:8px 16px;border-radius:99px;font-size:12px;letter-spacing:.04em;pointer-events:none;animation:fadeUp .35s ease}
-    @keyframes fadeUp{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
-    @media(max-width:640px){.zen-title{font-size:15px}.zen-progress-pill{padding:8px 14px;gap:8px;width:max-content;max-width:94vw}.zen-dot{width:6px;height:6px}}
+    .zen-toast{position:absolute;top:84px;left:50%;transform:translateX(-50%);z-index:30;background:rgba(44,68,67,.92);color:#faf8f2;padding:8px 16px;border-radius:99px;font-size:12px;letter-spacing:.04em;pointer-events:none}
   </style>
 </head>
 <body>
   <div id="root"></div>
-  <script type="module">
-    import { jsx, jsxs } from 'https://esm.sh';
-    import React, { useRef, useState, useEffect } from 'https://esm.sh';
-    import ReactDOM from 'https://esm.sh';
-    import * as THREE from 'https://esm.sh';
+  <script>
+    const e = React.createElement;
+    const { useRef, useState, useEffect } = React;
 
     const ECO_BIOMES = [
-      { key: "forest", name: "森林晨霧 · Forest Canopy", desc: "陽光穿透樹葉的微風光斑", bgTop: "#f6f8f2", bgEdge: "#dfe8de", core: ["#efffe7","#bceac9","#f4deb0"], tri: ["#74a885","#f0f9dc","#afd0a2","#e4efe1","#427c6a","#ddc58f"], net: "#579989", part: "#8ccba9", litColor: "#e6c36e", litEmissive: "#85b878" },
-      { key: "lake", name: "湖泊薄光 · Glacial Lake", desc: "高海拔冰川融水的靜謐折射", bgTop: "#f4f9fc", bgEdge: "#dceaf2", core: ["#f5ffff","#9ad9f2","#d7f8ff"], tri: ["#70b6d4","#f4fcff","#a9dcea","#e0f5f7","#487eaf","#f5e2b4"], net: "#4898c8", part: "#77cbe7", litColor: "#f2d388", litEmissive: "#58b4d6" },
-      { key: "sunrise", name: "晨曦粉金 · Dawn Horizon", desc: "日出前十分鐘的雲海微光", bgTop: "#fcf7f4", bgEdge: "#eedfd9", core: ["#fff9ee","#ffd7d0","#fff0bc"], tri: ["#f5ae93","#fffaf1","#f7ce9d","#f4e6df","#db8ba9","#fff1bd"], net: "#c88a9e", part: "#f5b895", litColor: "#ffda85", litEmissive: "#e3968c" },
-      { key: "desert", name: "沙漠霞光 · Dune Mirage", desc: "風吹過沙丘稜線的暖金餘暉", bgTop: "#fbf8f1", bgEdge: "#ebe0ce", core: ["#fff6cd","#ffd09e","#ffefda"], tri: ["#e4a569","#fff2d5","#f5d297","#f3e3cb","#bd875d","#fcf9e8"], net: "#b5855c", part: "#e6b877", litColor: "#ffd275", litEmissive: "#d99252" },
-      { key: "aurora", name: "極光流域 · Polar Aurora", desc: "極圈夜空下流動的翡翠光帶", bgTop: "#f2faf8", bgEdge: "#d8ece9", core: ["#ecfff8","#8be8ce","#f0ecff"], tri: ["#47b9ad","#eafff9","#9ce1d0","#d4e4fa","#7166b2","#e4fbfc"], net: "#4da8a2", part: "#7de0c8", litColor: "#b8f5d8", litEmissive: "#48b5a8" },
-      { key: "starlight", name: "星夜銀河 · Orbital Night", desc: "遠離塵囂的深空星塵軌跡", bgTop: "#f6f5fb", bgEdge: "#e0dff0", core: ["#faf5ff","#dbbfff","#e5e7ff"], tri: ["#a69ed8","#f7f6ff","#c4b9ee","#dce9ff","#747fbd","#fae2ac"], net: "#7c84bd", part: "#c9b8f5", litColor: "#fae09e", litEmissive: "#948ad4" }
+      { key: "forest", name: "森林晨霧 · Forest Canopy", desc: "陽光穿透樹葉的微風光斑", bgTop: "#f6f8f2", bgEdge: "#dfe8de", core: new Array("#efffe7","#bceac9","#f4deb0"), tri: new Array("#74a885","#f0f9dc","#afd0a2","#e4efe1","#427c6a","#ddc58f"), net: "#579989", part: "#8ccba9", litColor: "#e6c36e", litEmissive: "#85b878" },
+      { key: "lake", name: "湖泊薄光 · Glacial Lake", desc: "高海拔冰川融水的靜謐折射", bgTop: "#f4f9fc", bgEdge: "#dceaf2", core: new Array("#f5ffff","#9ad9f2","#d7f8ff"), tri: new Array("#70b6d4","#f4fcff","#a9dcea","#e0f5f7","#487eaf","#f5e2b4"), net: "#4898c8", part: "#77cbe7", litColor: "#f2d388", litEmissive: "#58b4d6" },
+      { key: "sunrise", name: "晨曦粉金 · Dawn Horizon", desc: "日出前十分鐘的雲海微光", bgTop: "#fcf7f4", bgEdge: "#eedfd9", core: new Array("#fff9ee","#ffd7d0","#fff0bc"), tri: new Array("#f5ae93","#fffaf1","#f7ce9d","#f4e6df","#db8ba9","#fff1bd"), net: "#c88a9e", part: "#f5b895", litColor: "#ffda85", litEmissive: "#e3968c" },
+      { key: "desert", name: "沙漠霞光 · Dune Mirage", desc: "風吹過沙丘稜線的暖金餘暉", bgTop: "#fbf8f1", bgEdge: "#ebe0ce", core: new Array("#fff6cd","#ffd09e","#ffefda"), tri: new Array("#e4a569","#fff2d5","#f5d297","#f3e3cb","#bd875d","#fcf9e8"), net: "#b5855c", part: "#e6b877", litColor: "#ffd275", litEmissive: "#d99252" },
+      { key: "aurora", name: "極光流域 · Polar Aurora", desc: "極圈夜空下流動的翡翠光帶", bgTop: "#f2faf8", bgEdge: "#d8ece9", core: new Array("#ecfff8","#8be8ce","#f0ecff"), tri: new Array("#47b9ad","#eafff9","#9ce1d0","#d4e4fa","#7166b2","#e4fbfc"), net: "#4da8a2", part: "#7de0c8", litColor: "#b8f5d8", litEmissive: "#48b5a8" },
+      { key: "starlight", name: "星夜銀河 · Orbital Night", desc: "遠離塵囂的深空星塵軌跡", bgTop: "#f6f5fb", bgEdge: "#e0dff0", core: new Array("#faf5ff","#dbbfff","#e5e7ff"), tri: new Array("#a69ed8","#f7f6ff","#c4b9ee","#dce9ff","#747fbd","#fae2ac"), net: "#7c84bd", part: "#c9b8f5", litColor: "#fae09e", litEmissive: "#948ad4" }
     ];
 
     class ZenSoundEngine {
-      ctx = null;
-      masterGain = null;
-      ambientGain = null;
-      isEnabled = true;
-      chargeOsc = null;
-      chargeGain = null;
-
+      constructor() {
+        this.ctx = null; this.masterGain = null; this.ambientGain = null;
+        this.isEnabled = true; this.chargeOsc = null; this.chargeGain = null;
+      }
       unlock() {
         if (!this.ctx) {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -81,7 +74,6 @@
           this.ctx.resume().catch(() => {});
         }
       }
-
       initAmbientBed() {
         if (!this.ctx || this.ambientGain) return;
         const now = this.ctx.currentTime;
@@ -117,13 +109,643 @@
         merger.connect(binGain); binGain.connect(amb);
         oscL.start(now); oscR.start(now);
       }
-
       setEnabled(val) {
         this.isEnabled = val;
         if (!this.ctx) return;
         if (!val && this.ctx.state === "running") this.ctx.suspend().catch(() => {});
         if (val && this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
       }
-
       playWindChime(step = 0) {
         if (!this.isEnabled || !this.ctx || this.ctx.state !== "running") return;
+        const scale = new Array(523.25, 587.33, 659.25, 783.99, 880.00, 1046.50);
+        const freq = scale[step % scale.length];
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+        osc.type = "sine"; osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(1e-4, now);
+
+      gain.gain.linearRampToValueAtTime(0.025, now + 0.015);
+gain.gain.exponentialRampToValueAtTime(1e-4, now + 0.55);
+osc.connect(gain); gain.connect(this.masterGain);
+osc.start(now); osc.stop(now + 0.6);
+}
+playSingingBowl(baseFreq = 261.63, vol = 0.065, dur = 3.4) {
+if (!this.isEnabled || !this.ctx || this.ctx.state !== "running") return;
+const now = this.ctx.currentTime;
+new Array({r:1, a:1, d:dur}, {r:1.003, a:0.45, d:dur0.9}, {r:2.756, a:0.25, d:dur0.6}).forEach(p => {
+const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+osc.type = "sine"; osc.frequency.setValueAtTime(baseFreq * p.r, now);
+gain.gain.setValueAtTime(1e-4, now);
+gain.gain.linearRampToValueAtTime(vol * p.a, now + 0.045);
+gain.gain.exponentialRampToValueAtTime(1e-4, now + p.d);
+osc.connect(gain); gain.connect(this.masterGain);
+osc.start(now); osc.stop(now + p.d + 0.05);
+});
+}
+playClusterComplete(completedCount) {
+const roots = new Array(220, 246.94, 261.63, 293.66, 329.63, 392.00);
+const root = roots[completedCount % roots.length];
+this.playSingingBowl(root, 0.065, 3.6);
+setTimeout(() => this.playSingingBowl(root * 1.5, 0.045, 3.2), 180);
+}
+playPlanetGraduation() {
+new Array(261.63, 329.63, 392.00, 523.25).forEach((f, i) => {
+setTimeout(() => this.playSingingBowl(f, 0.06, 4.5), i * 220);
+});
+}
+updateDiveDrone(active, progress) {
+if (!active || !this.isEnabled || !this.ctx || this.ctx.state !== "running") {
+if (this.chargeGain && this.ctx) this.chargeGain.gain.setTargetAtTime(1e-4, this.ctx.currentTime, 0.05);
+return;
+}
+const now = this.ctx.currentTime;
+if (!this.chargeOsc) {
+this.chargeOsc = this.ctx.createOscillator(); this.chargeGain = this.ctx.createGain();
+this.chargeOsc.type = "sine"; this.chargeGain.gain.setValueAtTime(1e-4, now);
+this.chargeOsc.connect(this.chargeGain); this.chargeGain.connect(this.masterGain);
+this.chargeOsc.start(now);
+}
+this.chargeOsc.frequency.setTargetAtTime(110 + progress * 90, now, 0.06);
+this.chargeGain.gain.setTargetAtTime(0.015 + progress * 0.04, now, 0.06);
+}
+}
+function createBackdropTex(topHex, edgeHex) {
+const c = document.createElement("canvas"); c.width = c.height = 512;
+const ctx = c.getContext("2d");
+const g = ctx.createRadialGradient(256, 220, 40, 256, 256, 360);
+g.addColorStop(0, topHex); g.addColorStop(1, edgeHex);
+ctx.fillStyle = g; ctx.fillRect(0, 0, 512, 512);
+const tex = new THREE.CanvasTexture(c);
+return tex;
+}
+function createHaloTex() {
+const c = document.createElement("canvas"); c.width = c.height = 256;
+const ctx = c.getContext("2d");
+const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+g.addColorStop(0, "rgba(255, 232, 160, 0.95)");
+g.addColorStop(0.35, "rgba(235, 185, 95, 0.45)");
+g.addColorStop(1, "rgba(255, 255, 255, 0)");
+ctx.fillStyle = g; ctx.fillRect(0, 0, 256, 256);
+return new THREE.CanvasTexture(c);
+}
+const STORAGE_KEY = "persphere.v425.ecoplanet.v1";
+function EcoPlanetApp() {
+const canvasRef = useRef(null);
+const soundRef = useRef(null);
+const [saveState, setSaveState] = useState(() => {
+try {
+const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+if (raw && Array.isArray(raw.completedClusters)) return raw;
+} catch (err) {}
+return {
+biomeIdx: 0,
+completedClusters: new Array(),
+activeClusterIdx: 0,
+litFacetsInTarget: new Array(),
+memos: {},
+graduatedPlanets: new Array()
+};
+});
+useEffect(() => {
+try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saveState)); } catch (err) {}
+}, [saveState]);
+const [audioOn, setAudioOn] = useState(true);
+const [inCore, setInCore] = useState(false);
+const [galleryOpen, setGalleryOpen] = useState(false);
+const [memoModal, setMemoModal] = useState(null);
+const [toastMsg, setToastMsg] = useState("");
+const showToast = (msg) => {
+setToastMsg(msg);
+setTimeout(() => setToastMsg((prev) => (prev === msg ? "" : prev)), 3200);
+};
+const stateRef = useRef(saveState);
+useEffect(() => { stateRef.current = saveState; }, [saveState]);
+const cameraModeRef = useRef({ inCore: false, pulseWave: 0 });
+useEffect(() => { cameraModeRef.current.inCore = inCore; }, [inCore]);
+const currentBiome = ECO_BIOMES[saveState.biomeIdx % ECO_BIOMES.length];
+const isGraduated = saveState.completedClusters.length >= 12;
+const graduateAndNextBiome = () => {
+if (soundRef.current) { soundRef.current.unlock(); soundRef.current.playSingingBowl(220, 0.06, 3.2); }
+setSaveState((prev) => {
+const newRecord = {
+id: Date.now(),
+biomeName: ECO_BIOMES[prev.biomeIdx % ECO_BIOMES.length].name,
+date: new Date().toLocaleDateString("zh-TW"),
+memoCount: Object.keys(prev.memos).length
+};
+const nextIdx = (prev.biomeIdx + 1) % ECO_BIOMES.length;
+return {
+biomeIdx: nextIdx,
+completedClusters: new Array(),
+activeClusterIdx: 0,
+litFacetsInTarget: new Array(),
+memos: {},
+graduatedPlanets: [newRecord, ...prev.graduatedPlanets]
+};
+});
+showToast("✦ 生態行星已收入圖鑑，開啟全新自然氣候");
+};
+const cycleBiome = () => {
+if (soundRef.current) { soundRef.current.unlock(); soundRef.current.playWindChime(2); }
+setSaveState((prev) => ({
+...prev,
+biomeIdx: (prev.biomeIdx + 1) % ECO_BIOMES.length
+}));
+};
+useEffect(() => {
+const canvas = canvasRef.current;
+if (!canvas) return;
+const sound = new ZenSoundEngine();
+soundRef.current = sound;
+const scene = new THREE.Scene();
+const initBiome = ECO_BIOMES[stateRef.current.biomeIdx % ECO_BIOMES.length];
+scene.background = createBackdropTex(initBiome.bgTop, initBiome.bgEdge);
+scene.fog = new THREE.FogExp2(initBiome.bgEdge, 0.032);
+const camera = new THREE.PerspectiveCamera(42, canvas.clientWidth / canvas.clientHeight, 0.05, 100);
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd8e2dc, 1.45));
+const sunLight = new THREE.DirectionalLight(0xfff9eb, 1.75);
+sunLight.position.set(5, 8, 6);
+scene.add(sunLight);
+const rimLight = new THREE.DirectionalLight(0xdbeafe, 0.85);
+rimLight.position.set(-5, -4, -5);
+scene.add(rimLight);
+scene.add(new THREE.PointLight(0xffdfa0, 2.2, 8));
+const modelGroup = new THREE.Group();
+scene.add(modelGroup);
+const motherFrame = new THREE.Group();
+const networkFrame = new THREE.Group();
+const particleFrame = new THREE.Group();
+modelGroup.add(motherFrame, networkFrame, particleFrame);
+const coreMesh = new THREE.Mesh(
+new THREE.IcosahedronGeometry(0.38, 2),
+new THREE.MeshStandardMaterial({ color: 0xffe8a3, emissive: 0xf5b841, emissiveIntensity: 1.1, roughness: 0.35 })
+);
+const haloSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: createHaloTex(), transparent: true, opacity: 0.85, depthWrite: false }));
+haloSprite.scale.set(2.4, 2.4, 1);
+motherFrame.add(coreMesh, haloSprite);
+const baseIco = new THREE.IcosahedronGeometry(1, 1);
+const nonIndexed = baseIco.toNonIndexed();
+const posAttr = nonIndexed.getAttribute("position");
+const triCount = posAttr.count / 3;
+const uniqueVerts = new Array();
+const vertMap = new Map();
+const triIndices = new Array();
+const edgeSet = new Set();
+const edgePairs = new Array();
+const getVertIdx = (v) => {
+const k = v.x.toFixed(3) + "," + v.y.toFixed(3) + "," + v.z.toFixed(3);
+if (vertMap.has(k)) return vertMap.get(k);
+const idx = uniqueVerts.length;
+uniqueVerts.push(v.clone().normalize());
+vertMap.set(k, idx);
+return idx;
+};
+for (let t = 0; t < triCount; t++) {
+const v0 = new THREE.Vector3().fromBufferAttribute(posAttr, t * 3);
+const v1 = new THREE.Vector3().fromBufferAttribute(posAttr, t * 3 + 1);
+const v2 = new THREE.Vector3().fromBufferAttribute(posAttr, t * 3 + 2);
+const i0 = getVertIdx(v0), i1 = getVertIdx(v1), i2 = getVertIdx(v2);
+triIndices.push(new Array(i0, i1, i2));
+new Array(new Array(i0,i1), new Array(i1,i2), new Array(i2,i0)).forEach(([a,b]) => {
+const ek = a < b ? a + "-" + b : b + "-" + a;
+if (!edgeSet.has(ek)) { edgeSet.add(ek); edgePairs.push(new Array(a,b)); }
+});
+}
+const vertexStars = Array.from({ length: uniqueVerts.length }, () => new Array());
+triIndices.forEach(([a, b, c], tIdx) => {
+vertexStars[a].push(tIdx);
+vertexStars[b].push(tIdx);
+vertexStars[c].push(tIdx);
+});
+const pentagonClusters = vertexStars
+.map((facets, vIdx) => ({ vIdx, facets }))
+.filter((item) => item.facets.length === 5);
+const vertexBases = uniqueVerts.map((n, idx) => {
+const up = Math.abs(n.y) < 0.9 ? new THREE.Vector3(0,1,0) : new THREE.Vector3(1,0,0);
+const tU = new THREE.Vector3().crossVectors(up, n).normalize();
+const tV = new THREE.Vector3().crossVectors(n, tU).normalize();
+return {
+normal: n, tU, tV,
+freqA: 0.7 + (idx % 7) * 0.06, freqB: 0.6 + (idx % 5) * 0.07,
+phaseA: idx * 1.618, phaseB: idx * 2.414
+};
+});
+const SHELL_COUNT = 3;
+const shellRadii = new Array(1.05, 1.38, 1.76);
+const shells = new Array();
+const pickableFacets = new Array();
+for (let s = 0; s < SHELL_COUNT; s++) {
+const group = new THREE.Group();
+motherFrame.add(group);
+const netGroup = new THREE.Group();
+networkFrame.add(netGroup);
+const deformedVerts = uniqueVerts.map((v) => v.clone().multiplyScalar(shellRadii[s]));
+const facets = new Array();
+for (let t = 0; t < triCount; t++) {
+const geo = new THREE.BufferGeometry();
+geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(9), 3));
+const mat = new THREE.MeshStandardMaterial({
+color: 0xf4efe6, emissive: 0xc2a878, emissiveIntensity: 0.12,
+roughness: 0.82, metalness: 0.04, side: THREE.DoubleSide,
+transparent: true, opacity: 0.35, depthWrite: false
+});
+const mesh = new THREE.Mesh(geo, mat);
+mesh.userData = { shellIdx: s, facetIdx: t };
+group.add(mesh);
+if (s === SHELL_COUNT - 1) pickableFacets.push(mesh);
+facets.push({ mesh, geo, mat, vIdx: triIndices[t], pulse: 0 });
+}
+const linePos = new Float32Array(edgePairs.length * 6);
+const lineGeo = new THREE.BufferGeometry();
+lineGeo.setAttribute("position", new THREE.BufferAttribute(linePos, 3));
+const lineMat = new THREE.LineBasicMaterial({ color: 0x8ca89e, transparent: true, opacity: 0.35 });
+netGroup.add(new THREE.LineSegments(lineGeo, lineMat));
+shells.push({ group, netGroup, baseRadius: shellRadii[s], deformedVerts, facets, lineGeo, lineMat });
+}
+const PARTICLE_COUNT = 220;
+const pPos = new Float32Array(PARTICLE_COUNT * 3);
+const pSph = new Array();
+for (let i = 0; i < PARTICLE_COUNT; i++) {
+const theta = (i * 0.6180339 % 1) * Math.PI * 2;
+const phi = Math.acos(2 * ((i * 0.381966 % 1)) - 1);
+const r = 0.65 + (i % 37) * 0.048;
+pSph.push({ r, theta, phi, speed: 0.2 + (i % 11) * 0.025 });
+}
+const pGeo = new THREE.BufferGeometry();
+pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+const pMat = new THREE.PointsMaterial({ color: 0xd4b475, size: 0.036, transparent: true, opacity: 0.72 });
+particleFrame.add(new THREE.Points(pGeo, pMat));
+const ecoSatellites = Array.from({ length: 12 }, (_, idx) => {
+const angle = idx * Math.PI * (3 - Math.sqrt(5));
+const y = 1 - 2 * (idx + 0.5) / 12;
+const ring = Math.sqrt(Math.max(0, 1 - y * y));
+const radius = 2.45 + (idx % 3) * 0.25;
+const mat = new THREE.MeshStandardMaterial({
+color: 0xffe49e, emissive: 0xeab308, emissiveIntensity: 0.55,
+roughness: 0.4, flatShading: true, transparent: true, opacity: 0
+});
+const mesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.085, 0), mat);
+mesh.position.set(Math.cos(angle) * ring * radius, y * radius, Math.sin(angle) * ring * radius);
+particleFrame.add(mesh);
+return { mesh, mat, idx };
+});
+const dragDesiredQuat = new THREE.Quaternion();
+const yawQuat = new THREE.Quaternion(), pitchQuat = new THREE.Quaternion();
+const axisUp = new THREE.Vector3(0, 1, 0), axisRight = new THREE.Vector3(1, 0, 0);
+let angVelX = 0, angVelY = 0;
+let isDragging = false, downTime = 0, movedDist = 0, prevX = 0, prevY = 0;
+let isDivingHold = false, diveCharge = 0;
+let cameraRadius = 5.2;
+const raycaster = new THREE.Raycaster();
+const ndc = new THREE.Vector2();
+const rotateGlobe = (dx, dy) => {
+const sens = 0.0042;
+yawQuat.setFromAxisAngle(axisUp, dx * sens);
+pitchQuat.setFromAxisAngle(axisRight, dy * sens);
+dragDesiredQuat.premultiply(yawQuat).premultiply(pitchQuat).normalize();
+};
+const handleFacetInteraction = (facetIdx) => {
+const st = stateRef.current;
+const targetCluster = pentagonClusters[st.activeClusterIdx];
+if (st.completedClusters.length < 12 && targetCluster && targetCluster.facets.includes(facetIdx)) {
+if (st.litFacetsInTarget.includes(facetIdx)) {
+setMemoModal({ facetIdx, text: (st.memos[facetIdx] && st.memos[facetIdx].text) || "" });
+return;
+}
+const nextLit = [...st.litFacetsInTarget, facetIdx];
+const outer = shells[SHELL_COUNT - 1];
+if (outer && outer.facets[facetIdx]) outer.facets[facetIdx].pulse = 1;
+if (nextLit.length >= 5) {
+const nextCompleted = [...st.completedClusters, st.activeClusterIdx];
+targetCluster.facets.forEach((fId) => {
+if (outer && outer.facets[fId]) outer.facets[fId].pulse = 1.4;
+});
+cameraModeRef.current.pulseWave = 0.01;
+sound.playClusterComplete(nextCompleted.length);
+let nextTarget = (st.activeClusterIdx + 1) % 12;
+for (let k = 0; k < 12; k++) {
+const cand = (st.activeClusterIdx + 1 + k) % 12;
+if (!nextCompleted.includes(cand)) { nextTarget = cand; break; }
+}
+setSaveState({
+...st,
+completedClusters: nextCompleted,
+activeClusterIdx: nextTarget,
+litFacetsInTarget: new Array()
+});
+if (nextCompleted.length >= 12) {
+sound.playPlanetGraduation();
+showToast("✦ 12 星簇已圓滿！整顆生態行星已完全點亮");
+} else {
+showToast("✦ 星簇共鳴完成 (" + nextCompleted.length + "/12) · 陽光穿透了一片雲層");
+}
+} else {
+sound.playWindChime(nextLit.length);
+setSaveState({ ...st, litFacetsInTarget: nextLit });
+}
+return;
+}
+const belongsToCompleted = st.completedClusters.some((cIdx) =>
+pentagonClusters[cIdx] && pentagonClusters[cIdx].facets.includes(facetIdx)
+);
+if (belongsToCompleted) {
+sound.playWindChime(4);
+setMemoModal({ facetIdx, text: (st.memos[facetIdx] && st.memos[facetIdx].text) || "" });
+return;
+}
+sound.playWindChime(0);
+const outer = shells[SHELL_COUNT - 1];
+if (outer && outer.facets[facetIdx]) outer.facets[facetIdx].pulse = 0.45;
+showToast("尋找球面上微微呼吸的藍綠色星簇，點擊將它點亮");
+};
+const onPointerDown = (ev) => {
+if (ev.button !== 0 && ev.pointerType === "mouse") return;
+sound.unlock();
+isDragging = true;
+downTime = performance.now();
+movedDist = 0;
+prevX = ev.clientX; prevY = ev.clientY;
+angVelX = 0; angVelY = 0;
+isDivingHold = true;
+diveCharge = 0;
+};
+const onPointerMove = (ev) => {
+if (!isDragging) return;
+const dx = ev.clientX - prevX, dy = ev.clientY - prevY;
+prevX = ev.clientX; prevY = ev.clientY;
+movedDist += Math.hypot(dx, dy);
+if (movedDist > 8) isDivingHold = false;
+rotateGlobe(dx, dy);
+angVelX = dx * 0.45; angVelY = dy * 0.45;
+};
+const onPointerUp = (ev) => {
+if (!isDragging) return;
+const elapsed = performance.now() - downTime;
+isDragging = false;
+isDivingHold = false;
+sound.updateDiveDrone(false, 0);
+if (movedDist < 8 && elapsed < 450 && diveCharge < 0.8) {
+const rect = canvas.getBoundingClientRect();
+ndc.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+ndc.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+raycaster.setFromCamera(ndc, camera);
+const hits = raycaster.intersectObjects(pickableFacets, false);
+if (hits.length > 0) {
+handleFacetInteraction(hits.object.userData.facetIdx);
+}
+}
+diveCharge = 0;
+};
+const onWheel = (ev) => {
+ev.preventDefault();
+sound.unlock();
+cameraRadius = THREE.MathUtils.clamp(cameraRadius + ev.deltaY * 0.005, 2.8, 12);
+};
+canvas.addEventListener("pointerdown", onPointerDown);
+window.addEventListener("pointermove", onPointerMove);
+window.addEventListener("pointerup", onPointerUp);
+canvas.addEventListener("wheel", onWheel, { passive: false });
+const onResize = () => {
+if (!canvas) return;
+camera.aspect = canvas.clientWidth / canvas.clientHeight;
+camera.updateProjectionMatrix();
+renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+};
+window.addEventListener("resize", onResize);
+let lastTime = performance.now();
+let simTime = 0;
+let lastBiomeKey = initBiome.key;
+let frameId;
+const tick = (now) => {
+const dt = Math.min((now - lastTime) / 1000, 0.04);
+lastTime = now;
+simTime += dt;
+const st = stateRef.current;
+const biome = ECO_BIOMES[st.biomeIdx % ECO_BIOMES.length];
+if (biome.key !== lastBiomeKey) {
+lastBiomeKey = biome.key;
+scene.background = createBackdropTex(biome.bgTop, biome.bgEdge);
+scene.fog.color.set(biome.bgEdge);
+}
+if (isDivingHold) {
+diveCharge = Math.min(1, diveCharge + dt / 1.1);
+sound.updateDiveDrone(true, diveCharge);
+if (diveCharge >= 1) {
+isDivingHold = false;
+diveCharge = 0;
+sound.updateDiveDrone(false, 0);
+sound.playSingingBowl(174, 0.075, 3.8);
+setInCore((prev) => !prev);
+}
+}
+if (!isDragging && (Math.abs(angVelX) + Math.abs(angVelY) > 0.02)) {
+rotateGlobe(angVelX * dt * 18, angVelY * dt * 18);
+angVelX *= Math.exp(-dt * 3.2);
+angVelY *= Math.exp(-dt * 3.2);
+}
+motherFrame.quaternion.slerp(dragDesiredQuat, 1 - Math.exp(-dt * 9));
+networkFrame.quaternion.slerp(motherFrame.quaternion, 1 - Math.exp(-dt * 4.5));
+particleFrame.quaternion.slerp(motherFrame.quaternion, 1 - Math.exp(-dt * 2.2));
+let waveBoost = 0;
+if (cameraModeRef.current.pulseWave > 0) {
+cameraModeRef.current.pulseWave += dt * 1.25;
+waveBoost = Math.sin(Math.min(1, cameraModeRef.current.pulseWave) * Math.PI);
+if (cameraModeRef.current.pulseWave >= 1) cameraModeRef.current.pulseWave = 0;
+}
+const targetScale = 1 + diveCharge * 0.14 + waveBoost * 0.045;
+modelGroup.scale.setScalar(targetScale);
+const growthRatio = st.completedClusters.length / 12;
+const coreScale = 0.85 + growthRatio * 0.35 + Math.sin(simTime * 1.8) * 0.05 + waveBoost * 0.25;
+coreMesh.scale.setScalar(coreScale);
+coreMesh.material.color.set(biome.core);
+coreMesh.material.emissive.set(biome.core);
+coreMesh.material.emissiveIntensity = 0.9 + growthRatio * 0.8 + waveBoost * 0.9;
+haloSprite.scale.setScalar(2.1 + growthRatio * 1.2 + waveBoost * 1.1);
+haloSprite.material.opacity = 0.55 + growthRatio * 0.35 + waveBoost * 0.35;
+const completedSet = new Set();
+st.completedClusters.forEach((cIdx) => {
+if (pentagonClusters[cIdx]) pentagonClusters[cIdx].facets.forEach((f) => completedSet.add(f));
+});
+const targetClusterFacets = st.completedClusters.length < 12 && pentagonClusters[st.activeClusterIdx]
+? new Set(pentagonClusters[st.activeClusterIdx].facets)
+: new Set();
+const litInTargetSet = new Set(st.litFacetsInTarget);
+for (let s = 0; s < SHELL_COUNT; s++) {
+const sh = shells[s];
+sh.group.rotation.y += dt * 0.045 * (s % 2 === 0 ? 1 : -1);
+sh.netGroup.quaternion.copy(sh.group.quaternion);
+sh.lineMat.color.set(biome.net);
+sh.lineMat.opacity = 0.22 + growthRatio * 0.25 + waveBoost * 0.25;
+const morphAmp = 0.065 * (1 - growthRatio * 0.35);
+for (let vi = 0; vi < uniqueVerts.length; vi++) {
+const b = vertexBases[vi];
+const disp = Math.sin(simTime * b.freqA + b.phaseA) * morphAmp;
+const uDisp = Math.cos(simTime * b.freqB + b.phaseB) * morphAmp * 0.8;
+sh.deformedVerts[vi].copy(b.normal).multiplyScalar(sh.baseRadius + disp).addScaledVector(b.tU, uDisp);
+}
+const lArr = sh.lineGeo.getAttribute("position").array;
+edgePairs.forEach(([ia, ib], ei) => {
+const va = sh.deformedVerts[ia], vb = sh.deformedVerts[ib];
+lArr[ei6]=va.x; lArr[ei6+1]=va.y; lArr[ei6+2]=va.z;
+lArr[ei6+3]=vb.x; lArr[ei6+4]=vb.y; lArr[ei6+5]=vb.z;
+});
+sh.lineGeo.getAttribute("position").needsUpdate = true;
+for (let f = 0; f < triCount; f++) {
+const fc = sh.facets[f];
+const [i0, i1, i2] = fc.vIdx;
+const p0 = sh.deformedVerts[i0], p1 = sh.deformedVerts[i1], p2 = sh.deformedVerts[i2];
+const cx = (p0.x + p1.x + p2.x) / 3, cy = (p0.y + p1.y + p2.y) / 3, cz = (p0.z + p1.z + p2.z) / 3;
+fc.mesh.position.set(cx, cy, cz);
+const arr = fc.geo.getAttribute("position").array;
+const inset = 0.96;
+arr=(p0.x-cx)*inset; arr=(p0.y-cy)*inset; arr=(p0.z-cz)*inset;
+arr=(p1.x-cx)*inset; arr=(p1.y-cy)*inset; arr=(p1.z-cz)*inset;
+arr=(p2.x-cx)*inset; arr=(p2.y-cy)*inset; arr=(p2.z-cz)*inset;
+fc.geo.getAttribute("position").needsUpdate = true;
+fc.geo.computeVertexNormals();
+fc.geo.computeBoundingSphere();
+fc.pulse = Math.max(0, fc.pulse - dt * 1.6);
+if (s === SHELL_COUNT - 1) {
+const isDone = completedSet.has(f);
+const isLitNow = litInTargetSet.has(f);
+const isTargetHint = targetClusterFacets.has(f) && !isLitNow;
+const hasMemo = Boolean(st.memos[f] && st.memos[f].text);
+if (isDone || isLitNow) {
+fc.mat.color.lerp(new THREE.Color(biome.litColor), 0.14);
+fc.mat.emissive.lerp(new THREE.Color(biome.litEmissive), 0.14);
+fc.mat.opacity = (isDone ? 0.68 : 0.62) + fc.pulse * 0.25 + (hasMemo ? 0.1 : 0);
+fc.mat.emissiveIntensity = 0.34 + fc.pulse * 0.5 + waveBoost * 0.35;
+} else if (isTargetHint) {
+const breath = 0.5 + 0.5 * Math.sin(simTime * 3.2);
+fc.mat.color.lerp(new THREE.Color(biome.tri), 0.14);
+fc.mat.emissive.lerp(new THREE.Color(biome.net), 0.14);
+fc.mat.opacity = 0.34 + breath * 0.22 + fc.pulse * 0.2;
+fc.mat.emissiveIntensity = 0.22 + breath * 0.25;
+} else {
+fc.mat.color.lerp(new THREE.Color(biome.tri[f % biome.tri.length]), 0.1);
+fc.mat.emissive.lerp(new THREE.Color("#64748b"), 0.1);
+fc.mat.opacity = 0.16 + fc.pulse * 0.25;
+fc.mat.emissiveIntensity = 0.08 + fc.pulse * 0.3;
+}
+} else {
+fc.mat.color.set(biome.tri[(f + s) % biome.tri.length]);
+fc.mat.opacity = 0.12 + growthRatio * 0.12;
+}
+}
+}
+const pArr = pGeo.getAttribute("position").array;
+for (let i = 0; i < PARTICLE_COUNT; i++) {
+const sp = pSph[i];
+const th = sp.theta + simTime * sp.speed * 0.25;
+pArr[i3] = sp.r * Math.sin(sp.phi) * Math.cos(th);
+pArr[i3+1] = sp.r * Math.cos(sp.phi);
+pArr[i*3+2] = sp.r * Math.sin(sp.phi) * Math.sin(th);
+}
+pGeo.getAttribute("position").needsUpdate = true;
+pMat.color.set(biome.part);
+ecoSatellites.forEach((sat, idx) => {
+const unlocked = st.completedClusters.includes(idx);
+sat.mat.opacity += ((unlocked ? 0.92 : 0) - sat.mat.opacity) * 0.08;
+sat.mesh.visible = sat.mat.opacity > 0.02;
+sat.mesh.rotation.y += dt * 0.8;
+sat.mesh.rotation.x += dt * 0.4;
+});
+const desiredR = cameraModeRef.current.inCore ? 1.25 : cameraRadius;
+const curR = camera.position.length() || 5.2;
+const nextR = curR + (desiredR - curR) * (1 - Math.exp(-dt * 6));
+camera.position.set(0, 0.25, 1).normalize().multiplyScalar(nextR);
+camera.lookAt(0, 0, 0);
+renderer.render(scene, camera);
+frameId = requestAnimationFrame(tick);
+};
+frameId = requestAnimationFrame(tick);
+return () => {
+cancelAnimationFrame(frameId);
+window.removeEventListener("resize", onResize);
+window.removeEventListener("pointermove", onPointerMove);
+window.removeEventListener("pointerup", onPointerUp);
+};
+}, new Array());
+return e("div", { className: "zen-stage" },
+e("canvas", { ref: canvasRef }),
+e("div", { className: "zen-top-bar" },
+e("div", { className: "zen-brand" },
+e("div", { className: "zen-kicker" }, "PERSPHERE · v4.25 ECO-ORBIT"),
+e("div", { className: "zen-title" }, currentBiome.name),
+e("div", { className: "zen-sub" }, currentBiome.desc)
+),
+e("div", { className: "zen-controls" },
+e("button", { className: "zen-btn", onClick: cycleBiome }, "☀ 切換自然氣候"),
+e("button", {
+className: inCore ? "zen-btn active" : "zen-btn",
+onClick: () => { if (soundRef.current) { soundRef.current.unlock(); soundRef.current.playSingingBowl(220, 0.05, 2.5); } setInCore(v => !v); }
+}, inCore ? "◎ 回到遠觀" : "✦ 進入內核"),
+e("button", {
+className: audioOn ? "zen-btn active" : "zen-btn",
+onClick: () => { const next = !audioOn; setAudioOn(next); if (soundRef.current) { soundRef.current.unlock(); soundRef.current.setEnabled(next); } }
+}, audioOn ? "♪ 頌缽雨聲" : "✕ 靜音模式"),
+e("button", {
+className: galleryOpen ? "zen-btn active" : "zen-btn",
+onClick: () => setGalleryOpen(v => !v)
+}, "❖ 行星圖鑑 (" + saveState.graduatedPlanets.length + ")")
+)
+),
+toastMsg ? e("div", { className: "zen-toast" }, toastMsg) : null,
+galleryOpen ? e("div", { className: "zen-gallery" },
+e("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" } },
+e("strong", { style: { fontSize: "13px" } }, "已圓滿的生態行星"),
+e("button", { className: "zen-btn", style: { padding: "3px 9px" }, onClick: () => setGalleryOpen(false) }, "×")
+),
+saveState.graduatedPlanets.length === 0
+? e("p", { style: { fontSize: "12px", color: "#6c7c7d", lineHeight: 1.6 } }, "每當你點亮球面上全部 12 個五邊形星簇，這顆完整的自然行星就會被收藏在這裡。")
+: saveState.graduatedPlanets.map(p => e("div", { key: p.id, className: "zen-gallery-item" },
+e("div", null,
+e("div", { style: { fontSize: "13px", fontWeight: 600 } }, p.biomeName),
+e("div", { style: { fontSize: "11px", color: "#738485" } }, p.date + " 圓滿 · 留有 " + p.memoCount + " 則札記")
+),
+e("span", { style: { color: "#c59b48", fontSize: "16px" } }, "✦")
+))
+) : null,
+e("div", { className: "zen-progress-pill" },
+e("div", { className: "zen-dots" }, Array.from({ length: 12 }, (_, idx) => {
+const isDone = saveState.completedClusters.includes(idx);
+const isTarget = !isGraduated && saveState.activeClusterIdx === idx;
+return e("span", { key: idx, className: "zen-dot" + (isDone ? " done" : isTarget ? " target" : "") });
+})),
+isGraduated
+? e("button", { className: "zen-btn active", onClick: graduateAndNextBiome }, "✦ 收藏此行星 · 開啟下一座生態")
+: e("span", { className: "zen-progress-text" }, "星簇成長 " + saveState.completedClusters.length + " / 12 · 點亮呼吸中的五邊形")
+),
+memoModal ? e("div", { className: "zen-modal" },
+e("div", { className: "zen-kicker" }, "FACET #" + (memoModal.facetIdx + 1) + " · QUIET NOTE"),
+e("h3", null, "安放此刻的一句雜念"),
+e("p", null, "把腦海裡閃過的思緒交給這片已點亮的三角面保管，然後繼續安靜呼吸。"),
+e("textarea", {
+value: memoModal.text,
+onChange: (ev) => setMemoModal({ ...memoModal, text: ev.target.value }),
+placeholder: "寫下此刻的想法、靈感，或單純留白..."
+}),
+e("div", { className: "zen-modal-actions" },
+e("button", { className: "zen-btn", onClick: () => setMemoModal(null) }, "取消"),
+e("button", {
+className: "zen-btn active",
+onClick: () => {
+const txt = memoModal.text.trim();
+setSaveState((prev) => {
+const nextMemos = { ...prev.memos };
+if (txt) nextMemos[memoModal.facetIdx] = { text: txt, date: new Date().toLocaleDateString("zh-TW") };
+else delete nextMemos[memoModal.facetIdx];
+return { ...prev, memos: nextMemos };
+});
+setMemoModal(null);
+showToast(txt ? "已將這段思緒安放於三角面" : "已清空此處札記");
+}
+}, "保存並合上")
+)
+) : null
+);
+}
+ReactDOM.createRoot(document.getElementById("root")).render(e(EcoPlanetApp));
